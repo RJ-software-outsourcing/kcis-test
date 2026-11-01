@@ -66,7 +66,7 @@ The school handed out a mock test (review sheet) for each midterm, so the **form
 | | 11 | Color the circle next to the most correct answer. (5) | details, characters, genre |
 | | 12 | True or False. (3) | |
 | | 13 | Answer the questions in complete sentences. (2, ✍️: one from the story, one about you) | |
-| 4 Reading Comprehension — informational text (16%) | — | The text | Look Both Ways! (· Get Ready, if in myView) |
+| 4 Reading Comprehension — informational text (16%) | — | The text | Look Both Ways! (the scope also names *Get Ready*, which isn't in the photographed material) |
 | | 14 | Color the circle next to the most correct answer. (3, incl. genre) | |
 | | 15 | True or False. (3) | |
 | | 16 | Answer the questions in complete sentences. (2, ✍️) | |
@@ -107,9 +107,14 @@ src/exams/grade-1-midterm-1-papers/
   stories.ts                 myView passages + their questions
 ```
 
+## Notes on the source texts
+- Click, Clack, Click!: one story page was not photographed; its text (Kim's wooden box) comes from the LT review sheet, which prints the whole story.
+- The Blackout and Henry on Wheels photos show no page numbers; the passages say "Unit 1 Week 1 / 2".
+- Look Both Ways! headings (Lines, Crossing Guards, Pictures, Safety), labels (Crosswalk, Wait, Walk, Traffic) and glossary are kept as they are in the book, for the text-feature parts.
+
 ## Status
 - [x] Spec
-- [ ] myView story texts (`test-raw-material/my-view/*/story.md`, photos removed)
-- [ ] Engine
-- [ ] IT blueprint · LT blueprint
-- [ ] Weak spots
+- [x] myView story texts (`test-raw-material/my-view/*/story.md`, photos removed)
+- [x] Engine (`components/paper`)
+- [x] IT blueprint (9 parts, 17 items) · LT blueprint (18 parts, ~44 items); checked with 1,600 generated papers (every answer among its options, no duplicate options)
+- [x] Weak spots

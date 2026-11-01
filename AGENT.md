@@ -33,6 +33,15 @@ src/
     questions.tsx       Question renderers
     HandwritingPad.tsx  Canvas for Apple Pencil / finger writing (palm rejection)
     progress.ts         Per-exam results in localStorage (every result also triggers a celebration) + mixed-test done memory
+  components/paper/     Practice papers (whole tests in the school's format): blueprint → paper, answer now /
+                        marked at hand-in, grown-up checks handwriting, records in localStorage, weak spots
+    types.ts            Paper, PartGen (part type with a stable `key`), Blueprint, records
+    generate.ts         generatePaper(), weakStats(), weakPaper()
+    grade.ts            Points per item (1 per blank / pair / row / word to find)
+    store.ts            usePapers(): add / answer / mark / hand in / finish / remove
+    items.tsx           Controlled item renderers (no feedback until handed in)
+    PaperView.tsx       Take → hand in → check writing → score → look back
+    PaperHome.tsx       Track page (new paper, in progress, finished) and ⭐ Weak spots page
   components/celebrate/ Correct/wrong scenes + Web Audio sounds (ported from kcis-grade1-vocaburary, + 20 new)
   components/bear/      被被熊 Blankie Bear (ported): flies in when a test is finished, cheers by score, draggable
   exams/
@@ -44,6 +53,7 @@ src/
       README.md         Spec + rules specific to this exam
       data/             Question banks, one file per section (plain data via defineSection)
 test-raw-material/<slug>/   Source material for that exam (read-only input)
+test-raw-material/my-view/<story>/story.md   myView story texts (transcribed; the photos are not kept)
 ```
 `src/routeTree.gen.ts` is auto-generated. Commit it, never edit it by hand.
 
@@ -60,11 +70,12 @@ test-raw-material/<slug>/   Source material for that exam (read-only input)
 3. Implement the question banks in `src/exams/<slug>/data/` using the shared `components/quiz` types; the exam page just passes sections to `<QuizExam>`.
 4. Navigation uses search params (`?mode=extra&section=<id>&part=<n>`, `?mode=mixed&size=<n>&seed=<n>`) defined by `validateSearch` in the route file. `QuizExam` has three modes: workbook (parts with `source`, the default landing), extra practice (`mode=extra`, parts without `source`; the button only shows when such parts exist) and mixed review (`mode=mixed`, with checkboxes to choose sections; `&pick=` ids). With `mixOnly`, sections without `readFirst` get no cards and are practiced only through the mixed test.
 5. Sections: set `group` (the study guide's category; cards are grouped by it and the mixed review balances over it) and, for story-bound sections, `readFirst` (+ optional `links`, e.g. a read-along video). `readFirst` sections are left out of the mixed review.
+6. **Practice papers** (when the school gives a review sheet/mock test): write a `Blueprint` per track (sections → `PartGen`s, each with a stable `key`, pools of questions, `writing` + `tap` version for handwriting parts) and render with `TrackHome` / `PaperView` / `WeakHome` (see `src/exams/grade-1-midterm-1-papers`). Papers are stored whole, so changing a pool never breaks a saved paper; never rename a part `key` (weak-spot statistics use it).
 
 ## Rules
 - **Dynamic loading**: every exam page must be its own chunk; `/` may only load `meta.ts` files.
 - **Per-exam rules** go in `src/exams/<slug>/README.md`; only project-wide rules go in this file.
-- **Source material** (`test-raw-material/`) is read-only: don't modify it.
+- **Source material** (`test-raw-material/`) is read-only: don't modify it. Exception: textbook (myView) photos are transcribed to `test-raw-material/my-view/<story>/story.md` and the photos deleted (never commit them).
 - **Include the workbook's questions**: every question in the source workbooks goes into the exam, in a part marked with its `source` (e.g. `IT LAW p.20`) and listed before the extra practice parts. Fix obvious typos. Then add new questions for variety.
 - **No spoilers on one page**: when a later question's text reveals an earlier answer (e.g. the next part of a prediction story), put it in a separate part.
 - **No give-aways**: a question must not tell its answer. Directions don't name the answer ("Write e to finish…"), options don't differ only in capital letters, no "say the picture name" without a picture, no printing the word whose sound is asked. In the mixed test the section title and the directions are shown above each question, so sections that test a sound mix all the sounds (group by skill, not by unit).

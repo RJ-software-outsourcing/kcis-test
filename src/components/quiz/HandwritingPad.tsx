@@ -6,12 +6,27 @@ import { Btn } from './util'
 type Pt = [number, number, number]
 type Stroke = Pt[]
 
-// Strokes survive navigating between sections (in-memory only).
+// Strokes survive navigating between sections (in-memory only, unless the pad `persist`s).
 const store = new Map<string, Stroke[]>()
 
 export function clearPads(prefix: string) {
   for (const k of [...store.keys()]) if (k.startsWith(prefix)) store.delete(k)
 }
+
+/** Strokes of a persisted pad (`id` is its localStorage key). */
+function loadStrokes(id: string, persist: boolean): Stroke[] {
+  const mem = store.get(id)
+  if (mem || !persist) return mem ?? []
+  try {
+    return JSON.parse(localStorage.getItem(id) ?? '[]') as Stroke[]
+  } catch {
+    return []
+  }
+}
+
+/** Points are rounded so a saved pad stays small. */
+const compact = (strokes: Stroke[]) =>
+  strokes.map((s) => s.map(([x, y, w]) => [Math.round(x * 1000) / 1000, Math.round(y), Math.round(w * 10) / 10]))
 
 const ROW = 96
 
@@ -23,16 +38,25 @@ export function HandwritingPad({
   id,
   lines = 1,
   mode = 'lines',
+  persist = false,
+  readOnly = false,
+  onChange,
 }: {
   id: string
   lines?: number
   mode?: 'lines' | 'draw'
+  /** Also keep the strokes in localStorage under `id` (papers that can be continued later) */
+  persist?: boolean
+  /** Show the writing without pen input or buttons (checking a handed-in paper) */
+  readOnly?: boolean
+  /** Called with the number of strokes after every change */
+  onChange?: (strokes: number) => void
 }) {
   const height = mode === 'draw' ? 300 : lines * ROW
   const wrapRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [width, setWidth] = useState(0)
-  const strokes = useRef<Stroke[]>(store.get(id) ?? [])
+  const strokes = useRef<Stroke[]>(loadStrokes(id, persist))
   const penSeen = useRef(false)
   const activePointer = useRef<number | null>(null)
   const [, rerender] = useReducer((x: number) => x + 1, 0)
@@ -113,7 +137,20 @@ export function HandwritingPad({
     return [(e.clientX - rect.left) / rect.width, e.clientY - rect.top, w]
   }
 
+  const commit = () => {
+    store.set(id, strokes.current)
+    if (persist)
+      try {
+        localStorage.setItem(id, JSON.stringify(compact(strokes.current)))
+      } catch {
+        // ignore (quota)
+      }
+    onChange?.(strokes.current.length)
+    rerender()
+  }
+
   const onDown = (e: ReactPointerEvent<HTMLCanvasElement>) => {
+    if (readOnly) return
     if (e.pointerType === 'pen') penSeen.current = true
     else if (e.pointerType === 'touch' && penSeen.current) return
     if (activePointer.current !== null) return
@@ -143,21 +180,18 @@ export function HandwritingPad({
   const onUp = (e: ReactPointerEvent<HTMLCanvasElement>) => {
     if (e.pointerId !== activePointer.current) return
     activePointer.current = null
-    store.set(id, strokes.current)
-    rerender()
+    commit()
   }
 
   const undo = () => {
     strokes.current.pop()
-    store.set(id, strokes.current)
     redraw()
-    rerender()
+    commit()
   }
   const clear = () => {
     strokes.current = []
-    store.set(id, strokes.current)
     redraw()
-    rerender()
+    commit()
   }
 
   return (
@@ -183,14 +217,16 @@ export function HandwritingPad({
           onPointerCancel={onUp}
         />
       </div>
-      <div className="mt-2 flex gap-2">
-        <Btn onClick={undo} disabled={!strokes.current.length}>
-          ↶ Undo
-        </Btn>
-        <Btn onClick={clear} disabled={!strokes.current.length}>
-          🧽 Clear
-        </Btn>
-      </div>
+      {!readOnly && (
+        <div className="mt-2 flex gap-2">
+          <Btn onClick={undo} disabled={!strokes.current.length}>
+            ↶ Undo
+          </Btn>
+          <Btn onClick={clear} disabled={!strokes.current.length}>
+            🧽 Clear
+          </Btn>
+        </div>
+      )}
     </div>
   )
 }
