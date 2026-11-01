@@ -66,7 +66,7 @@ The school handed out a mock test (review sheet) for each midterm, so the **form
 | | 11 | Color the circle next to the most correct answer. (5) | details, characters, genre |
 | | 12 | True or False. (3) | |
 | | 13 | Answer the questions in complete sentences. (2, ✍️: one from the story, one about you) | |
-| 4 Reading Comprehension — informational text (16%) | — | The text | Look Both Ways! (the scope also names *Get Ready*, which isn't in the photographed material) |
+| 4 Reading Comprehension — informational text (16%) | — | The text | Look Both Ways! ("Get Ready" in the teacher's scope is only a small picture in the book, not a text) |
 | | 14 | Color the circle next to the most correct answer. (3, incl. genre) | |
 | | 15 | True or False. (3) | |
 | | 16 | Answer the questions in complete sentences. (2, ✍️) | |
