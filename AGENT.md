@@ -65,7 +65,7 @@ test-raw-material/my-view/<story>/story.md   myView story texts (transcribed; th
 5. Read the exam's README.md before starting work
 
 ## Building an exam's content
-1. Read every image in `test-raw-material/<slug>/` (HEIC: convert with `sips -s format jpeg -Z 1600` into the scratchpad first).
+1. Read every image in `test-raw-material/<slug>/`. Convert HEIC files in the scratchpad first. If `sips -s format jpeg -Z 1600` produces a black picture, decode the original with `heif-convert`. Verify the transcription against the visible pages before deleting myView photos.
 2. Write the spec in `src/exams/<slug>/README.md` (scope, sections, question types) and commit it **before** implementing.
 3. Implement the question banks in `src/exams/<slug>/data/` using the shared `components/quiz` types; the exam page just passes sections to `<QuizExam>`.
 4. Navigation uses search params (`?mode=extra&section=<id>&part=<n>`, `?mode=mixed&size=<n>&seed=<n>`) defined by `validateSearch` in the route file. `QuizExam` has three modes: workbook (parts with `source`, the default landing), extra practice (`mode=extra`, parts without `source`; the button only shows when such parts exist) and mixed review (`mode=mixed`, with checkboxes to choose sections; `&pick=` ids). With `mixOnly`, sections without `readFirst` get no cards and are practiced only through the mixed test.

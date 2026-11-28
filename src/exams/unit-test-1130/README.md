@@ -15,3 +15,16 @@ Grade 1, Weeks 11–12. The study guide in `test-raw-material/unit-test-1130/` s
 Workbook review follows the supplied pages, with blank answers and page references. Extra practice gives fresh examples at the same reading level. Mixed review uses activities that supply their own context. Open-book sections include the verses next to the questions. Writing and drawing use the existing handwriting pad.
 
 The [page-by-page myView transcription](../../../test-raw-material/my-view/poetry-collection/story.md) records the printed text, activities and picture details. Question illustrations are original, with dialogue typeset separately so it stays legible on an iPad.
+
+## First edition
+
+There are 116 workbook-review cards and 39 extra-practice cards across eight sections. A card may contain several matching pairs or punctuation rows.
+
+The four [illustrations](images/) were made with the built-in image generator for these scenes.
+
+| Image | Scene brief |
+| --- | --- |
+| rose-and-the-guard.webp | A uniformed guard on the left talks with a girl visiting a friend outside a community building. |
+| classroom.webp | Ms. Lin stands at the board with a butterfly drawing, and Miffy raises her hand from her desk. |
+| ocean.webp | Striped fish and a sea turtle swim above a crab and seaweed. Children may describe any visible detail. |
+| seasons.webp | Across the top, a bear digs in fall and sleeps in its den in winter. Across the bottom, a brown fox matches the dirt and a white fox matches the snow. |

@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as FormativeTest3RouteImport } from './routes/formative-test-3'
 import { Route as Grade1Midterm1RouteImport } from './routes/grade-1-midterm-1'
 import { Route as Grade1Midterm1PapersRouteImport } from './routes/grade-1-midterm-1-papers'
+import { Route as UnitTest1130RouteImport } from './routes/unit-test-1130'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const Grade1Midterm1PapersRoute = Grade1Midterm1PapersRouteImport.update({
   path: '/grade-1-midterm-1-papers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UnitTest1130Route = UnitTest1130RouteImport.update({
+  id: '/unit-test-1130',
+  path: '/unit-test-1130',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/formative-test-3': typeof FormativeTest3Route
   '/grade-1-midterm-1': typeof Grade1Midterm1Route
   '/grade-1-midterm-1-papers': typeof Grade1Midterm1PapersRoute
+  '/unit-test-1130': typeof UnitTest1130Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/formative-test-3': typeof FormativeTest3Route
   '/grade-1-midterm-1': typeof Grade1Midterm1Route
   '/grade-1-midterm-1-papers': typeof Grade1Midterm1PapersRoute
+  '/unit-test-1130': typeof UnitTest1130Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,6 +61,7 @@ export interface FileRoutesById {
   '/formative-test-3': typeof FormativeTest3Route
   '/grade-1-midterm-1': typeof Grade1Midterm1Route
   '/grade-1-midterm-1-papers': typeof Grade1Midterm1PapersRoute
+  '/unit-test-1130': typeof UnitTest1130Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -61,18 +70,21 @@ export interface FileRouteTypes {
     | '/formative-test-3'
     | '/grade-1-midterm-1'
     | '/grade-1-midterm-1-papers'
+    | '/unit-test-1130'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/formative-test-3'
     | '/grade-1-midterm-1'
     | '/grade-1-midterm-1-papers'
+    | '/unit-test-1130'
   id:
     | '__root__'
     | '/'
     | '/formative-test-3'
     | '/grade-1-midterm-1'
     | '/grade-1-midterm-1-papers'
+    | '/unit-test-1130'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -80,6 +92,7 @@ export interface RootRouteChildren {
   FormativeTest3Route: typeof FormativeTest3Route
   Grade1Midterm1Route: typeof Grade1Midterm1Route
   Grade1Midterm1PapersRoute: typeof Grade1Midterm1PapersRoute
+  UnitTest1130Route: typeof UnitTest1130Route
 }
 
 declare module '@tanstack/react-router' {
@@ -112,6 +125,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Grade1Midterm1PapersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/unit-test-1130': {
+      id: '/unit-test-1130'
+      path: '/unit-test-1130'
+      fullPath: '/unit-test-1130'
+      preLoaderRoute: typeof UnitTest1130RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -120,6 +140,7 @@ const rootRouteChildren: RootRouteChildren = {
   FormativeTest3Route: FormativeTest3Route,
   Grade1Midterm1Route: Grade1Midterm1Route,
   Grade1Midterm1PapersRoute: Grade1Midterm1PapersRoute,
+  UnitTest1130Route: UnitTest1130Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

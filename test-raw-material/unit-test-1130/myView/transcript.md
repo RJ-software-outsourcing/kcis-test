@@ -1,0 +1,1 @@
+../../my-view/poetry-collection/story.md

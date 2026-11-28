@@ -2,3 +2,8 @@ node_modules
 dist
 *.tsbuildinfo
 .DS_Store
+
+# Keep original textbook photos out of this unit's source material.
+/test-raw-material/unit-test-1130/myView/*
+!/test-raw-material/unit-test-1130/myView/*.md
+!/test-raw-material/unit-test-1130/myView/*.txt
