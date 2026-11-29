@@ -295,7 +295,7 @@ function Step({
   const result = progress[mix.item.id]
   // Only count down when the answer was given here, not when coming back to an answered one.
   const [initial] = useState(result)
-  const autoNext = result === 'correct' && initial !== 'correct'
+  const autoNext = !mix.item.help && result === 'correct' && initial !== 'correct'
   useEffect(() => {
     if (!autoNext) return
     const t = setTimeout(onNext, AUTO_NEXT_SECONDS * 1000)

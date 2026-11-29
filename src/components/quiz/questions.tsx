@@ -61,7 +61,7 @@ function Choice({ item, number }: { item: WithId<ChoiceItem>; number: number }) 
   }
 
   return (
-    <Card number={number} result={picked ? (correct ? 'correct' : 'wrong') : undefined}>
+    <Card number={number} help={item.help} result={picked ? (correct ? 'correct' : 'wrong') : undefined}>
       {item.picture && <Picture emoji={item.picture} />}
       {(item.prompt || speakText) && (
         <div className="mt-2 flex items-start gap-3">
@@ -168,7 +168,7 @@ function Match({ item, number }: { item: WithId<MatchItem>; number: number }) {
   }
 
   return (
-    <Card number={number} result={checked ? (allRight ? 'correct' : 'wrong') : undefined}>
+    <Card number={number} help={item.help} result={checked ? (allRight ? 'correct' : 'wrong') : undefined}>
       <p className="mb-3 text-lg text-slate-600">Tap a word, then tap what it matches.</p>
       <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,5fr)] gap-x-4 gap-y-3">
         <div className="space-y-3">
@@ -238,7 +238,7 @@ function Write({ item, number }: { item: WithId<WriteItem>; number: number }) {
   const [revealed, setRevealed] = useState(false)
 
   return (
-    <Card number={number} result={result}>
+    <Card number={number} help={item.help} result={result}>
       {item.picture && <Picture emoji={item.picture} />}
       {item.code && (
         <div className="flex justify-center gap-2">
@@ -355,7 +355,7 @@ function PredictChoice({
   const right = picked === item.answer
 
   return (
-    <Card number={number} result={picked ? (right ? 'correct' : 'wrong') : undefined}>
+    <Card number={number} help={item.help} result={picked ? (right ? 'correct' : 'wrong') : undefined}>
       <StoryBox text={item.before} tone="before" />
       <PredictQuestion text={item.question} />
       <div className="mt-3 flex flex-wrap gap-3">
@@ -417,7 +417,7 @@ function PredictWrite({ item, number }: { item: WithId<PredictItem>; number: num
   const [shown, setShown] = useState(!!result)
 
   return (
-    <Card number={number} result={result ? 'done' : undefined}>
+    <Card number={number} help={item.help} result={result ? 'done' : undefined}>
       <StoryBox text={item.before} tone="before" />
       <PredictQuestion text={item.question} />
       <div className="mt-3">
@@ -484,7 +484,7 @@ function Select({ item, number }: { item: WithId<SelectItem>; number: number }) 
   }
 
   return (
-    <Card number={number} result={checked ? (allRight ? 'correct' : 'wrong') : undefined}>
+    <Card number={number} help={item.help} result={checked ? (allRight ? 'correct' : 'wrong') : undefined}>
       {item.prompt && (
         <div className="flex items-start gap-3">
           <p className="flex-1 text-xl font-semibold text-slate-700">{item.prompt}</p>
@@ -573,7 +573,7 @@ function Order({ item, number }: { item: WithId<OrderItem>; number: number }) {
   )
 
   return (
-    <Card number={number} result={checked ? (allRight ? 'correct' : 'wrong') : undefined}>
+    <Card number={number} help={item.help} result={checked ? (allRight ? 'correct' : 'wrong') : undefined}>
       {item.prompt && <p className="text-xl font-semibold text-slate-700">{item.prompt}</p>}
       <div
         className={`mt-3 flex min-h-16 gap-2 rounded-xl border-2 border-dashed border-slate-300 p-2 ${
@@ -670,7 +670,7 @@ function Multi({ item, number }: { item: WithId<MultiItem>; number: number }) {
   }
 
   return (
-    <Card number={number} result={checked ? (allRight ? 'correct' : 'wrong') : undefined}>
+    <Card number={number} help={item.help} result={checked ? (allRight ? 'correct' : 'wrong') : undefined}>
       {item.prompt && <p className="mb-3 text-2xl leading-relaxed">{item.prompt}</p>}
       <div className="space-y-3">
         {item.rows.map((row, i) => {

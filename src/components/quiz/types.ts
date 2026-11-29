@@ -2,8 +2,19 @@ import type { ComponentType } from 'react'
 
 export type Result = 'correct' | 'wrong' | 'done'
 
+export interface ItemHelp {
+  term: string
+  definition: string
+  example: string
+  reason: string
+}
+
+interface WithHelp {
+  help?: ItemHelp
+}
+
 /** Multiple choice. `___` in the prompt is rendered as a blank and filled with the answer once correct. */
-export interface ChoiceItem {
+export interface ChoiceItem extends WithHelp {
   kind: 'choice'
   prompt?: string
   /** Large emoji picture */
@@ -22,13 +33,13 @@ export interface ChoiceItem {
 }
 
 /** Tap a word on the left, then its match on the right. */
-export interface MatchItem {
+export interface MatchItem extends WithHelp {
   kind: 'match'
   pairs: { left: string; right: string }[]
 }
 
 /** Handwriting answer, self-checked against `answer` (if any). */
-export interface WriteItem {
+export interface WriteItem extends WithHelp {
   kind: 'write'
   prompt?: string
   picture?: string
@@ -46,7 +57,7 @@ export interface WriteItem {
  * Read, predict, then read on to check and correct the prediction.
  * Without `options`, the child writes the prediction and self-checks it.
  */
-export interface PredictItem {
+export interface PredictItem extends WithHelp {
   kind: 'predict'
   before: string
   question: string
@@ -57,7 +68,7 @@ export interface PredictItem {
 }
 
 /** Tap every word in `text` that matches (e.g. "Underline the nouns"). Words are compared without case or punctuation. */
-export interface SelectItem {
+export interface SelectItem extends WithHelp {
   kind: 'select'
   /** What to look for, e.g. "Tap the words with short e." */
   prompt?: string
@@ -70,7 +81,7 @@ export interface SelectItem {
 }
 
 /** Tap the pieces in the right order (ABC order, story events, words of a sentence). */
-export interface OrderItem {
+export interface OrderItem extends WithHelp {
   kind: 'order'
   prompt?: string
   /** In the correct order */
@@ -94,7 +105,7 @@ export interface MultiRow {
  * Several short questions in one card (e.g. three "🔊 Which vowel?" rows, or three
  * "pick the right verb" sentences). Checked together; right when every row is right.
  */
-export interface MultiItem {
+export interface MultiItem extends WithHelp {
   kind: 'multi'
   prompt?: string
   /** Options shared by every row, always in this order (e.g. a e i o u) */

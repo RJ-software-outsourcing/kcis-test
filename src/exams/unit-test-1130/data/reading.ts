@@ -1,6 +1,7 @@
 import { defineSection } from '../../../components/quiz/types'
 import { choice, order, write } from '../../grade-1-midterm-1/helpers'
 import { BearPoem, BothPoems, FoxPoem, NurseryRhyme, PictureDetails } from '../ReadingCards'
+import { genres, poetryHelp, rhyme, rhythm, synthesis, textEvidence, verseLine } from './help'
 
 export const poetry = defineSection({
   id: 'poetry',
@@ -14,25 +15,52 @@ export const poetry = defineSection({
       title: 'Read the rhyme about the mouse and the clock.',
       aside: NurseryRhyme,
       items: [
-        write('How is poetry different from informational text?', 'One answer is “Poetry is written in lines and can have a beat. Informational text gives facts.”', { lines: 3 }),
+        write(
+          'How is poetry different from informational text?', 'One answer is “Poetry is written in lines and can have a beat. Informational text gives facts.”',
+          {
+            lines: 3,
+            ...poetryHelp('Listen to “dock” and “clock” at the ends of two lines. The rhyme and the beat help you hear the poem. An informational page might tell how a clock works.'),
+          },
+        ),
       ],
     },
     {
       source: 'myView p. 131 · Poetry Anchor Chart',
       title: 'Read the words and clap the beat.',
       items: [
-        choice('Which word rhymes with “cat”?', 'rat', ['cut', 'cot']),
-        choice('Say “The mouse ran up the clock.” Clap on “mouse,” “up,” and “clock.” What do the claps show?', 'the beat of the line', ['the number of lines', 'the words that rhyme']),
+        choice(
+          'Which word rhymes with “cat”?', 'rat', ['cut', 'cot'],
+          rhyme('Say “cat” and “rat.” Both end with the sound “at.” “Cut” and “cot” end with t, but their middle sounds are different.'),
+        ),
+        choice(
+          'Say “The mouse ran up the clock.” Clap on “mouse,” “up,” and “clock.” What do the claps show?', 'the beat of the line', ['the number of lines', 'the words that rhyme'],
+          rhythm('Say it as “the MOUSE ran UP the CLOCK.” The claps land on the three strong beats you can hear.'),
+        ),
       ],
     },
     {
       title: 'Look and listen for patterns in the words.',
       items: [
-        choice('What do you call one row of words in a poem?', 'a line', ['a page', 'a title']),
-        choice('Which pair of words rhymes?', 'coat and boat', ['coat and cat', 'coat and cold']),
-        choice('Tap your knees as you say “The fox ran up the hill.” What are you tapping?', 'the rhythm', ['the title', 'the rhyme']),
-        choice('Read these lines.\nA fox ran by.\nA bird flew high.\nWhich words rhyme?', 'by and high', ['fox and flew', 'bird and ran']),
-        write('Finish the line with a word that rhymes with “day.” The pups run out to ___.', 'One answer is “play.”'),
+        choice(
+          'What do you call one row of words in a poem?', 'a line', ['a page', 'a title'],
+          verseLine('“In icy winter” is one line. “My coat turns white.” begins the next line, even though the same thought continues.'),
+        ),
+        choice(
+          'Which pair of words rhymes?', 'coat and boat', ['coat and cat', 'coat and cold'],
+          rhyme('“Coat” and “boat” share the sound “oat.” Hear how the first sound changes while the rest sounds the same.'),
+        ),
+        choice(
+          'Tap your knees as you say “The fox ran up the hill.” What are you tapping?', 'the rhythm', ['the title', 'the rhyme'],
+          rhythm('Listen to “the FOX ran UP the HILL.” The taps on the strong words follow the rhythm.'),
+        ),
+        choice(
+          'Read these lines.\nA fox ran by.\nA bird flew high.\nWhich words rhyme?', 'by and high', ['fox and flew', 'bird and ran'],
+          rhyme('Say the last word of each line. “By” and “high” end in the same long i sound even though their letters look different.'),
+        ),
+        write(
+          'Finish the line with a word that rhymes with “day.” The pups run out to ___.', 'One answer is “play.”',
+          rhyme('“Play” has the same ending sound as “day.” It also makes sense as something pups run out to do.'),
+        ),
       ],
     },
   ],
@@ -61,7 +89,13 @@ export const longSleep = defineSection({
       title: 'Answer in complete sentences.',
       aside: BearPoem,
       items: [
-        write('What makes this reading poetry?', 'It has a beat and rhyming words like “sleep” and “deep.”', { lines: 2 }),
+        write(
+          'What makes this reading poetry?', 'It has a beat and rhyming words like “sleep” and “deep.”',
+          {
+            lines: 2,
+            ...poetryHelp('Read “I sleep and sleep” and “And snowfalls deep.” The poet chose “sleep” and “deep” so the ends of those lines sound alike.'),
+          },
+        ),
         write('Have you ever seen snow? What was it like? If you have never seen snow, describe how you imagine it.', undefined, { lines: 3 }),
       ],
     },
@@ -70,8 +104,17 @@ export const longSleep = defineSection({
       title: 'Read closely. Use words from the poem.',
       aside: BearPoem,
       items: [
-        write('Read the first four lines aloud. Clap the beat. Write two words you clapped on.', 'For example, “day” and “play.” Other beats are possible.', { lines: 2 }),
-        choice('Which line tells what the bear does when winter comes?', 'I sleep and sleep', ['I eat all day.', 'Then dig my den—']),
+        write(
+          'Read the first four lines aloud. Clap the beat. Write two words you clapped on.', 'For example, “day” and “play.” Other beats are possible.',
+          {
+            lines: 2,
+            ...rhythm('Read “I eat all day” aloud. Try a clap on “eat” and another on “day.” Choose two words where you felt a beat.'),
+          },
+        ),
+        choice(
+          'Which line tells what the bear does when winter comes?', 'I sleep and sleep', ['I eat all day.', 'Then dig my den—'],
+          textEvidence('“I sleep and sleep” tells the bear’s winter action. Eating and digging happen earlier in the poem.'),
+        ),
       ],
     },
     {
@@ -79,15 +122,35 @@ export const longSleep = defineSection({
       title: 'Find one rhyme in the poem. Add one of your own.',
       aside: BearPoem,
       items: [
-        write('Which words rhyme with “day”?', 'Two examples are “play” and “way.”', { lines: 2 }),
-        write('Which words rhyme with “sleep”?', 'Two examples are “deep” and “sheep.”', { lines: 2 }),
+        write(
+          'Which words rhyme with “day”?', 'Two examples are “play” and “way.”',
+          {
+            lines: 2,
+            ...rhyme('“Play” in the poem has the same long a sound as “day.” Another word with that sound is “way.”'),
+          },
+        ),
+        write(
+          'Which words rhyme with “sleep”?', 'Two examples are “deep” and “sheep.”',
+          {
+            lines: 2,
+            ...rhyme('Listen to “sleep” and “deep” in the poem. They both end in “eep.” A new word with that sound is “sheep.”'),
+          },
+        ),
       ],
     },
     {
       source: 'myView p. 153',
       title: 'Read The Long Sleep aloud and clap with a partner.',
       aside: BearPoem,
-      items: [write('Clap the rhythm together. Write one line you clapped.', 'One line is “I eat all day.”', { lines: 2 })],
+      items: [
+        write(
+          'Clap the rhythm together. Write one line you clapped.', 'One line is “I eat all day.”',
+          {
+            lines: 2,
+            ...rhythm('One partner can read “I eat all day” while the other claps. Try switching roles to hear the beat again.'),
+          },
+        ),
+      ],
     },
     {
       title: 'Use clues from the poem.',
@@ -96,7 +159,10 @@ export const longSleep = defineSection({
         order('What does the bear do first, next, and last?', ['It eats all day.', 'It digs its den.', 'It sleeps through winter.'], { vertical: true }),
         choice('Which words help you picture fall?', 'red leaves', ['snowfalls deep', 'winter’s chill']),
         choice('Why does the poet use “sleep” twice in one line?', 'To show that the bear sleeps a long time.', ['To show that two bears are sleeping.', 'To show that the bear wakes twice.']),
-        write('Find a line that tells how the bear feels after eating.', '“Full and happy,”'),
+        write(
+          'Find a line that tells how the bear feels after eating.', '“Full and happy,”',
+          textEvidence('“Full and happy” gives two clues about the bear after eating. Those exact words support your answer.'),
+        ),
       ],
     },
   ],
@@ -125,8 +191,20 @@ export const changes = defineSection({
       title: 'Answer in complete sentences.',
       aside: FoxPoem,
       items: [
-        write('What makes this reading a poem?', 'It is written in lines and has rhythm and rhyme.', { lines: 2 }),
-        write('Is this poem fiction or nonfiction? How do you know?', 'It is nonfiction. It describes how a real arctic fox’s coat changes color.', { lines: 2 }),
+        write(
+          'What makes this reading a poem?', 'It is written in lines and has rhythm and rhyme.',
+          {
+            lines: 2,
+            ...poetryHelp('Look at the short lines about the fox. Listen to how “brown” and “down” sound at the ends of two lines. That sound pattern is one clue.'),
+          },
+        ),
+        write(
+          'Is this poem fiction or nonfiction? How do you know?', 'It is nonfiction. It describes how a real arctic fox’s coat changes color.',
+          {
+            lines: 2,
+            ...genres('The poem gives facts about an arctic fox. Its fur turns white in winter and helps it blend into snow. Those real details make this a nonfiction poem.'),
+          },
+        ),
       ],
     },
     {
@@ -134,22 +212,45 @@ export const changes = defineSection({
       title: 'Find the lines that give you clues.',
       aside: FoxPoem,
       items: [
-        write('Find two lines in the first half that rhyme. Write them.', '“My coat is brown.” and “I burrow down.”', { lines: 2 }),
-        write('Which line tells how the fox changes in winter?', '“My coat turns white.”', { lines: 2 }),
+        write(
+          'Find two lines in the first half that rhyme. Write them.', '“My coat is brown.” and “I burrow down.”',
+          {
+            lines: 2,
+            ...rhyme('“My coat is brown” ends in “brown.” “I burrow down” ends in “down.” Say those two words and listen to their matching sound.'),
+          },
+        ),
+        write(
+          'Which line tells how the fox changes in winter?', '“My coat turns white.”',
+          {
+            lines: 2,
+            ...textEvidence('Look for words that name a change. “My coat turns white” tells exactly what happens to the fox’s fur.'),
+          },
+        ),
       ],
     },
     {
       source: 'myView p. 153',
       title: 'Make a picture for two rhyming lines.',
       aside: FoxPoem,
-      items: [write('Choose two lines in Changes that rhyme. Draw what they describe.', undefined, { lines: 0, draw: true })],
+      items: [
+        write(
+          'Choose two lines in Changes that rhyme. Draw what they describe.', undefined,
+          {
+            lines: 0, draw: true,
+            ...rhyme('You could draw a brown fox digging down. Your picture would show both “My coat is brown” and “I burrow down.”'),
+          },
+        ),
+      ],
     },
     {
       title: 'Read for meaning and rhyme.',
       aside: FoxPoem,
       items: [
         choice('Who is “I” in this poem?', 'the fox', ['the bear', 'the poet looking at a fox']),
-        choice('Which line ends in a word that rhymes with “white”?', 'Day or night.', ['I blend with dirt.', 'In icy winter']),
+        choice(
+          'Which line ends in a word that rhymes with “white”?', 'Day or night.', ['I blend with dirt.', 'In icy winter'],
+          rhyme('Listen to the last word of “Day or night.” The words “night” and “white” both end in the sound “ite.”'),
+        ),
         write('How does a brown coat help this fox in summer?', 'Its brown coat blends with the dirt.', { lines: 2 }),
       ],
     },
@@ -184,9 +285,21 @@ export const collection = defineSection({
       title: 'Look back at both poems. Answer in sentences.',
       aside: BothPoems,
       items: [
-        write('What makes these texts poetry?', 'They have lines, rhythm, and words that rhyme.', { lines: 2 }),
+        write(
+          'What makes these texts poetry?', 'They have lines, rhythm, and words that rhyme.',
+          {
+            lines: 2,
+            ...poetryHelp('Try one pair from each poem. “Day” and “play” rhyme in the bear poem. “Brown” and “down” rhyme in the fox poem.'),
+          },
+        ),
         write('Why does the author use the words “chill” and “icy”?', 'They help us imagine how cold winter feels.', { lines: 2 }),
-        write('How is the bear like the fox? Use a detail from each poem.', 'Both change in winter. The bear sleeps in its den. The fox’s coat turns white.', { lines: 3 }),
+        write(
+          'How is the bear like the fox? Use a detail from each poem.', 'Both change in winter. The bear sleeps in its den. The fox’s coat turns white.',
+          {
+            lines: 3,
+            ...textEvidence('Look for one winter detail in each poem. The bear sleeps and the fox grows a white coat. Together these details show two ways animals change in winter.'),
+          },
+        ),
       ],
     },
     {
@@ -194,23 +307,55 @@ export const collection = defineSection({
       title: 'Look at each pair of pictures. What did you learn?',
       aside: PictureDetails,
       items: [
-        write('Look at the top two pictures. How does the bear get ready for winter?', 'The bear digs a den in fall so it has a place to sleep in winter.', { lines: 2 }),
-        write('Look at the bottom two pictures. What do you learn about the fox’s coat?', 'Its coat matches the brown dirt in summer and the white snow in winter.', { lines: 2 }),
+        write(
+          'Look at the top two pictures. How does the bear get ready for winter?', 'The bear digs a den in fall so it has a place to sleep in winter.',
+          {
+            lines: 2,
+            ...synthesis('First the bear digs. Later it sleeps in a den surrounded by snow. Seeing both helps you work out why it dug that hole.'),
+          },
+        ),
+        write(
+          'Look at the bottom two pictures. What do you learn about the fox’s coat?', 'Its coat matches the brown dirt in summer and the white snow in winter.',
+          {
+            lines: 2,
+            ...synthesis('The brown coat matches dirt. The white coat matches snow. Together the pictures show how the fox stays hard to see in two seasons.'),
+          },
+        ),
       ],
     },
     {
       source: 'myView p. 160',
       title: 'Use a detail about each animal to make a new understanding.',
       aside: PictureDetails,
-      items: [write('What do both poems help you understand about animals and the seasons?', 'Animals change in different ways when winter comes. The bear sleeps in its den, and the fox grows a white coat.', { lines: 3 })],
+      items: [
+        write(
+          'What do both poems help you understand about animals and the seasons?', 'Animals change in different ways when winter comes. The bear sleeps in its den, and the fox grows a white coat.',
+          {
+            lines: 3,
+            ...synthesis('Put the sleeping bear beside the white fox in your mind. Both live through winter, and each has its own way of doing that.'),
+          },
+        ),
+      ],
     },
     {
       title: 'Put clues from both poems together.',
       aside: PictureDetails,
       items: [
-        choice('Which idea fits both poems?', 'Animals have different ways to live through winter.', ['All animals sleep through winter.', 'All animals turn white in winter.']),
-        choice('Which pair of details shows how both animals use the ground?', 'The bear digs a den. The fox burrows in dirt.', ['The bear digs a den. The fox climbs a tree.', 'The bear makes a nest. The fox burrows in dirt.']),
-        write('What could you learn from both poems that one poem alone would not show?', 'One animal changes what it does. The other changes how it looks.', { lines: 2 }),
+        choice(
+          'Which idea fits both poems?', 'Animals have different ways to live through winter.', ['All animals sleep through winter.', 'All animals turn white in winter.'],
+          synthesis('Check your idea against each animal. Sleeping fits the bear. A white winter coat fits the fox. An idea about different ways to live through winter fits both.'),
+        ),
+        choice(
+          'Which pair of details shows how both animals use the ground?', 'The bear digs a den. The fox burrows in dirt.', ['The bear digs a den. The fox climbs a tree.', 'The bear makes a nest. The fox burrows in dirt.'],
+          synthesis('“Then dig my den” puts the bear in the ground. “I burrow down” shows how the fox uses the ground, too.'),
+        ),
+        write(
+          'What could you learn from both poems that one poem alone would not show?', 'One animal changes what it does. The other changes how it looks.',
+          {
+            lines: 2,
+            ...synthesis('Reading about just the bear shows one way to live through winter. The fox’s change of color gives you a second way to compare with the bear’s long sleep.'),
+          },
+        ),
       ],
     },
   ],

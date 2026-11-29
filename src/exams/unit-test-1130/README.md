@@ -14,6 +14,8 @@ Grade 1, Weeks 11–12. The study guide in `test-raw-material/unit-test-1130/` s
 
 Workbook review follows the supplied pages, with blank answers and page references. Extra practice gives fresh examples at the same reading level. Mixed review uses activities that supply their own context. Open-book sections include the verses next to the questions. Writing and drawing use the existing handwriting pad.
 
+Every grammar card and selected poetry and reading-skills cards have a Help button. Before answering, students can read a definition and example, then choose **Explain this question** for the reasoning. After an answer is checked, Help shows the reasoning alongside the definition. Students tap **Next** when ready to leave a mixed-review card with help.
+
 The [page-by-page myView transcription](../../../test-raw-material/my-view/poetry-collection/story.md) records the printed text, activities and picture details. Question illustrations are original, with dialogue typeset separately so it stays legible on an iPad.
 
 ## First edition

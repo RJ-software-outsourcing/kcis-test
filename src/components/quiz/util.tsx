@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { ItemHelp, Result } from './types'
 
 /** Seeded PRNG (mulberry32), so a shared seed reproduces the same order. */
 export function seededRandom(seed: number): () => number {
@@ -122,11 +123,13 @@ export function WithBlanks({ text, fill }: { text: string; fill?: string | strin
 
 export function Card({
   number,
+  help,
   result,
   children,
 }: {
   number: number
-  result?: 'correct' | 'wrong' | 'done'
+  help?: ItemHelp
+  result?: Result
   children: ReactNode
 }) {
   const border =
@@ -136,10 +139,36 @@ export function Card({
         ? 'border-rose-400'
         : 'border-slate-200'
   return (
-    <div className={`relative rounded-2xl border-2 bg-white p-4 shadow-sm sm:p-5 ${border}`}>
+    <div className={`relative rounded-2xl border-2 bg-white px-4 pb-4 shadow-sm sm:px-5 sm:pb-5 ${help ? 'pt-8' : 'pt-4 sm:pt-5'} ${border}`}>
       <span className="absolute -top-3 -left-3 flex h-9 w-9 items-center justify-center rounded-full bg-indigo-600 text-lg font-bold text-white shadow">
         {number}
       </span>
+      {help && (
+        <details>
+          <summary
+            aria-label={`Help for question ${number}`}
+            className="absolute -top-5 right-3 flex min-h-12 min-w-12 cursor-pointer items-center rounded-lg text-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 [&::-webkit-details-marker]:hidden"
+          >
+            <span className="flex items-center gap-1.5 rounded-full border border-sky-300 bg-sky-50 px-3 py-0.5 text-xl font-semibold">
+              <span aria-hidden="true" className="flex size-5 items-center justify-center rounded-full border-2 text-sm font-bold">i</span>
+              Help
+            </span>
+          </summary>
+          <div className="mb-4 space-y-2 rounded-xl bg-sky-50 p-4 text-xl leading-relaxed text-slate-800">
+            <p className="font-bold text-sky-900">{help.term}</p>
+            <p>{help.definition}</p>
+            <p><span className="font-semibold">Example</span> · {help.example}</p>
+            {result ? (
+              <p className="border-t border-sky-200 pt-2 whitespace-pre-line">{help.reason}</p>
+            ) : (
+              <details className="border-t border-sky-200">
+                <summary className="min-h-12 cursor-pointer py-2 font-semibold text-sky-800">Explain this question</summary>
+                <p className="whitespace-pre-line">{help.reason}</p>
+              </details>
+            )}
+          </div>
+        </details>
+      )}
       {children}
     </div>
   )
