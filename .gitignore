@@ -3,7 +3,12 @@ dist
 *.tsbuildinfo
 .DS_Store
 
-# Keep original textbook photos out of this unit's source material.
-/test-raw-material/unit-test-1130/myView/*
-!/test-raw-material/unit-test-1130/myView/*.md
-!/test-raw-material/unit-test-1130/myView/*.txt
+# Only text transcriptions belong in myView folders, including nested stories.
+/test-raw-material/**/my-view/**
+!/test-raw-material/**/my-view/**/
+!/test-raw-material/**/my-view/**/*.md
+!/test-raw-material/**/my-view/**/*.txt
+/test-raw-material/**/myView/**
+!/test-raw-material/**/myView/**/
+!/test-raw-material/**/myView/**/*.md
+!/test-raw-material/**/myView/**/*.txt
