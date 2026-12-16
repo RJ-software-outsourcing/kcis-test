@@ -9,6 +9,7 @@ import type {
   MultiItem,
   OrderItem,
   PredictItem,
+  QuizImage,
   SelectItem,
   WriteItem,
 } from './types'
@@ -43,6 +44,19 @@ function Picture({ emoji }: { emoji: string }) {
   )
 }
 
+function Illustrations({ images }: { images: QuizImage[] }) {
+  return (
+    <div className="flex items-center justify-center gap-2">
+      {images.map(({ src, alt }, i) => (
+        <div key={src} className="flex min-w-0 items-center gap-2">
+          {i > 0 && <span className="text-3xl text-slate-500">→</span>}
+          <img src={src} alt={alt} className="h-32 min-w-0 w-32 object-contain" />
+        </div>
+      ))}
+    </div>
+  )
+}
+
 function Choice({ item, number }: { item: WithId<ChoiceItem>; number: number }) {
   const { progress, setResult } = useProgress()
   const options = useMemo(() => (item.keepOrder ? item.options : shuffle(item.options)), [item])
@@ -63,6 +77,7 @@ function Choice({ item, number }: { item: WithId<ChoiceItem>; number: number }) 
   return (
     <Card number={number} help={item.help} result={picked ? (correct ? 'correct' : 'wrong') : undefined}>
       {item.picture && <Picture emoji={item.picture} />}
+      {item.images && <Illustrations images={item.images} />}
       {(item.prompt || speakText) && (
         <div className="mt-2 flex items-start gap-3">
           {item.prompt && (
@@ -169,7 +184,9 @@ function Match({ item, number }: { item: WithId<MatchItem>; number: number }) {
 
   return (
     <Card number={number} help={item.help} result={checked ? (allRight ? 'correct' : 'wrong') : undefined}>
-      <p className="mb-3 text-lg text-slate-600">Tap a word, then tap what it matches.</p>
+      <p className="mb-3 text-xl text-slate-600">
+        Tap a {item.pairs[0]?.image ? 'picture' : 'word'} on the left, then its match on the right.
+      </p>
       <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,5fr)] gap-x-4 gap-y-3">
         <div className="space-y-3">
           {item.pairs.map((p, i) => (
@@ -181,7 +198,11 @@ function Match({ item, number }: { item: WithId<MatchItem>; number: number }) {
                 selected === i ? 'border-indigo-600 ring-4 ring-indigo-200' : 'border-slate-300'
               } ${assign[i] ? PAIR_COLORS[i % PAIR_COLORS.length] : 'bg-white'}`}
             >
-              <span className="flex-1">{p.left}</span>
+              {p.image ? (
+                <img className="mx-auto h-16 min-w-0 object-contain mix-blend-multiply" src={p.image.src} alt={p.image.alt} />
+              ) : (
+                <span className="flex-1">{p.left}</span>
+              )}
               {checked && <span>{isRight(i) ? '✅' : '❌'}</span>}
             </button>
           ))}
@@ -202,7 +223,9 @@ function Match({ item, number }: { item: WithId<MatchItem>; number: number }) {
                 <span className="flex-1">{r}</span>
                 {ownerIdx !== undefined && (
                   <span className="rounded-lg bg-white/70 px-2 text-base font-semibold">
-                    {item.pairs[ownerIdx].left}
+                    {item.pairs[ownerIdx].image ? (
+                      <img className="size-12 object-contain" {...item.pairs[ownerIdx].image} />
+                    ) : item.pairs[ownerIdx].left}
                   </span>
                 )}
               </button>
@@ -240,6 +263,7 @@ function Write({ item, number }: { item: WithId<WriteItem>; number: number }) {
   return (
     <Card number={number} help={item.help} result={result}>
       {item.picture && <Picture emoji={item.picture} />}
+      {item.images && <Illustrations images={item.images} />}
       {item.code && (
         <div className="flex justify-center gap-2">
           {item.code.map((s, i) => (
@@ -273,7 +297,7 @@ function Write({ item, number }: { item: WithId<WriteItem>; number: number }) {
       )}
       <div className="mt-3 flex flex-wrap items-center gap-3 text-xl">
         {item.answer ? (
-          revealed || result ? (
+          revealed || result === 'correct' ? (
             <>
               <span className="rounded-xl bg-amber-50 px-4 py-2 text-3xl font-bold tracking-wide text-amber-900">
                 {item.answer}
@@ -463,7 +487,7 @@ const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9']/g, '')
 
 function Select({ item, number }: { item: WithId<SelectItem>; number: number }) {
   const { progress, setResult } = useProgress()
-  const tokens = useMemo(() => item.text.split(/\s+/), [item])
+  const tokens = useMemo(() => item.text.match(/\S+|\n/g) ?? [], [item])
   const targets = useMemo(() => new Set(item.answers.map(norm)), [item])
   const optional = useMemo(() => new Set((item.optional ?? []).map(norm)), [item])
   const isTarget = (i: number) => targets.has(norm(tokens[i]))
@@ -493,6 +517,7 @@ function Select({ item, number }: { item: WithId<SelectItem>; number: number }) 
       )}
       <p className="mt-3 flex flex-wrap gap-2 text-2xl leading-relaxed">
         {tokens.map((t, i) => {
+          if (t === '\n') return <span key={i} className="basis-full" />
           const on = picked.has(i)
           const tone = !checked
             ? on

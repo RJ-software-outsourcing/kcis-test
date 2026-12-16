@@ -1,6 +1,6 @@
 import type { ItemHelp } from '../../../components/quiz/types'
 
-function concept(term: string, definition: string, example: string) {
+export function concept(term: string, definition: string, example: string) {
   return (reason: string): { help: ItemHelp } => ({
     help: { term, definition, example, reason },
   })

@@ -289,7 +289,11 @@ function SectionCard({ section, onOpen }: { section: Section; onOpen: () => void
       onClick={onOpen}
       className="flex flex-col rounded-2xl border-2 border-slate-200 bg-white p-5 text-left shadow-sm active:border-indigo-400"
     >
-      <span className="text-5xl">{section.emoji}</span>
+      {section.thumbnail ? (
+        <img className="size-20 object-contain" src={section.thumbnail} alt="" />
+      ) : (
+        <span className="text-5xl">{section.emoji}</span>
+      )}
       <span className="mt-2 text-2xl font-bold">{section.title}</span>
       <span className="text-lg text-slate-600">{section.subtitle}</span>
       {section.readFirst && (
@@ -361,7 +365,7 @@ function SectionView({
               type="button"
               aria-label={`Part ${i + 1}${sp.source ? ` (${sp.source})` : ''}`}
               onClick={() => onNavigate(section.id, i)}
-              className={`h-11 w-11 shrink-0 rounded-full border-2 text-lg font-semibold ${
+              className={`size-12 shrink-0 rounded-full border-2 text-xl font-semibold ${
                 i === part
                   ? 'border-indigo-600 bg-indigo-600 text-white'
                   : 'border-slate-300 bg-white'

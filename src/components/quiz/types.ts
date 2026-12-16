@@ -13,12 +13,19 @@ interface WithHelp {
   help?: ItemHelp
 }
 
+export interface QuizImage {
+  src: string
+  alt: string
+}
+
 /** Multiple choice. `___` in the prompt is rendered as a blank and filled with the answer once correct. */
 export interface ChoiceItem extends WithHelp {
   kind: 'choice'
   prompt?: string
   /** Large emoji picture */
   picture?: string
+  /** One illustration or a pair showing a change. */
+  images?: QuizImage[]
   /** Shown after answering, e.g. the picture's name */
   reveal?: string
   /** Text for the 🔊 button (only when the question needs sound, e.g. listening or a picture name). */
@@ -35,7 +42,7 @@ export interface ChoiceItem extends WithHelp {
 /** Tap a word on the left, then its match on the right. */
 export interface MatchItem extends WithHelp {
   kind: 'match'
-  pairs: { left: string; right: string }[]
+  pairs: { left: string; right: string; image?: QuizImage }[]
 }
 
 /** Handwriting answer, self-checked against `answer` (if any). */
@@ -43,6 +50,7 @@ export interface WriteItem extends WithHelp {
   kind: 'write'
   prompt?: string
   picture?: string
+  images?: QuizImage[]
   speak?: string
   /** Symbol code to decode (shown as tiles) */
   code?: string[]
@@ -143,7 +151,8 @@ export interface SectionInput {
   id: string
   title: string
   subtitle: string
-  emoji: string
+  emoji?: string
+  thumbnail?: string
   /** Heading the section card is listed under on the landing page (e.g. "Vocabulary") */
   group?: string
   /** Story to read first (e.g. "myView 1.1 p.16–35"). Such sections are left out of the mixed review. */

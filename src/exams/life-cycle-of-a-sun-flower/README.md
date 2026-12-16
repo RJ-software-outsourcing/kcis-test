@@ -15,3 +15,9 @@ The [page-by-page transcription](../../../test-raw-material/my-view/life-cycle-o
 | Writing | 57, 74, 80, 87–89 | Write a main idea, use relevant details and sequence words, draw supporting graphics, fix statements and answer in complete sentences. |
 
 Use the shared quiz with source pages, blank handwriting and drawing pads, extra practice and mixed review. The first two sections include the reading and stay out of mixed review. Other cards carry their own context. For p. 78, give a short clue where two verbs could fit. For p. 83, include the title so readers can mark both occurrences of “stems” and find all five words. Use newly generated artwork for picture prompts and the life cycle. Never use the textbook photos in the site.
+
+## Review options
+
+The landing page links to guided reading and a 10-question check. The check is the extra practice for “Read and find clues.” Its headings and glossary stay closed until the reader asks for them. The landing page also offers the complete illustrated reading, growth diagram and glossary.
+
+The seven sections have 103 workbook cards and 54 extra cards. Mixed review can draw from 79 tap-only cards, with writing and drawing available separately. A card can contain several pairs or rows. The [artwork notes](artwork.md) include the prompts for all 25 illustrations.
