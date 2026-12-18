@@ -12,3 +12,6 @@ dist
 !/test-raw-material/**/myView/**/
 !/test-raw-material/**/myView/**/*.md
 !/test-raw-material/**/myView/**/*.txt
+
+# Additional copies of myView pages 40 and 88 filed outside the book folders.
+/test-raw-material/grade-1-midterm-1/IT/vocabulary/IMG_282[78].[Hh][Ee][Ii][Cc]
