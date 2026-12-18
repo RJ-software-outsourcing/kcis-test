@@ -51,6 +51,9 @@ export function MixPicker({
   const { done, clear } = useMixDone()
   const all = mixableSections(sections, true)
   const writingTasks = writingTaskCount(all)
+  const hasDrawing = all.some((s) => s.parts.some((p) =>
+    !p.aside && p.items.some((i) => i.kind === 'write' && i.draw),
+  ))
   const [excluded, setExcluded] = useState(() => loadExcluded(examId))
   const save = (next: Set<string>) => {
     setExcluded(next)
@@ -140,10 +143,10 @@ export function MixPicker({
             className="rounded-xl bg-white px-3 text-lg"
           >
             <span className="flex-1">
-              ✍️ Writing &amp; drawing
+              ✍️ {hasDrawing ? 'Writing & drawing' : 'Writing'}
               <span className="block text-base text-slate-500">
-                Questions you answer with Apple Pencil or your finger: spelling, writing words
-                and sentences, drawing. Without this tick, every question is answered by tapping.
+                Use Apple Pencil or your finger to write words and sentences{hasDrawing && ' or draw pictures'}.
+                Leave this off to answer by tapping.
               </span>
             </span>
             <span className="text-base text-slate-500">{writingTasks}</span>

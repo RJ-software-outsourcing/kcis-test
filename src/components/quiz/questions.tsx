@@ -47,10 +47,10 @@ function Picture({ emoji }: { emoji: string }) {
 function Illustrations({ images }: { images: QuizImage[] }) {
   return (
     <div className="flex items-center justify-center gap-2">
-      {images.map(({ src, alt }, i) => (
+      {images.map(({ src, alt, scene }, i) => (
         <div key={src} className="flex min-w-0 items-center gap-2">
           {i > 0 && <span className="text-3xl text-slate-500">→</span>}
-          <img src={src} alt={alt} className="h-32 min-w-0 w-32 object-contain" />
+          <img src={src} alt={alt} className={`min-w-0 object-contain ${scene ? 'size-52 rounded-xl' : 'size-32'}`} />
         </div>
       ))}
     </div>
@@ -599,6 +599,7 @@ function Order({ item, number }: { item: WithId<OrderItem>; number: number }) {
 
   return (
     <Card number={number} help={item.help} result={checked ? (allRight ? 'correct' : 'wrong') : undefined}>
+      {item.images && <Illustrations images={item.images} />}
       {item.prompt && <p className="text-xl font-semibold text-slate-700">{item.prompt}</p>}
       <div
         className={`mt-3 flex min-h-16 gap-2 rounded-xl border-2 border-dashed border-slate-300 p-2 ${

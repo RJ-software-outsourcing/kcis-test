@@ -16,3 +16,7 @@ The Unit Test box in `test-raw-material/unit-test-1221/instruction.HEIC` and the
 | Make inferences | myView p. 198, LAW p. 35 | Combine clues with what you know. Explain the boys’ feelings, goals and actions. Predict what might happen next. |
 
 Use the [transcription](../../../test-raw-material/my-view/bigger-shoes-for-the-big-race/story.md) for the open-book reading. Keep the three sections about this play out of mixed review. Clarify when a question asks about Timmy’s own shoes at the start or the pair he receives later. Accept different well-supported ideas on open questions. Use original illustrations for picture prompts and omit drawing tasks, keeping the writing portion of combined activities. Include extra practice for each section.
+
+## Practice options
+
+The exam has 113 workbook cards and 53 extra cards. A card can include several rows or pairs. The landing page opens the illustrated play, guided reading or a 10-question check in two parts. Mixed review includes 82 tap-only cards and 28 optional handwriting cards. The [artwork notes](artwork.md) record the prompts for the 16 illustrations.

@@ -15,6 +15,7 @@ import { Route as Grade1Midterm1RouteImport } from './routes/grade-1-midterm-1'
 import { Route as Grade1Midterm1PapersRouteImport } from './routes/grade-1-midterm-1-papers'
 import { Route as LifeCycleOfASunFlowerRouteImport } from './routes/life-cycle-of-a-sun-flower'
 import { Route as UnitTest1130RouteImport } from './routes/unit-test-1130'
+import { Route as UnitTest1221RouteImport } from './routes/unit-test-1221'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const UnitTest1130Route = UnitTest1130RouteImport.update({
   path: '/unit-test-1130',
   getParentRoute: () => rootRouteImport,
 } as any)
+const UnitTest1221Route = UnitTest1221RouteImport.update({
+  id: '/unit-test-1221',
+  path: '/unit-test-1221',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/grade-1-midterm-1-papers': typeof Grade1Midterm1PapersRoute
   '/life-cycle-of-a-sun-flower': typeof LifeCycleOfASunFlowerRoute
   '/unit-test-1130': typeof UnitTest1130Route
+  '/unit-test-1221': typeof UnitTest1221Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -62,6 +69,7 @@ export interface FileRoutesByTo {
   '/grade-1-midterm-1-papers': typeof Grade1Midterm1PapersRoute
   '/life-cycle-of-a-sun-flower': typeof LifeCycleOfASunFlowerRoute
   '/unit-test-1130': typeof UnitTest1130Route
+  '/unit-test-1221': typeof UnitTest1221Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -71,6 +79,7 @@ export interface FileRoutesById {
   '/grade-1-midterm-1-papers': typeof Grade1Midterm1PapersRoute
   '/life-cycle-of-a-sun-flower': typeof LifeCycleOfASunFlowerRoute
   '/unit-test-1130': typeof UnitTest1130Route
+  '/unit-test-1221': typeof UnitTest1221Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -81,6 +90,7 @@ export interface FileRouteTypes {
     | '/grade-1-midterm-1-papers'
     | '/life-cycle-of-a-sun-flower'
     | '/unit-test-1130'
+    | '/unit-test-1221'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -89,6 +99,7 @@ export interface FileRouteTypes {
     | '/grade-1-midterm-1-papers'
     | '/life-cycle-of-a-sun-flower'
     | '/unit-test-1130'
+    | '/unit-test-1221'
   id:
     | '__root__'
     | '/'
@@ -97,6 +108,7 @@ export interface FileRouteTypes {
     | '/grade-1-midterm-1-papers'
     | '/life-cycle-of-a-sun-flower'
     | '/unit-test-1130'
+    | '/unit-test-1221'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -106,6 +118,7 @@ export interface RootRouteChildren {
   Grade1Midterm1PapersRoute: typeof Grade1Midterm1PapersRoute
   LifeCycleOfASunFlowerRoute: typeof LifeCycleOfASunFlowerRoute
   UnitTest1130Route: typeof UnitTest1130Route
+  UnitTest1221Route: typeof UnitTest1221Route
 }
 
 declare module '@tanstack/react-router' {
@@ -152,6 +165,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UnitTest1130RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/unit-test-1221': {
+      id: '/unit-test-1221'
+      path: '/unit-test-1221'
+      fullPath: '/unit-test-1221'
+      preLoaderRoute: typeof UnitTest1221RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -162,6 +182,7 @@ const rootRouteChildren: RootRouteChildren = {
   Grade1Midterm1PapersRoute: Grade1Midterm1PapersRoute,
   LifeCycleOfASunFlowerRoute: LifeCycleOfASunFlowerRoute,
   UnitTest1130Route: UnitTest1130Route,
+  UnitTest1221Route: UnitTest1221Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

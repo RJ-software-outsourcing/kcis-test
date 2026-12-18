@@ -16,6 +16,8 @@ interface WithHelp {
 export interface QuizImage {
   src: string
   alt: string
+  /** Use more space for a scene with several details. */
+  scene?: boolean
 }
 
 /** Multiple choice. `___` in the prompt is rendered as a blank and filled with the answer once correct. */
@@ -92,6 +94,7 @@ export interface SelectItem extends WithHelp {
 export interface OrderItem extends WithHelp {
   kind: 'order'
   prompt?: string
+  images?: QuizImage[]
   /** In the correct order */
   pieces: string[]
   /** Show the pieces as a list (events) instead of in a row (words) */

@@ -61,9 +61,10 @@ export const matches = (pairs: Record<string, string>, size = 4): MatchItem[] =>
 
 /**
  * The three parts of a LAW vocabulary spread: choose the word (2 options),
- * match word ↔ definition, and use a word in a sentence with a picture.
+ * match word ↔ definition, and use a word in a sentence with an optional picture.
  */
 export function lawVocabParts(o: {
+  draw?: boolean
   /** e.g. ['IT LAW p.4', 'IT LAW p.5'] */
   pages: [string, string]
   /** [sentence with ___, answer, wrong option] in workbook order */
@@ -86,9 +87,10 @@ export function lawVocabParts(o: {
     },
     {
       source: o.pages[1],
-      title:
-        'Use one of the vocabulary words to make a sentence and draw a picture for your sentence.',
-      items: [write(`Words: ${words.join(', ')}`, undefined, { lines: 2, draw: true })],
+      title: o.draw === false
+        ? 'Use one of the vocabulary words to make a sentence.'
+        : 'Use one of the vocabulary words to make a sentence and draw a picture for your sentence.',
+      items: [write(`Words: ${words.join(', ')}`, undefined, { lines: 2, draw: o.draw ?? true })],
     },
   ]
 }
