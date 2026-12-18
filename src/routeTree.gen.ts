@@ -14,6 +14,7 @@ import { Route as FormativeTest3RouteImport } from './routes/formative-test-3'
 import { Route as Grade1Midterm1RouteImport } from './routes/grade-1-midterm-1'
 import { Route as Grade1Midterm1PapersRouteImport } from './routes/grade-1-midterm-1-papers'
 import { Route as LifeCycleOfASunFlowerRouteImport } from './routes/life-cycle-of-a-sun-flower'
+import { Route as SentenceTypesRouteImport } from './routes/sentence-types'
 import { Route as UnitTest1130RouteImport } from './routes/unit-test-1130'
 import { Route as UnitTest1221RouteImport } from './routes/unit-test-1221'
 
@@ -42,6 +43,11 @@ const LifeCycleOfASunFlowerRoute = LifeCycleOfASunFlowerRouteImport.update({
   path: '/life-cycle-of-a-sun-flower',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SentenceTypesRoute = SentenceTypesRouteImport.update({
+  id: '/sentence-types',
+  path: '/sentence-types',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const UnitTest1130Route = UnitTest1130RouteImport.update({
   id: '/unit-test-1130',
   path: '/unit-test-1130',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/grade-1-midterm-1': typeof Grade1Midterm1Route
   '/grade-1-midterm-1-papers': typeof Grade1Midterm1PapersRoute
   '/life-cycle-of-a-sun-flower': typeof LifeCycleOfASunFlowerRoute
+  '/sentence-types': typeof SentenceTypesRoute
   '/unit-test-1130': typeof UnitTest1130Route
   '/unit-test-1221': typeof UnitTest1221Route
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/grade-1-midterm-1': typeof Grade1Midterm1Route
   '/grade-1-midterm-1-papers': typeof Grade1Midterm1PapersRoute
   '/life-cycle-of-a-sun-flower': typeof LifeCycleOfASunFlowerRoute
+  '/sentence-types': typeof SentenceTypesRoute
   '/unit-test-1130': typeof UnitTest1130Route
   '/unit-test-1221': typeof UnitTest1221Route
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/grade-1-midterm-1': typeof Grade1Midterm1Route
   '/grade-1-midterm-1-papers': typeof Grade1Midterm1PapersRoute
   '/life-cycle-of-a-sun-flower': typeof LifeCycleOfASunFlowerRoute
+  '/sentence-types': typeof SentenceTypesRoute
   '/unit-test-1130': typeof UnitTest1130Route
   '/unit-test-1221': typeof UnitTest1221Route
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/grade-1-midterm-1'
     | '/grade-1-midterm-1-papers'
     | '/life-cycle-of-a-sun-flower'
+    | '/sentence-types'
     | '/unit-test-1130'
     | '/unit-test-1221'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/grade-1-midterm-1'
     | '/grade-1-midterm-1-papers'
     | '/life-cycle-of-a-sun-flower'
+    | '/sentence-types'
     | '/unit-test-1130'
     | '/unit-test-1221'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/grade-1-midterm-1'
     | '/grade-1-midterm-1-papers'
     | '/life-cycle-of-a-sun-flower'
+    | '/sentence-types'
     | '/unit-test-1130'
     | '/unit-test-1221'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   Grade1Midterm1Route: typeof Grade1Midterm1Route
   Grade1Midterm1PapersRoute: typeof Grade1Midterm1PapersRoute
   LifeCycleOfASunFlowerRoute: typeof LifeCycleOfASunFlowerRoute
+  SentenceTypesRoute: typeof SentenceTypesRoute
   UnitTest1130Route: typeof UnitTest1130Route
   UnitTest1221Route: typeof UnitTest1221Route
 }
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LifeCycleOfASunFlowerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sentence-types': {
+      id: '/sentence-types'
+      path: '/sentence-types'
+      fullPath: '/sentence-types'
+      preLoaderRoute: typeof SentenceTypesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/unit-test-1130': {
       id: '/unit-test-1130'
       path: '/unit-test-1130'
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   Grade1Midterm1Route: Grade1Midterm1Route,
   Grade1Midterm1PapersRoute: Grade1Midterm1PapersRoute,
   LifeCycleOfASunFlowerRoute: LifeCycleOfASunFlowerRoute,
+  SentenceTypesRoute: SentenceTypesRoute,
   UnitTest1130Route: UnitTest1130Route,
   UnitTest1221Route: UnitTest1221Route,
 }

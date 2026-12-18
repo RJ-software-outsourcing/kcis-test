@@ -152,17 +152,18 @@ const PAIR_COLORS = [
 
 function Match({ item, number }: { item: WithId<MatchItem>; number: number }) {
   const { progress, setResult } = useProgress()
-  const rights = useMemo(() => shuffle(item.pairs.map((p) => p.right)), [item])
+  const pairs = useMemo(() => item.sentences ? shuffle(item.pairs) : item.pairs, [item])
+  const rights = useMemo(() => shuffle(pairs.map((p) => p.right)), [pairs])
   const done = progress[item.id] === 'correct'
   const [assign, setAssign] = useState<Record<number, string>>(() =>
-    done ? Object.fromEntries(item.pairs.map((p, i) => [i, p.right])) : {},
+    done ? Object.fromEntries(pairs.map((p, i) => [i, p.right])) : {},
   )
   const [selected, setSelected] = useState<number | null>(null)
   const [checked, setChecked] = useState(done)
 
-  const allAssigned = item.pairs.every((_, i) => assign[i])
-  const isRight = (i: number) => assign[i] === item.pairs[i].right
-  const allRight = item.pairs.every((_, i) => isRight(i))
+  const allAssigned = pairs.every((_, i) => assign[i])
+  const isRight = (i: number) => assign[i] === pairs[i].right
+  const allRight = pairs.every((_, i) => isRight(i))
 
   const tapRight = (r: string) => {
     if (checked || selected === null) return
@@ -185,11 +186,11 @@ function Match({ item, number }: { item: WithId<MatchItem>; number: number }) {
   return (
     <Card number={number} help={item.help} result={checked ? (allRight ? 'correct' : 'wrong') : undefined}>
       <p className="mb-3 text-xl text-slate-600">
-        Tap a {item.pairs[0]?.image ? 'picture' : 'word'} on the left, then its match on the right.
+        Tap a {item.sentences ? 'sentence' : pairs[0]?.image ? 'picture' : 'word'} on the left, then its match on the right.
       </p>
-      <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,5fr)] gap-x-4 gap-y-3">
+      <div className={`grid gap-x-4 gap-y-3 ${item.sentences ? 'grid-cols-[minmax(0,3fr)_minmax(0,2fr)]' : 'grid-cols-[minmax(0,2fr)_minmax(0,5fr)]'}`}>
         <div className="space-y-3">
-          {item.pairs.map((p, i) => (
+          {pairs.map((p, i) => (
             <button
               key={p.left}
               type="button"
@@ -198,10 +199,11 @@ function Match({ item, number }: { item: WithId<MatchItem>; number: number }) {
                 selected === i ? 'border-indigo-600 ring-4 ring-indigo-200' : 'border-slate-300'
               } ${assign[i] ? PAIR_COLORS[i % PAIR_COLORS.length] : 'bg-white'}`}
             >
+              {item.sentences && <span className="text-xl text-slate-600">{i + 1}.</span>}
               {p.image ? (
                 <img className="mx-auto h-16 min-w-0 object-contain mix-blend-multiply" src={p.image.src} alt={p.image.alt} />
               ) : (
-                <span className="flex-1">{p.left}</span>
+                <span className="min-w-0 flex-1 wrap-anywhere">{p.left}</span>
               )}
               {checked && <span>{isRight(i) ? '✅' : '❌'}</span>}
             </button>
@@ -220,12 +222,12 @@ function Match({ item, number }: { item: WithId<MatchItem>; number: number }) {
                   ownerIdx !== undefined ? PAIR_COLORS[ownerIdx % PAIR_COLORS.length] : 'bg-white'
                 } ${selected !== null && !checked ? 'active:border-indigo-500' : ''}`}
               >
-                <span className="flex-1">{r}</span>
+                <span className="min-w-0 flex-1 wrap-anywhere">{r}</span>
                 {ownerIdx !== undefined && (
-                  <span className="rounded-lg bg-white/70 px-2 text-base font-semibold">
-                    {item.pairs[ownerIdx].image ? (
-                      <img className="size-12 object-contain" {...item.pairs[ownerIdx].image} />
-                    ) : item.pairs[ownerIdx].left}
+                  <span className={`rounded-lg bg-white/70 px-2 font-semibold ${item.sentences ? 'text-xl' : 'text-base'}`}>
+                    {item.sentences ? ownerIdx + 1 : pairs[ownerIdx].image ? (
+                      <img className="size-12 object-contain" {...pairs[ownerIdx].image} />
+                    ) : pairs[ownerIdx].left}
                   </span>
                 )}
               </button>

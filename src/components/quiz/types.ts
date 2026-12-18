@@ -44,6 +44,8 @@ export interface ChoiceItem extends WithHelp {
 /** Tap a word on the left, then its match on the right. */
 export interface MatchItem extends WithHelp {
   kind: 'match'
+  /** Shuffle and number full sentences on the left, with shorter labels on the right. */
+  sentences?: boolean
   pairs: { left: string; right: string; image?: QuizImage }[]
 }
 
