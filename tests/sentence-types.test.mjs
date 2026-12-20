@@ -51,7 +51,7 @@ test('fresh rounds mix six formats and cover all four sentence types', () => {
 })
 
 test('two-step rounds balance the four jobs and cycle separately from mixed practice', () => {
-  assert.equal(linkBank.length, 20)
+  assert.equal(linkBank.length, 70)
   assert.equal(bank.length, 824 + linkBank.length)
   assert.equal(new Set(kinds.map(kind => lesson[kind].job)).size, 4)
   const random = seededRandom(918)
@@ -69,6 +69,13 @@ test('two-step rounds balance the four jobs and cycle separately from mixed prac
   const state = record({ seen: ids, linksSeen: ids, missed: [], round: { ids: next, first: [], index: 0 } }, 'correct')
   assert.deepEqual(state.linksSeen, [next[0]])
   assert.equal(state.seen.length, ids.length)
+})
+
+test('children who finished the first 20 get the 50 new links before any repeat', () => {
+  const previous = Array.from({ length: 20 }, (_, i) => `link-${i}`)
+  const next = draw(50, previous, seededRandom(121), linkBank)
+  assert.equal(new Set([...previous, ...next]).size, 70)
+  assert.ok(next.every(id => byId.get(id).format === 'link'))
 })
 
 test('a wrong job or name keeps the first miss and allows a correction at that step', () => {

@@ -25,7 +25,7 @@ Keep rounds varied across subjects and sentence types. Remember practice on this
 
 ## Question bank and progress
 
-The 100 topics supply 1,600 distinct sentence examples. Each topic gives four identification cards, two four-option questions and a four-pair match. Add 100 verb blanks, 24 picture questions and 20 two-step matches for 844 cards. See [artwork.md](artwork.md) for the 28 illustrations used in the lesson and quiz.
+The 100 topics supply 1,600 distinct sentence examples. Each topic gives four identification cards, two four-option questions and a four-pair match. Add 100 verb blanks, 24 picture questions and 70 two-step matches for 894 cards. See [artwork.md](artwork.md) for the 28 illustrations used in the lesson and quiz.
 
 Choose a preset or enter any whole number up to the size of the selected question bank. The draw prefers different topics within a round and exhausts unseen questions before cycling. A format can run out before the bank cycles. Intentional retries draw from the review list. Each match counts as one question.
 
