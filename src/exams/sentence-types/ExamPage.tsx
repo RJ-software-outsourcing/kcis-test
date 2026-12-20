@@ -5,11 +5,12 @@ import { CelebrationHost } from '../../components/celebrate'
 import { ExamIdContext, useProgress } from '../../components/quiz/progress'
 import { Question } from '../../components/quiz/questions'
 import { Btn, shuffle } from '../../components/quiz/util'
-import { bank, byId } from './data/bank'
+import { bank, byId, linkBank } from './data/bank'
 import { kinds, lesson } from './data/lesson'
 import { Lesson } from './Lesson'
+import { LinkQuestion } from './LinkQuestion'
 import { meta } from './meta'
-import { draw, loadPractice, record, savePractice } from './practice'
+import { draw, loadPractice, pickLink, record, savePractice } from './practice'
 import type { Round } from './practice'
 
 const from = '/sentence-types'
@@ -24,18 +25,26 @@ export default function ExamPage() {
 }
 
 function PracticePage() {
-  const { round: seed } = useSearch({ from })
+  const { round: seed, mode } = useSearch({ from })
   const navigate = useNavigate({ from })
   const [state, setState] = useState(loadPractice)
-  const { clear, progress } = useProgress()
+  const { clear, progress, setResult } = useProgress()
   const round = state.round
   const active = round && round.seed === seed ? round : undefined
   const { index = 0, ids = [] } = active ?? {}
   const card = byId.get(ids[index])
   const item = useMemo(() => card && { ...card.item, id: card.id }, [card])
   const result = active && card ? progress[card.id] : undefined
-  const home = () => navigate({ search: {} })
-  const open = (round: number) => navigate({ search: { round } })
+  const finished = item?.kind === 'link' ? result === 'correct' : !!result
+  const linksOnly = mode === 'links'
+  const pool = linksOnly ? linkBank : bank
+  const seen = linksOnly ? state.linksSeen ?? [] : state.seen
+  const review = linksOnly ? state.missed.filter(id => byId.get(id)?.format === 'link') : state.missed
+  const home = () => navigate({ search: { mode } })
+  const open = (round: number) => navigate({ search: { round, mode } })
+  const chooseMode = (links: boolean) => navigate({
+    search: { round: seed, mode: links ? 'links' : undefined }, hash: 'setup',
+  })
 
   useEffect(() => { savePractice(state) }, [state])
   useEffect(() => { window.scrollTo(0, 0) }, [seed, index])
@@ -51,8 +60,9 @@ function PracticePage() {
   }
 
   const setup = (missedThisRound = 0) => (
-    <Setup tried={state.seen.length} missed={state.missed.length > missedThisRound ? state.missed.length : 0}
-      onStart={size => start(draw(size, state.seen))} onReview={() => start(shuffle(state.missed))} />
+    <Setup linksOnly={linksOnly} onMode={chooseMode} tried={seen.length}
+      missed={review.length > missedThisRound ? review.length : 0}
+      onStart={size => start(draw(size, seen, Math.random, pool))} onReview={() => start(shuffle(review))} />
   )
 
   if (!active) {
@@ -65,13 +75,17 @@ function PracticePage() {
             {round && round.index < round.ids.length && (
               <Btn tone="good" onClick={() => open(round.seed)}>Resume {round.index + 1} / {round.ids.length}</Btn>
             )}
-            <Btn tone="primary" onClick={() => document.getElementById('setup')?.scrollIntoView()}>
-              Choose questions ↓
-            </Btn>
+            {!linksOnly && <>
+              <Btn onClick={() => chooseMode(true)}>Two-step matching</Btn>
+              <Btn tone="primary" onClick={() => document.getElementById('setup')?.scrollIntoView()}>
+                Choose questions ↓
+              </Btn>
+            </>}
           </div>
         </div>
+        {linksOnly && setup()}
         <Lesson />
-        {setup()}
+        {!linksOnly && setup()}
       </main>
     )
   }
@@ -102,12 +116,13 @@ function PracticePage() {
               return (
                 <details key={id} className="rounded-xl border border-slate-200 bg-white p-4 text-xl">
                   <summary className="min-h-12 cursor-pointer font-semibold">
-                    {ids.indexOf(id) + 1}. {item.kind === 'choice' && item.prompt || title}
+                    {ids.indexOf(id) + 1}. {item.kind === 'match' ? title : item.prompt || title}
                   </summary>
                   {item.kind === 'choice' && item.images?.map(({ src, alt }) =>
                     <img key={src} src={src} alt={alt} loading="lazy" className="size-48 rounded-xl" />
                   )}
                   {item.kind === 'choice' && <p className="my-2 font-bold text-teal-800">{item.answer}</p>}
+                  {item.kind === 'link' && <p className="my-2 font-bold text-teal-800">{lesson[item.answer].job} → {item.answer}</p>}
                   <p className="whitespace-pre-line">{reason}</p>
                 </details>
               )
@@ -120,7 +135,7 @@ function PracticePage() {
   }
 
   const next = () => {
-    setState(prev => ({ ...prev, round: { ...prev.round!, index: index + 1 } }))
+    setState(prev => ({ ...prev, round: { ...prev.round!, index: index + 1, link: undefined } }))
   }
   const correct = active.first.filter(r => r === 'correct').length
   return (
@@ -131,11 +146,18 @@ function PracticePage() {
         <p className="text-teal-800">{correct} right on first try</p>
       </div>
       <div className="my-5 h-2 overflow-hidden rounded-full bg-slate-200">
-        <div className="h-full bg-teal-600" style={{ width: `${100 * active.first.length / ids.length}%` }} />
+        <div className="h-full bg-teal-600" style={{ width: `${100 * (index + Number(finished)) / ids.length}%` }} />
       </div>
       <h1 className="mb-6 text-3xl font-bold text-indigo-950">{card.title}</h1>
-      <Question key={active.seed + card.id} item={item} number={index + 1} />
-      {result && (
+      {item.kind === 'link' ? (
+        <LinkQuestion key={active.seed + card.id} item={item} number={index + 1} picks={active.link}
+          onPick={choice => {
+            const step = pickLink(item.answer, choice, active.link)
+            setState(prev => ({ ...prev, round: { ...active, link: step.picks } }))
+            if (step.result) setResult(card.id, step.result)
+          }} />
+      ) : <Question key={active.seed + card.id} item={item} number={index + 1} />}
+      {finished && (
         <div className="mt-4 space-y-3">
           <div className="flex justify-end">
             <Btn tone="primary" onClick={next}>{index + 1 === ids.length ? 'See my score' : 'Next →'}</Btn>
@@ -159,7 +181,9 @@ function PracticePage() {
   )
 }
 
-function Setup({ tried, missed, onStart, onReview }: {
+function Setup({ linksOnly, onMode, tried, missed, onStart, onReview }: {
+  linksOnly: boolean
+  onMode: (links: boolean) => void
   tried: number
   missed: number
   onStart: (size: number) => void
@@ -167,23 +191,38 @@ function Setup({ tried, missed, onStart, onReview }: {
 }) {
   const [value, setValue] = useState('10')
   const count = Number(value)
-  const valid = Number.isInteger(count) && count >= 1 && count <= bank.length
+  const total = linksOnly ? linkBank.length : bank.length
+  const valid = Number.isInteger(count) && count >= 1 && count <= total
   return (
     <section id="setup" className="mt-6 scroll-mt-4 rounded-2xl border border-indigo-200 bg-indigo-50 p-5 text-xl">
-      <h2 className="text-2xl font-bold text-indigo-950">How many questions?</h2>
-      <p className="mt-2">Choose a number or enter your own. You can get sentences, pictures, missing verbs and matching.</p>
+      <div className="flex flex-wrap gap-3" role="group" aria-label="Practice mode">
+        {[false, true].map(links => (
+          <button key={String(links)} type="button" aria-pressed={linksOnly === links} onClick={() => onMode(links)}
+            className={`min-h-14 rounded-xl border-2 px-4 font-semibold ${linksOnly === links
+              ? 'border-indigo-700 bg-indigo-700 text-white' : 'border-indigo-200 bg-white text-indigo-900'}`}>
+            {links ? 'Two-step matching' : 'Mixed practice'}
+          </button>
+        ))}
+      </div>
+      <p className="mt-3">{linksOnly
+        ? 'Read the sentence. Pick its job, then match the job to its type.'
+        : 'Try all kinds of questions, including pictures, missing verbs and two-step matching.'}</p>
+      {linksOnly && <p className="mt-3 rounded-xl bg-white p-3 font-semibold text-teal-900">
+        “Please open the door.” → Tell someone what to do → Imperative
+      </p>}
+      <h2 className="mt-5 text-2xl font-bold text-indigo-950">How many questions?</h2>
       <form className="mt-4 flex flex-wrap items-center gap-3" onSubmit={e => {
         e.preventDefault()
         if (valid) onStart(count)
       }}>
-        {[5, 10, 20, 30, 50].map(n => (
+        {[...new Set([5, 10, 20, 30, 50, ...(linksOnly ? [total] : [])])].filter(n => n <= total).map(n => (
           <button key={n} type="button" aria-pressed={n === count} onClick={() => setValue(String(n))}
             className={`min-h-14 min-w-14 rounded-xl border-2 px-3 font-bold ${n === count ? 'border-indigo-700 bg-indigo-700 text-white' : 'border-indigo-200 bg-white text-indigo-900'}`}>
             {n}
           </button>
         ))}
         <label className="flex items-center gap-2">My number
-          <input type="number" inputMode="numeric" required min={1} max={bank.length} step={1}
+          <input type="number" inputMode="numeric" required min={1} max={total} step={1}
             value={value} onChange={e => setValue(e.target.value)}
             className="h-14 w-24 rounded-xl border-2 border-indigo-300 bg-white px-3 text-2xl" />
         </label>
@@ -191,9 +230,9 @@ function Setup({ tried, missed, onStart, onReview }: {
           Start round →
         </button>
       </form>
-      {!valid && <p role="alert" className="mt-2 text-rose-800">Enter a whole number from 1 to {bank.length}.</p>}
+      {!valid && <p role="alert" className="mt-2 text-rose-800">Enter a whole number from 1 to {total}.</p>}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-indigo-200 pt-4">
-        <p>{tried} of {bank.length} tried on this device. The mix starts over after all {bank.length}.</p>
+        <p>{tried} of {total} tried on this device. The mix starts over after all {total}.</p>
         {missed > 0 && <Btn onClick={onReview}>Practice all missed questions ({missed})</Btn>}
       </div>
     </section>

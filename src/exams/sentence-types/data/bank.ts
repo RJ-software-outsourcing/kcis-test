@@ -1,6 +1,8 @@
 import type { ChoiceItem, MatchItem } from '../../../components/quiz/types'
 import { kinds, lesson, verbs } from './lesson'
 import type { Kind, Verb } from './lesson'
+import { links } from './links'
+import type { LinkItem } from './links'
 import { pictures } from './pictures'
 import { topics } from './topics'
 import { blanks } from './verbs'
@@ -8,10 +10,10 @@ import { blanks } from './verbs'
 export interface Card {
   id: string
   family: string
-  format: 'identify' | 'find' | 'match' | 'blank' | 'picture'
+  format: 'identify' | 'find' | 'match' | 'blank' | 'picture' | 'link'
   focus: Kind | 'All four'
   title: string
-  item: ChoiceItem | MatchItem
+  item: ChoiceItem | MatchItem | LinkItem
   reason: string
 }
 
@@ -86,12 +88,20 @@ function verbCard(index: number, verb: Verb, prompt: string, image?: { src: stri
   }
 }
 
+export const linkBank: Card[] = links.map(([prompt, answer, clue], i) => ({
+  id: `link-${i}`, family: `link-${i}`, format: 'link', focus: answer,
+  title: 'Link the sentence to its job and type.',
+  item: { kind: 'link', prompt, answer, clue },
+  reason: clue,
+}))
+
 export const bank: Card[] = [
   ...topics.flatMap(sentenceCards),
   ...(Object.keys(blanks) as (keyof typeof blanks)[]).flatMap(verb =>
     blanks[verb].map((prompt, i) => verbCard(i, verb, prompt)),
   ),
   ...pictures.map(([src, alt, line, verb], i) => verbCard(i, verb, line, { src, alt })),
+  ...linkBank,
 ]
 
 export const byId = new Map(bank.map(card => [card.id, card]))

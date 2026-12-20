@@ -8,8 +8,9 @@ const vite = await createServer({
   server: { middlewareMode: true, hmr: false, watch: null, ws: false },
 })
 after(() => vite.close())
-const { bank, byId } = await vite.ssrLoadModule('/src/exams/sentence-types/data/bank.ts')
-const { draw, record } = await vite.ssrLoadModule('/src/exams/sentence-types/practice.ts')
+const { bank, byId, linkBank } = await vite.ssrLoadModule('/src/exams/sentence-types/data/bank.ts')
+const { lesson, kinds } = await vite.ssrLoadModule('/src/exams/sentence-types/data/lesson.ts')
+const { draw, record, pickLink } = await vite.ssrLoadModule('/src/exams/sentence-types/practice.ts')
 const { seededRandom } = await vite.ssrLoadModule('/src/components/quiz/util.tsx')
 
 test('every question has a unique ID, a valid answer and distinct examples', () => {
@@ -26,6 +27,10 @@ test('every question has a unique ID, a valid answer and distinct examples', () 
       }
       if (format === 'picture') assert.ok(item.images[0].src && item.images[0].alt, id)
       examples.push(...(format === 'find' ? item.options : [item.prompt]))
+    } else if (item.kind === 'link') {
+      assert.equal(item.answer, byId.get(id).focus)
+      assert.ok(lesson[item.answer]?.job && item.clue)
+      examples.push(item.prompt)
     } else {
       assert.equal(new Set(item.pairs.map(pair => pair.right)).size, 4, id)
       examples.push(...item.pairs.map(pair => pair.left))
@@ -34,13 +39,56 @@ test('every question has a unique ID, a valid answer and distinct examples', () 
   assert.equal(new Set(examples).size, examples.length)
 })
 
-test('fresh short rounds cover five formats and four types with varied topics', () => {
-  for (const size of [5, 7, 10, 20, 30, 50]) {
+test('fresh rounds mix six formats and cover all four sentence types', () => {
+  for (const size of [5, 6, 7, 10, 20, 30, 50]) {
     for (let seed = 0; seed < 20; seed++) {
       const cards = draw(size, [], seededRandom(seed)).map(id => byId.get(id))
       assert.equal(new Set(cards.map(card => card.family)).size, size)
-      assert.equal(new Set(cards.map(card => card.format)).size, 5)
-      assert.equal(new Set(cards.map(card => card.focus)).size, 5) // Four types plus matching.
+      assert.equal(new Set(cards.map(card => card.format)).size, Math.min(size, 6))
+      for (const kind of kinds) assert.ok(cards.some(card => card.focus === kind))
+    }
+  }
+})
+
+test('two-step rounds balance the four jobs and cycle separately from mixed practice', () => {
+  assert.equal(linkBank.length, 20)
+  assert.equal(bank.length, 824 + linkBank.length)
+  assert.equal(new Set(kinds.map(kind => lesson[kind].job)).size, 4)
+  const random = seededRandom(918)
+  const ids = draw(linkBank.length, [], random, linkBank)
+  assert.equal(new Set(ids).size, linkBank.length)
+  assert.ok(ids.every(id => byId.get(id).format === 'link'))
+  for (const kind of kinds) {
+    assert.equal(ids.slice(0, 4).filter(id => byId.get(id).focus === kind).length, 1)
+    assert.ok(Math.abs(ids.filter(id => byId.get(id).focus === kind).length - linkBank.length / 4) < 1)
+  }
+  const tried = ids.slice(0, -2)
+  const next = draw(5, tried, random, linkBank)
+  assert.equal(new Set(next).size, 5)
+  assert.equal(new Set([...tried, ...next.slice(0, 2)]).size, ids.length)
+  const state = record({ seen: ids, linksSeen: ids, missed: [], round: { ids: next, first: [], index: 0 } }, 'correct')
+  assert.deepEqual(state.linksSeen, [next[0]])
+  assert.equal(state.seen.length, ids.length)
+})
+
+test('a wrong job or name keeps the first miss and allows a correction at that step', () => {
+  for (const { id, item: { answer } } of linkBank) {
+    const other = kinds.find(kind => kind !== answer)
+    const job = pickLink(answer, answer)
+    assert.equal(job.result, undefined)
+    assert.deepEqual(job.picks, { job: answer })
+    assert.equal(pickLink(answer, answer, job.picks).result, 'correct')
+    for (const step of [undefined, job.picks]) {
+      const miss = pickLink(answer, other, step)
+      assert.equal(miss.result, 'wrong')
+      const wrong = record({ seen: [], missed: [], round: { index: 0, ids: [id], first: [] } }, miss.result)
+      const retry = pickLink(answer, answer, miss.picks)
+      assert.equal(retry.result, step ? 'correct' : undefined)
+      const done = step ? retry : pickLink(answer, answer, retry.picks)
+      assert.equal(done.result, 'correct')
+      const fixed = record(wrong, done.result)
+      assert.deepEqual(fixed.round.first, ['wrong'])
+      assert.deepEqual(fixed.missed, [id])
     }
   }
 })
