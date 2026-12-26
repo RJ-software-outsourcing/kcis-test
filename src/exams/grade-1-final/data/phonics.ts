@@ -188,7 +188,15 @@ const vowels = defineSection({
       ...['bug', 'cage', 'stage'].map(word => choice('What sound does g make?', word === 'bug' ? '/g/' : '/j/',
         [word === 'bug' ? '/j/' : '/g/'], { speak: word, reveal: word })),
     ]),
-    part(49, 'Listen. Write the whole word.', spell('bike hive smile slide')),
+    part(49, 'Listen. Write the word or choose its sound.', [
+      ...spell('bike hive smile slide'),
+      ...['cage', 'face', 'mice', 'stage'].map(word => {
+        const softC = word.includes('c')
+        return choice('Which sound and letter go together in this word?',
+          softC ? 'c sounds like s' : 'g sounds like j',
+          [softC ? 'g sounds like j' : 'c sounds like s'], { speak: word, reveal: word })
+      }),
+    ]),
     {
       title: 'Listen. What vowel sound do you hear?',
       items: [['cape', 'long a'], ['kite', 'long i'], ['skate', 'long a'], ['paw', 'as in ball'],
@@ -222,7 +230,7 @@ const sight = defineSection({
       ['Let’s wait for Emma to ___ over.', 'come', 'little'],
     ]),
     part(32, 'Match the two parts to make a sentence.', matches({
-      'Kate goes': 'to the beach.', 'She packs her pail and shovel': 'in her bag too.',
+      'Kate goes': 'to the beach.', 'She brings her pail and': 'a shovel too.',
       'She will make': 'a sandcastle.', 'All of her friends': 'will help.',
     }).map(item => ({ ...item, sentences: true }))),
     fill(32, [
@@ -233,9 +241,9 @@ const sight = defineSection({
       ['___ of her friends will help.', 'All', 'Her'],
     ]),
     fill(36, [
-      ['___ has a new pet.', 'She', 'Take'], ['It can ___ very far in one leap.', 'jump', 'what'],
-      ['Her pet cannot ___ or run.', 'walk', 'what'], ['Hannah will ___ her pet home.', 'take', 'what'],
-      ['___ is her new pet?', 'What', 'Jump'],
+      ['___ has a new pet.', 'She', 'Take'], ['A frog can ___ very far in one leap.', 'jump', 'what'],
+      ['A fish cannot ___ or run.', 'walk', 'what'], ['Hannah will ___ her pet home.', 'take', 'what'],
+      ['___ is her new pet?', 'What', 'Take'],
     ]),
     fill(40, [
       ['Ethan and Jacob will ___ in a bike race.', 'ride', 'four'],

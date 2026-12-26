@@ -38,8 +38,8 @@ const words = defineSection({
     {
       source: 'LT quizzes', title: 'Look at the picture. Choose the best word.',
       items: [
-        choice('Which word matches these snowy days?', 'snowfalls', ['dirt', 'leaves'], { picture: '🌨️' }),
-        choice('Which season is hot enough for a swim at the beach?', 'summer', ['winter'], { picture: '🏖️' }),
+        choice('Which word best matches the picture?', 'snowfalls', ['dirt', 'leaves'], { picture: '🌨️' }),
+        choice('Which season is usually the hottest?', 'summer', ['winter'], { picture: '🏖️' }),
         choice('How is the runner moving?', 'superfast', ['slowly'], { picture: '🏃💨' }),
         choice('The hand ___ to the right.', 'points', ['claps', 'waves'], { picture: '👉' }),
       ],
@@ -153,6 +153,25 @@ const quiz = defineSection({
         choice('Tell a fact.', 'The fox has four legs.', ['How many legs does a fox have?', 'Count its legs.']),
       ],
     },
+    {
+      title: 'Read the scene. Pick the best answer.',
+      items: [
+        choice('In the kitchen after school.\nAva: The jar is too high.\nBen: I can get it for you.\nWhere does this scene take place?',
+          'In the kitchen', ['In a classroom', 'In the yard']),
+        choice('May picks up a shoe.\nMay: Is this yours?\nLeo: Yes, thank you!\nWhich line tells an actor what to do?',
+          'May picks up a shoe.', ['Is this yours?', 'Yes, thank you!']),
+        choice('Tom: I forgot my lunch.\nKim: Here, you can have half of mine.\nWhat can you tell about Kim?',
+          'She likes to share.', ['She forgot her lunch.', 'She wants to go home.'], {
+            help: {
+              term: 'Inference', definition: 'Use a clue and what you know to figure something out.',
+              example: 'A boy opens his umbrella. It may be raining.',
+              reason: 'Kim offers Tom part of her own lunch. That is a way to share.',
+            },
+          }),
+        choice('Ben: The puppy is wet.\nAna: I have a towel.\nWhich command would help Ben?',
+          'Please dry the puppy.', ['What a wet puppy!', 'Where is the puppy?']),
+      ],
+    },
   ],
 })
 
@@ -175,7 +194,7 @@ const poems = defineSection({
       items: [
         choice('How does white fur help the fox?', 'It helps the fox hide in snow.', ['It helps the fox dig.', 'It helps the fox run.']),
         choice('What does the bear do when red leaves fall?', 'It eats a lot.', ['It swims all day.', 'It looks for a friend.']),
-        choice('Which word in The Long Sleep rhymes with sleep?', 'deep', ['snow', 'day']),
+        choice('Which word in the bear poem rhymes with sleep?', 'deep', ['snow', 'day']),
       ],
     },
   ],
@@ -198,6 +217,19 @@ const rhymeCheck = defineSection({
       items: [
         choice('Which two words have the same middle and ending sounds?', 'chill and hill', ['coat and cat', 'day and dig']),
         choice('Mia claps a steady beat as she reads. What does she hear?', 'rhythm', ['a title', 'a setting']),
+      ],
+    },
+    {
+      title: 'Read the two lines. Pick the best answer.',
+      items: [
+        choice('I see a fox upon a hill.\nIt hears my steps and stands so still.\nWhich two words rhyme?',
+          'hill and still', ['fox and steps', 'hears and hill']),
+        choice('My little bear is tucked in tight.\nHe sleeps beside me every ___.\nWhich word makes sense and rhymes with tight?',
+          'night', ['day', 'time']),
+        choice('Snow is falling on the ground.\nTiny paws don’t make a sound.\nWhich word also rhymes with the last word of both lines?',
+          'round', ['snow', 'sand']),
+        choice('I tap my feet. I clap my hands.\nI tap my feet. I clap my hands.\nWhat can you feel as you clap along?',
+          'A steady beat', ['The setting of a play', 'A pair of rhyming words']),
       ],
     },
   ],

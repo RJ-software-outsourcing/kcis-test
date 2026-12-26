@@ -53,7 +53,7 @@ export default function ExamPage() {
           </p>
           <p className="mt-1 text-lg text-slate-500">
             📖 Story sections: read the story in myView first, then answer. ✍️ Writing works with
-            Apple Pencil or your finger. 🔊 Tap the speaker to listen.
+            Apple Pencil or your finger. {t.id === 'it' && '🔊 Tap the speaker to listen.'}
           </p>
         </>
       }

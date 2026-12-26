@@ -54,6 +54,35 @@ const skills = defineSection({
           'I put on my shoes.', ['I take off my socks.', 'I put on my socks.']),
       ],
     },
+    {
+      title: 'Read the short text. Choose the best answer.',
+      items: [
+        choice('A mother bird sits on her eggs. Later she feeds her chicks. She keeps them warm under her wings.\nWhat is the main idea?',
+          'A mother bird cares for her young.', ['Birds have wings.', 'Chicks eat food.'], {
+            help: {
+              term: 'Main idea', definition: 'What the whole text is mostly about.',
+              example: 'A page about hats, coats and boots might be about winter clothes.',
+              reason: 'Sitting on the eggs, feeding the chicks and keeping them warm are all ways the mother helps.',
+            },
+          }),
+        choice('A tadpole can swim. Its tail moves from side to side. Its gills help it breathe.\nWhich detail tells how it moves through the water?',
+          'It moves its tail.', ['It has gills.', 'It breathes underwater.']),
+        choice('A seed sprouts. A stem grows taller. A bud forms. The bud opens.\nWhat happens just before the bud forms?',
+          'The stem grows taller.', ['The bud opens.', 'The seed sprouts.'], {
+            help: {
+              term: 'Sequence', definition: 'The order in which things happen.',
+              example: 'I put on my shoes. I tie them. I go out.',
+              reason: 'Look one step back from the bud. The stem grows taller right before that.',
+            },
+          }),
+        choice('Baby dolphins swim up for air. Baby eagles hatch from eggs. Both grow bigger.\nWhy did the author write this?',
+          'To teach facts about baby animals', ['To ask us to visit a zoo', 'To tell a funny story about pets']),
+        choice('Look at the title “From Egg to Frog.” Which detail belongs in this book?',
+          'A tadpole grows back legs.', ['A chick grows feathers.', 'A sunflower makes seeds.']),
+        choice('Little Duck wore two red boots on his feet and a third one on his head. “My hat keeps my beak dry!” he said.\nWhy did the author write this?',
+          'To make you laugh', ['To teach how ducks grow', 'To ask you to buy boots']),
+      ],
+    },
   ],
 })
 
@@ -114,7 +143,7 @@ const frog = defineSection({
       items: [
         order('Put the stages in order.', ['A mother lays eggs.', 'A tadpole hatches.', 'Back legs grow.', 'Front legs grow.', 'The frog moves onto land.'], { vertical: true }),
         choice('Which change helps the frog hop?', 'Its legs grow longer.', ['Its gills go away.', 'Its tail gets shorter.']),
-        choice('Why does the book end with more eggs?', 'The life cycle starts again.', ['The tadpole needs food.', 'The pond dries up.']),
+        choice('Why does the book end with the frog laying eggs?', 'The life cycle starts again.', ['The tadpole needs food.', 'The pond dries up.']),
       ],
     },
   ],
@@ -126,8 +155,14 @@ const sunflower = defineSection({
   readFirst: 'The Life Cycle of a Sunflower, myView pp. 60–71',
   parts: [
     law(38, 'Choose the best answer about the plant.', [
-      choice('Which group has four things the seeds need in the book?', 'Sunlight, soil, water and warmth', ['Ice, soil, water and wind', 'Sunlight, rocks, snow and soil']),
-      choice('What peeks out above the soil on page 64?', 'Stems', ['Flowers', 'Buds']),
+      choice('Which list names four things sunflower seeds need to sprout?', 'Sunlight, soil, water and warmth', ['Ice, soil, water and wind', 'Sunlight, rocks, snow and soil']),
+      choice('What peeks out above the soil on page 64?', 'Stems', ['Flowers', 'Buds'], {
+        help: {
+          term: 'Look back', definition: 'Find the words in the book that answer the question.',
+          example: 'A stem holds up a plant.',
+          reason: 'On page 64 the stems peek out of the soil. Small leaves grow on the stems.',
+        },
+      }),
       choice('Where do new seeds form?', 'Inside the flowers', ['Under the roots', 'On the leaves']),
     ]),
     law(38, 'Answer in complete sentences.', [
@@ -140,7 +175,7 @@ const sunflower = defineSection({
     law(42, 'Choose the best answer about the flowers.', [
       choice('What do the buds open into?', 'Flowers', ['Roots', 'Leaves']),
       choice('In the book, which way do the sunflowers turn?', 'Toward the sun', ['Toward the soil', 'Away from the light']),
-      choice('What happens the year after the seeds scatter?', 'New sunflowers grow.', ['The seeds all turn into leaves.', 'The old flowers stay open.']),
+      choice('What happens the next year in the book?', 'New sunflowers grow.', ['The seeds all turn into leaves.', 'The old flowers stay open.']),
     ]),
     law(42, 'Answer in complete sentences.', [
       sentence('What happens to the seeds in the fall?', 'They scatter over the ground.'),
@@ -163,7 +198,7 @@ const sunflower = defineSection({
       items: [
         choice('A plant has buds but no open flowers. Which step comes next?', 'The buds open.', ['The seeds sprout.', 'The stems first peek out.']),
         choice('The seeds scatter. What does that mean?', 'They spread to many places.', ['They stay in one pile.', 'They open into flowers.']),
-        choice('Which two parts show why this is a cycle?', 'It starts with seeds and makes new seeds.', ['It has roots and leaves.', 'It needs water and warmth.']),
+        choice('Why is it called a life cycle?', 'It starts with seeds and makes new seeds.', ['It has roots and leaves.', 'It needs water and warmth.']),
       ],
     },
   ],

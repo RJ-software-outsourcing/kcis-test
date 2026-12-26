@@ -15,6 +15,7 @@ Vite + React 19 + TypeScript + Tailwind CSS v4 + TanStack Router (file-based rou
 - Preview in the Claude app: `.claude/launch.json` defines `dev` (port 5173).
 - `npm run dev` — local dev (the URL includes the base: `http://localhost:5173/kcis-test/`)
 - `npm run build` — `vite build` (also generates `src/routeTree.gen.ts`) → `tsc -b` → copy `index.html` to `404.html`
+- `node --test tests/*.test.mjs` — run question-bank and audio checks. The audio tests verify scheduling with mock browser APIs. Check audible playback separately on an iPad.
 - Note: type-checking depends on `routeTree.gen.ts`, so the build runs vite first, then tsc.
 
 ## Directory structure
