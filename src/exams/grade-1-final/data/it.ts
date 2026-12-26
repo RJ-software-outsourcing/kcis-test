@@ -72,15 +72,15 @@ const frog = defineSection({
       sentence('What does the young frog need before it can move onto land?', 'It needs legs and lungs.'),
     ]),
     law(31, 'Write the main idea. Then give three different details that support it.', [
-      sentence('What is the whole text mostly about?', 'A frog changes as it grows.'),
+      sentence('What is the whole book about?', 'A frog changes as it grows.'),
       sentence('Give one fact about the beginning of its life.', 'A mother frog lays eggs in a pond.'),
       sentence('Give a fact about the tadpole.', 'It uses a tail to swim.'),
       sentence('Give a fact about the frog as it gets ready for land.', 'Its legs get longer.'),
     ]),
     law(34, 'Read about the changes. Pick the best answer.', [
       choice('What helps the frog breathe air on land?', 'Lungs', ['A tail', 'Gills']),
-      choice('Which legs grow after the back legs?', 'The front legs', ['Another pair of back legs', 'No more legs']),
-      choice('What happens to the tail as the legs grow longer?', 'It gets shorter.', ['It turns into a leg.', 'It gets longer.']),
+      choice('What grows after the back legs?', 'The front legs', ['A longer tail', 'New gills']),
+      choice('What happens to the tadpole’s tail?', 'It gets shorter.', ['It turns into a leg.', 'It gets longer.']),
     ]),
     law(34, 'Answer in complete sentences.', [
       sentence('When the young frog has long legs and a short tail, where can it go?', 'It can go onto land.'),
@@ -92,7 +92,7 @@ const frog = defineSection({
       sentence('How does the way it breathes change?', 'It uses gills at first and later uses lungs.'),
     ]),
     {
-      source: 'IT quiz', title: 'Which sentences tell about the whole life cycle? Choose Yes or No for each.',
+      source: 'IT quiz', title: 'Does this tell the main idea of the whole book? Choose Yes for a main idea and No for just one detail.',
       items: [{
         kind: 'multi', options: ['Yes', 'No'], rows: [
           { prompt: 'A frog changes many times as it grows.', answer: 'Yes' },
@@ -132,7 +132,7 @@ const sunflower = defineSection({
     ]),
     law(38, 'Answer in complete sentences.', [
       sentence('What grows on the stems when they first come up?', 'Small leaves grow on the stems.'),
-      sentence('What happens after flower buds form?', 'The buds open.'),
+      sentence('What happens to the buds after they form?', 'The buds open.'),
     ]),
     law(39, 'Put the stages in time order.', [
       order('Which comes first?', ['Plant the seeds.', 'The seeds sprout.', 'Stems peek out above the soil.', 'Buds form on the branches.', 'Flowers open.'], { vertical: true }),
@@ -140,7 +140,7 @@ const sunflower = defineSection({
     law(42, 'Choose the best answer about the flowers.', [
       choice('What do the buds open into?', 'Flowers', ['Roots', 'Leaves']),
       choice('In the book, which way do the sunflowers turn?', 'Toward the sun', ['Toward the soil', 'Away from the light']),
-      choice('What happens the next year?', 'New sunflowers grow.', ['The seeds all turn into leaves.', 'The old flowers stay open.']),
+      choice('What happens the year after the seeds scatter?', 'New sunflowers grow.', ['The seeds all turn into leaves.', 'The old flowers stay open.']),
     ]),
     law(42, 'Answer in complete sentences.', [
       sentence('What happens to the seeds in the fall?', 'They scatter over the ground.'),
@@ -181,11 +181,17 @@ const animals = defineSection({
     ]),
     law(46, 'Answer in complete sentences.', [
       sentence('What is on the baby dolphin’s jaw? What happens to it?', 'It has short hairs that fall off as it grows.'),
-      sentence('What happens to the baby elephant’s teeth as it grows?', 'It loses its baby teeth and grows new ones.'),
+      sentence('What is special about the baby elephant’s teeth at birth and as it grows?', 'It is born with teeth. It loses them and grows new ones.'),
     ]),
     law(47, 'Why did the author write each line? Choose the purpose.', [
-      'A baby dolphin is born in water.', 'A baby elephant is part of a herd.', 'The eagle parents take turns keeping their eggs warm.',
+      'A baby dolphin is called a calf. It has hairs on its jaw.',
+      'A baby dolphin swims to the top of the water to breathe.',
+      'The baby elephant is born at night in a herd.',
+      'A baby elephant loses its baby teeth and grows new teeth.',
     ].map(line => choice(line, 'To inform', ['To persuade', 'To entertain']))),
+    law(47, 'Answer in a complete sentence.', [
+      sentence('Why did the author write Baby Animals Grow?', 'The author wrote it to teach us how baby animals grow.'),
+    ]),
     law(50, 'Choose the answer that matches the book.', [
       choice('When is the baby elephant in the book born?', 'At night', ['At noon', 'In the morning']),
       choice('Where is the eagles’ nest?', 'High in a tree', ['Under the water', 'In a hole in the ground']),

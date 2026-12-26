@@ -55,7 +55,7 @@ export const vocabulary = [
     ['I can see the worm move its ___ body.', 'wiggly', 'lungs'],
     ['Fish use gills to ___ underwater.', 'breathe', 'hatches'],
     ['Frogs use ___ to breathe air on land.', 'lungs', 'tadpole'],
-    ['This puppy was ___ last night.', 'born', 'gills'],
+    ['This puppy was ___ just a few hours ago.', 'born', 'gills'],
   ], [
     ['A crack opens in the egg. A chick ___.', 'hatches', 'starts', 'lays'],
     ['This tooth moves back and forth. It is ___.', 'wiggly', 'born', 'underwater'],
@@ -104,10 +104,10 @@ export const vocabulary = [
     ['We saw pink ___ that had not opened yet.', 'buds', 'branches', 'stems'],
   ]),
   list(44, 'Growing bigger', '🐬', {
-    baby: 'A very young child or animal', dolphin: 'A sea animal that swims, jumps and breathes air',
+    baby: 'A very young child or animal', dolphin: 'A sea animal with a fin on its back that breathes air',
     calf: 'A young cow, dolphin or elephant', hairs: 'Thin strands that grow on skin',
     jaw: 'The part of your face that moves when you chew', air: 'What we breathe',
-    breath: 'One puff of air you take in or let out', elephant: 'A large animal with a trunk and big ears',
+    breath: 'One time you take air in and let it out', elephant: 'A large animal with a trunk and big ears',
   }, [
     ['An ___ is a huge animal with big ears and a trunk.', 'elephant', 'air'],
     ['A young cow or elephant is called a ___.', 'calf', 'breath'],
@@ -118,13 +118,13 @@ export const vocabulary = [
     ['We need to breathe ___ to stay alive.', 'air', 'jaw'],
     ['Take a deep ___ and let it out.', 'breath', 'hairs'],
   ], [
-    ['The cow licks her little ___.', 'calf', 'chick', 'herd'],
+    ['A baby cow is called a ___.', 'calf', 'chick', 'herd'],
     ['A balloon gets bigger when you fill it with ___.', 'air', 'jaw', 'hairs'],
     ['Take one deep ___ before you sing.', 'breath', 'breathe', 'teeth'],
     ['I feel my ___ move when I chew an apple.', 'jaw', 'hair', 'air'],
   ]),
   list(48, 'Families in the wild', '🦅', {
-    night: 'The dark time after day', herd: 'A group of animals such as elephants',
+    night: 'The dark time after day', herd: 'A group of cows or elephants',
     teeth: 'What you bite and chew with', nest: 'A place where birds lay eggs',
     eagle: 'A large bird with strong claws and a curved beak', father: 'Another word for dad',
     chicks: 'Baby birds', hatch: 'Come out of an egg',
@@ -140,7 +140,7 @@ export const vocabulary = [
   ], [
     ['A whole ___ of elephants walked to the river.', 'herd', 'nest', 'calf'],
     ['The ___ open their beaks when the mother bird brings food.', 'chicks', 'eggs', 'teeth'],
-    ['My baby ___ fell out. Now I have two new ones to bite with.', 'teeth', 'hairs', 'chicks'],
+    ['Two of my baby ___ fell out. Now I have a gap in my smile.', 'teeth', 'hairs', 'chicks'],
     ['The birds made a ___ of twigs to hold their eggs.', 'nest', 'herd', 'pond'],
   ]),
   defineSection({

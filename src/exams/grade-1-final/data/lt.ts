@@ -38,10 +38,10 @@ const words = defineSection({
     {
       source: 'LT quizzes', title: 'Look at the picture. Choose the best word.',
       items: [
-        choice('What falls from the sky on these cold days?', 'snow', ['dirt', 'leaves'], { picture: '🌨️' }),
+        choice('Which word matches these snowy days?', 'snowfalls', ['dirt', 'leaves'], { picture: '🌨️' }),
         choice('Which season is hot enough for a swim at the beach?', 'summer', ['winter'], { picture: '🏖️' }),
         choice('How is the runner moving?', 'superfast', ['slowly'], { picture: '🏃💨' }),
-        choice('What does the hand do?', 'points', ['claps', 'waves'], { picture: '👉' }),
+        choice('The hand ___ to the right.', 'points', ['claps', 'waves'], { picture: '👉' }),
       ],
     },
     {
@@ -82,12 +82,25 @@ const quiz = defineSection({
     {
       source: 'LT quizzes', title: 'What kind of sentence is it?',
       items: [
-        ['Where do bears sleep?', 'Do you like to run?', 'The fox has white fur.', 'My boots fit.'],
-        ['Wow, those shoes are bright!', 'Please sit with me.', 'Don’t step in the mud.', 'What a big race!'],
-      ].map((lines, i) => ({
-        kind: 'multi', options: kinds.slice(i * 2, i * 2 + 2),
-        rows: lines.map((prompt, n) => ({ prompt, answer: kinds[i * 2 + (i ? +(n === 1 || n === 2) : +(n < 2))] })),
-      })),
+        {
+          kind: 'multi', options: ['Declarative', 'Interrogative'],
+          rows: [
+            { prompt: 'Where do bears sleep?', answer: 'Interrogative' },
+            { prompt: 'The fox has white fur.', answer: 'Declarative' },
+            { prompt: 'My boots fit.', answer: 'Declarative' },
+            { prompt: 'Do you like to run?', answer: 'Interrogative' },
+          ],
+        },
+        {
+          kind: 'multi', options: ['Exclamatory', 'Imperative'],
+          rows: [
+            { prompt: 'Wow, those shoes are bright!', answer: 'Exclamatory' },
+            { prompt: 'Please sit with me.', answer: 'Imperative' },
+            { prompt: 'Don’t step in the mud.', answer: 'Imperative' },
+            { prompt: 'What a big race!', answer: 'Exclamatory' },
+          ],
+        },
+      ],
     },
     {
       source: 'LT quizzes', title: 'Choose the missing end mark. Read commands in a calm voice.',
@@ -111,7 +124,7 @@ const quiz = defineSection({
       items: [
         order('Ask about cats.', ['Do', 'cats', 'drink', 'milk?']),
         order('Ask about the park.', ['Where', 'is', 'the', 'park?']),
-        order('Tell about Calvin.', ['Calvin', 'does', 'not', 'need', 'new shoes', 'for the race.']),
+        order('Tell about Ben.', ['Ben', 'does', 'not', 'need', 'new shoes', 'for the race.']),
       ],
     },
     {
@@ -162,7 +175,7 @@ const poems = defineSection({
       items: [
         choice('How does white fur help the fox?', 'It helps the fox hide in snow.', ['It helps the fox dig.', 'It helps the fox run.']),
         choice('What does the bear do when red leaves fall?', 'It eats a lot.', ['It swims all day.', 'It looks for a friend.']),
-        choice('Which word in the poem rhymes with sleep?', 'deep', ['snow', 'day']),
+        choice('Which word in The Long Sleep rhymes with sleep?', 'deep', ['snow', 'day']),
       ],
     },
   ],
@@ -209,13 +222,13 @@ const play = defineSection({
       items: [
         choice('What is Timmy’s problem at the start?', 'His shoes are too small.', ['He lost his shoes.', 'He missed the race.']),
         choice('Who gives Timmy a pair of shoes?', 'Darius', ['Calvin', 'Dad']),
-        choice('What tells where a play takes place?', 'The setting', ['The plot', 'The title page number']),
+        choice('What do we call the time and place of a play?', 'The setting', ['The plot', 'The dialogue']),
         write('Where are the boys in the play? Write a sentence.', 'They are in the living room.', { lines: 2 }),
       ],
     },
     {
       title: 'Put the events in order.',
-      items: [order('What happens first?', [
+      items: [order('Start with the first thing Timmy does.', [
         'Timmy tries on his own shoes.', 'Timmy asks Darius for shoes.',
         'Darius gives his shoes to Timmy.', 'Calvin offers his shoes to Darius.',
       ], { vertical: true })],

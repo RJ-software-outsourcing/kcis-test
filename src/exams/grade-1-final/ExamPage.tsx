@@ -44,7 +44,7 @@ export default function ExamPage() {
   return (
     <QuizExam
       key={t.id}
-      examId={`${meta.slug}-${t.id}`}
+      examId={t.id === 'it' ? 'grade-1-final-it-v2' : 'grade-1-final-lt'}
       title={`${t.emoji} ${t.title}`}
       intro={
         <>

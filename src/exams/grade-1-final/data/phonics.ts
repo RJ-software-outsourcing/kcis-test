@@ -22,14 +22,14 @@ const blends = defineSection({
       listen('crab', 'cr', 'cl', 'gr'), listen('flag', 'fl', 'fr', 'sl'),
       listen('drum', 'dr', 'gr', 'tr'), listen('sled', 'sl', 'st', 'gl'),
     ]),
-    part(26, 'Listen to the word. Write it. Then try a sentence.', [
-      ...spell('stop'), write('Use the word stop in a sentence.', undefined, { lines: 2 }),
+    part(29, 'Listen and write the whole word.', [
+      ...spell('flag crab drum stop'),
     ]),
-    part(29, 'Listen and choose the word you hear.', [
+    part(27, 'Listen and choose the word you hear.', [
       ['fox', 'fog', 'box'], ['ax', 'at', 'ox'], ['box', 'boss', 'fox'],
       ['six', 'sit', 'mix'], ['wax', 'wag', 'tax'], ['ox', 'on', 'ax'],
     ].map(([word, a, b]) => choice('Which word did you hear?', word, [a, b], { speak: word }))),
-    part(29, 'Listen and write.', spell('fix')),
+    part(29, 'Listen and write.', spell('box fix fox six')),
     part(42, 'Listen. Which word ends with the same two sounds?', [
       choice('Find the same ending sounds.', 'stamp', ['tent', 'mask'], { speak: 'lamp' }),
       choice('Find the same ending sounds.', 'left', ['belt', 'best'], { speak: 'gift' }),
@@ -37,10 +37,14 @@ const blends = defineSection({
     part(42, 'Listen for the two sounds at the end. Choose the missing letters.', [
       listen('tent', 'nt', 'nd', 'st'), listen('mask', 'sk', 'st', 'sp'), listen('nest', 'st', 'nt', 'sk'),
     ]),
-    part(42, 'Write a sentence.', [write('Use a word that ends in nt, sk or st.', 'Example: We put up a tent.', { lines: 2 })]),
-    part(45, 'Choose the last two letters you hear in each word.', [
-      ['fast', 'help', 'mask', 'ask'], ['felt', 'hunt', 'nest', 'stamp'],
-      ['belt', 'gift', 'land', 'pond'], ['went', 'best', 'held', 'left'],
+    part(42, 'Write a sentence for each ending.', [
+      write('Use a word ending in nt.', 'Example: We put up a tent.', { lines: 2 }),
+      write('Use a word ending in sk.', 'Example: I wear a mask.', { lines: 2 }),
+      write('Use a word ending in st.', 'Example: The bird builds a nest.', { lines: 2 }),
+    ]),
+    part(45, 'Listen. Which two letters spell the last two sounds?', [
+      ['fast', 'help', 'mask', 'and'], ['felt', 'hunt', 'nest', 'stamp'],
+      ['belt', 'gift', 'land', 'ask'], ['went', 'best', 'held', 'left'], ['pond', 'ramp', 'rest', 'lift'],
     ].map(words => ({
       kind: 'multi', options: [...new Set(words.map(w => w.slice(-2)))].sort(),
       rows: words.map(speak => ({ speak, answer: speak.slice(-2) })),
@@ -53,8 +57,8 @@ const blends = defineSection({
     {
       source: 'IT quiz', title: 'Listen. Pick a word with the same sound or sounds.',
       items: [
-        choice('Listen to the beginning.', 'cliff', ['chart', 'comb'], { speak: 'climb' }),
-        choice('Which word starts with the sound at the END of the word you hear?', 'sheep', ['crust', 'bruise'], { speak: 'brush' }),
+        choice('Which word starts with the same two sounds?', 'cliff', ['chart', 'comb'], { speak: 'climb' }),
+        choice('Listen to the last sound. Which word starts with that sound?', 'sheep', ['crust', 'bruise'], { speak: 'brush' }),
       ],
     },
     {
@@ -76,16 +80,18 @@ const teams = defineSection({
     part(30, 'Listen. Choose the missing letters.', [
       listen('shed', 'sh', 'th'), listen('path', 'th', 'sh'), listen('shop', 'sh', 'th'),
       listen('bath', 'th', 'sh'), listen('dish', 'sh', 'th'), listen('thin', 'th', 'sh'),
-      listen('then', 'th', 'sh'), listen('shell', 'sh', 'th'), listen('fish', 'sh', 'th'),
-      listen('throw', 'th', 'sh'),
+      listen('then', 'th', 'sh'), listen('shell', 'sh', 'th'),
+    ]),
+    part(33, 'Listen. Finish each word.', [
+      listen('fish', 'sh', 'th'), listen('throw', 'th', 'sh'),
     ]),
     part(34, 'Listen to each word. Which spelling is right?', [
       ['sock', 'sop'], ['rock', 'rod'], ['clock', 'cloth'], ['lock', 'lot'],
       ['block', 'black'], ['black', 'back'], ['duck', 'dust'],
     ].map(([word, other]) => choice('Pick the word you hear.', word, [other], { speak: word }))),
-    part(34, 'Listen and write the word.', spell('clock block duck')),
+    part(37, 'Listen and write the word.', spell('black lock sock duck')),
     {
-      title: 'Tap all the words with the sound you hear.',
+      title: 'Read each clue. Tap every word with that sound.',
       items: [
         select('Find the sound at the start of ship.', 'shop thin fish bath shell', ['shop', 'fish', 'shell']),
         select('Find the sound at the end of duck.', 'neck path sock pick dish', ['neck', 'sock', 'pick']),
@@ -105,12 +111,14 @@ const endings = defineSection({
   id: 'endings', title: 'Word endings', group: 'Phonics', emoji: '🐈',
   subtitle: 'One or more, action words and the sounds of final s.',
   parts: [
-    part(33, 'Write each action word with its new ending.', ending('tell yell wash lick kick sell brush help look pack', 'ing')),
+    part(31, 'Write each action word with its new ending.', ending('tell yell wash lick kick sell', 'ing')),
+    part(33, 'Add the ending to each action word.', ending('brush help look pack', 'ing')),
     part(35, 'Look and count. Pick the word that names the picture.', [
       ['🐈', 'cat'], ['🐕🐕', 'dogs'], ['🎩🎩🎩', 'hats'], ['🛏️🛏️', 'beds'], ['🐛🐛', 'bugs'], ['🗺️', 'map'],
     ].map(([picture, word]) => choice('One or more?', word,
       [word.endsWith('s') ? word.slice(0, -1) : word + 's'], { picture }))),
     part(35, 'Make a sentence.', [write('Write a sentence with pets.', undefined, { lines: 2 })]),
+    part(37, 'Make each noun mean more than one.', ending('cat bug bed can', 's')),
     part(37, 'Listen to the very last sound. Is it /s/ or /z/?', [
       {
         kind: 'multi', options: ['/s/', '/z/'], rows: [
@@ -120,6 +128,11 @@ const endings = defineSection({
       },
     ]),
     part(43, 'Write the action word for one person.', ending('sit nap mop get stop run hit jump', 's')),
+    part(43, 'Use the action word in a sentence about one person.', [
+      ['stop', 'She stops at the gate.'], ['run', 'Ben runs fast.'],
+      ['hit', 'He hits the ball.'], ['jump', 'May jumps over a log.'],
+    ].map(([word, example]) => write('Add -s to ' + word + '. Write a sentence with the new word.',
+      'Example: ' + example, { lines: 2 }))),
     {
       title: 'Pick the word that fits the sentence.',
       items: [
@@ -148,12 +161,15 @@ const vowels = defineSection({
       ['lake', 'like'], ['cake', 'cape'], ['grape', 'grab'], ['cape', 'cap'], ['tape', 'tap'],
       ['gate', 'get'], ['skate', 'skit'], ['rake', 'rock'], ['plate', 'plant'], ['bake', 'back'],
     ].map(([word, other]) => choice('Pick the word.', word, [other], { speak: word }))),
-    part(38, 'Listen and spell.', spell('grapes gate plate')),
+    part(38, 'Listen and spell.', spell('lake cake grape cape tape gate skate rake plate')),
+    part(41, 'Listen. Choose the word you hear.', [
+      ['bake', 'back'], ['lake', 'lack'], ['grapes', 'grabs'], ['plate', 'plane'],
+    ].map(([word, other]) => choice('Which word did you hear?', word, [other], { speak: word }))),
     part(41, 'Listen to the middle sound. Pick the missing letter or letters.', [
       listen('ball', 'a', 'o', 'u'), listen('saw', 'aw', 'ay', 'ee'),
       listen('small', 'a', 'i', 'u'), listen('talk', 'al', 'ee', 'oo'),
     ]),
-    part(41, 'Choose the word that fits.', [
+    part(39, 'Choose the word that fits.', [
       choice('The boy can bounce a ___.', 'ball', ['wall']),
       choice('A ___ can fly high in the sky.', 'hawk', ['paw']),
       choice('My dog has one white ___.', 'paw', ['saw']),
@@ -163,8 +179,8 @@ const vowels = defineSection({
       choice('I use a pen to ___ a picture.', 'draw', ['claw']),
     ]),
     part(46, 'Listen carefully. Pick the word you hear.', [
-      ['kite', 'kit'], ['pine', 'pin'], ['lid', 'line'], ['side', 'six'], ['mice', 'mitt'],
-      ['bike', 'bit'], ['dime', 'dim'], ['pike', 'pig'], ['slide', 'slid'],
+      ['kite', 'kit'], ['pin', 'pine'], ['line', 'lid'], ['six', 'side'], ['mice', 'mitt'],
+      ['bike', 'bit'], ['dime', 'dim'], ['pig', 'pike'], ['slide', 'slid'],
     ].map(([word, other]) => choice('Pick the word.', word, [other], { speak: word }))),
     part(47, 'Listen. Which sound does the letter make?', [
       ...['rice', 'cat', 'mice', 'face'].map(word => choice('What sound does c make?', word === 'cat' ? '/k/' : '/s/',
@@ -206,29 +222,36 @@ const sight = defineSection({
       ['Let’s wait for Emma to ___ over.', 'come', 'little'],
     ]),
     part(32, 'Match the two parts to make a sentence.', matches({
-      'Kate goes': 'to the beach.', 'She brings her pail and': 'a shovel too.',
+      'Kate goes': 'to the beach.', 'She packs her pail and shovel': 'in her bag too.',
       'She will make': 'a sandcastle.', 'All of her friends': 'will help.',
-    })),
+    }).map(item => ({ ...item, sentences: true }))),
+    fill(32, [
+      ['Kate ___ to the beach every week.', 'goes', 'make'],
+      ['Kate takes ___ pail to the beach.', 'her', 'too'],
+      ['She brings a shovel, ___.', 'too', 'all'],
+      ['She will ___ a sandcastle.', 'make', 'goes'],
+      ['___ of her friends will help.', 'All', 'Her'],
+    ]),
     fill(36, [
       ['___ has a new pet.', 'She', 'Take'], ['It can ___ very far in one leap.', 'jump', 'what'],
-      ['Her pet cannot ___ or run.', 'walk', 'she'], ['Hannah will ___ her pet home.', 'take', 'what'],
+      ['Her pet cannot ___ or run.', 'walk', 'what'], ['Hannah will ___ her pet home.', 'take', 'what'],
       ['___ is her new pet?', 'What', 'Jump'],
     ]),
     fill(40, [
       ['Ethan and Jacob will ___ in a bike race.', 'ride', 'four'],
-      ['___ you share part of your snack?', 'Would', 'Many'],
+      ['Would you share ___ of your snack?', 'part', 'ride'],
       ['Many animals have ___ legs.', 'four', 'ride'],
-      ['We ___ play at your house or my house.', 'could', 'five'],
-      ['The ___ girls will play basketball.', 'five', 'could'],
+      ['We could play at ___ house or my house.', 'your', 'part'],
+      ['The ___ girls will play basketball.', 'five', 'part'],
     ]),
     fill(44, [
       ['Sophia’s pet bird is ___.', 'blue', 'use'], ['It sips water ___ a cup.', 'from', 'think'],
-      ['Can the bird ___ its feet to eat?', 'use', 'from'], ['___ bird is funny.', 'This', 'Blue is'],
+      ['Can the bird ___ its feet to eat?', 'use', 'from'], ['___ bird is funny.', 'This', 'From'],
       ['I ___ Sophia has a great pet.', 'think', 'this'],
     ]),
     fill(48, [
-      ['We walk ___ the classroom.', 'into', 'after'], ['Do you ___ the teacher’s name?', 'know', 'there'],
-      ['___ are many desks and chairs.', 'There', 'Into'], ['We ___ have our books!', 'don’t', 'into'],
+      ['We walk ___ the classroom.', 'into', 'after'], ['Do you ___ the teacher’s name?', 'know', 'after'],
+      ['There are ___ desks and chairs.', 'many', 'know'], ['We ___ have our books!', 'don’t', 'into'],
       ['We can play ___ we eat lunch.', 'after', 'know'],
     ]),
     {
