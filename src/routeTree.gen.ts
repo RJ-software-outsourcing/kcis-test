@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FormativeTest3RouteImport } from './routes/formative-test-3'
+import { Route as Grade1FinalRouteImport } from './routes/grade-1-final'
 import { Route as Grade1Midterm1RouteImport } from './routes/grade-1-midterm-1'
 import { Route as Grade1Midterm1PapersRouteImport } from './routes/grade-1-midterm-1-papers'
 import { Route as LifeCycleOfASunFlowerRouteImport } from './routes/life-cycle-of-a-sun-flower'
@@ -26,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const FormativeTest3Route = FormativeTest3RouteImport.update({
   id: '/formative-test-3',
   path: '/formative-test-3',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Grade1FinalRoute = Grade1FinalRouteImport.update({
+  id: '/grade-1-final',
+  path: '/grade-1-final',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Grade1Midterm1Route = Grade1Midterm1RouteImport.update({
@@ -62,6 +68,7 @@ const UnitTest1221Route = UnitTest1221RouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/formative-test-3': typeof FormativeTest3Route
+  '/grade-1-final': typeof Grade1FinalRoute
   '/grade-1-midterm-1': typeof Grade1Midterm1Route
   '/grade-1-midterm-1-papers': typeof Grade1Midterm1PapersRoute
   '/life-cycle-of-a-sun-flower': typeof LifeCycleOfASunFlowerRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/formative-test-3': typeof FormativeTest3Route
+  '/grade-1-final': typeof Grade1FinalRoute
   '/grade-1-midterm-1': typeof Grade1Midterm1Route
   '/grade-1-midterm-1-papers': typeof Grade1Midterm1PapersRoute
   '/life-cycle-of-a-sun-flower': typeof LifeCycleOfASunFlowerRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/formative-test-3': typeof FormativeTest3Route
+  '/grade-1-final': typeof Grade1FinalRoute
   '/grade-1-midterm-1': typeof Grade1Midterm1Route
   '/grade-1-midterm-1-papers': typeof Grade1Midterm1PapersRoute
   '/life-cycle-of-a-sun-flower': typeof LifeCycleOfASunFlowerRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/formative-test-3'
+    | '/grade-1-final'
     | '/grade-1-midterm-1'
     | '/grade-1-midterm-1-papers'
     | '/life-cycle-of-a-sun-flower'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/formative-test-3'
+    | '/grade-1-final'
     | '/grade-1-midterm-1'
     | '/grade-1-midterm-1-papers'
     | '/life-cycle-of-a-sun-flower'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/formative-test-3'
+    | '/grade-1-final'
     | '/grade-1-midterm-1'
     | '/grade-1-midterm-1-papers'
     | '/life-cycle-of-a-sun-flower'
@@ -126,6 +138,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FormativeTest3Route: typeof FormativeTest3Route
+  Grade1FinalRoute: typeof Grade1FinalRoute
   Grade1Midterm1Route: typeof Grade1Midterm1Route
   Grade1Midterm1PapersRoute: typeof Grade1Midterm1PapersRoute
   LifeCycleOfASunFlowerRoute: typeof LifeCycleOfASunFlowerRoute
@@ -148,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/formative-test-3'
       fullPath: '/formative-test-3'
       preLoaderRoute: typeof FormativeTest3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grade-1-final': {
+      id: '/grade-1-final'
+      path: '/grade-1-final'
+      fullPath: '/grade-1-final'
+      preLoaderRoute: typeof Grade1FinalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/grade-1-midterm-1': {
@@ -198,6 +218,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FormativeTest3Route: FormativeTest3Route,
+  Grade1FinalRoute: Grade1FinalRoute,
   Grade1Midterm1Route: Grade1Midterm1Route,
   Grade1Midterm1PapersRoute: Grade1Midterm1PapersRoute,
   LifeCycleOfASunFlowerRoute: LifeCycleOfASunFlowerRoute,

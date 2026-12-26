@@ -1,0 +1,223 @@
+import { defineSection, type ItemInput, type PartInput } from '../../../components/quiz/types'
+import { choice, matches, order, write } from '../../grade-1-midterm-1/helpers'
+import { phonics } from './phonics'
+import { vocabulary } from './vocabulary'
+
+function law(page: number, title: string, items: ItemInput[]): PartInput {
+  return { source: 'IT LAW p. ' + page, title, items }
+}
+
+function sentence(prompt: string, example: string) {
+  return write(prompt, 'Example: ' + example, { lines: 3 })
+}
+
+const skills = defineSection({
+  id: 'reading-skills', group: 'Reading skills', title: 'Read for facts', emoji: '🔍',
+  subtitle: 'Main idea, details, sequence and why the author wrote.',
+  parts: [
+    {
+      source: 'myView pp. 16–17', title: 'Read the short text. Pick the best answer.',
+      items: [
+        choice('A butterfly begins as an egg. It becomes a caterpillar. It forms a chrysalis. At last, a butterfly comes out. What is the main idea?',
+          'A butterfly grows in stages.', ['A butterfly has two wings.', 'A caterpillar likes leaves.']),
+        choice('The title is “How Frogs Grow.” What will you learn about?', 'How a frog changes', ['Where fish sleep', 'What birds eat']),
+        choice('The main idea is “Birds use many things to build nests.” Which detail fits?', 'Some birds use grass and twigs.', ['Some birds sing.', 'Many birds can fly.']),
+      ],
+    },
+    {
+      source: 'myView pp. 54–55', title: 'How does the author put facts together?',
+      items: [
+        choice('First, dig a hole. Next, put in a seed. Last, cover it with soil. How are these steps told?', 'In time order', ['By color', 'By size']),
+        choice('A leaf is flat and green. It has thin lines. What is the author doing?', 'Telling what a leaf is like', ['Telling the steps to plant a seed', 'Asking us to buy a plant']),
+        order('Put the steps in order.', ['Dig a hole.', 'Put a seed in the hole.', 'Cover the seed with soil.'], { vertical: true }),
+      ],
+    },
+    {
+      source: 'myView pp. 94–95, 115', title: 'Match each purpose with its meaning.',
+      items: matches({ Inform: 'Teach facts', Persuade: 'Get you to do or believe something', Entertain: 'Give you a story to enjoy' }),
+    },
+    {
+      title: 'Why did the author write this?',
+      items: [
+        choice('An egg has a shell. The shell helps keep the chick safe.', 'To inform', ['To persuade', 'To entertain']),
+        choice('Come to our class play! Bring a friend and see the show!', 'To persuade', ['To inform', 'To entertain']),
+        choice('A frog put on a crown. “I am the king of socks!” he sang.', 'To entertain', ['To inform', 'To persuade']),
+      ],
+    },
+    {
+      title: 'Pick the main idea, a detail or the next step.',
+      items: [
+        choice('Pups need food. They need water. They need a safe place to sleep. What is this mostly about?',
+          'What pups need', ['Where pups play', 'How pups run']),
+        choice('Which fact supports “A duck can move in different ways”?', 'It can swim and fly.', ['It has a beak.', 'Its nest has eggs.']),
+        choice('First I put on my socks. Next I put on my shoes. Last I tie the laces. What happens right before I tie the laces?',
+          'I put on my shoes.', ['I take off my socks.', 'I put on my socks.']),
+      ],
+    },
+  ],
+})
+
+const frog = defineSection({
+  id: 'frog', group: 'Reading', title: 'The Life of a Frog', emoji: '🐸',
+  subtitle: 'Find the main idea and facts that support it.',
+  readFirst: 'The Life of a Frog, myView pp. 22–33',
+  parts: [
+    law(30, 'Read about the start of a frog’s life. Choose the best answer.', [
+      choice('How does a frog start its life?', 'As an egg', ['As a fish', 'As a chick']),
+      choice('In the book, how long does it take the egg to hatch?', 'A few days', ['A few minutes', 'A year']),
+      choice('What helps the young tadpole swim?', 'Its wiggly tail', ['Its front legs', 'Its wings']),
+    ]),
+    law(30, 'Write a complete sentence for each answer.', [
+      sentence('Why does a tadpole need gills?', 'Gills help it breathe underwater.'),
+      sentence('What does the young frog need before it can move onto land?', 'It needs legs and lungs.'),
+    ]),
+    law(31, 'Write the main idea. Then give three different details that support it.', [
+      sentence('What is the whole text mostly about?', 'A frog changes as it grows.'),
+      sentence('Give one fact about the beginning of its life.', 'A mother frog lays eggs in a pond.'),
+      sentence('Give a fact about the tadpole.', 'It uses a tail to swim.'),
+      sentence('Give a fact about the frog as it gets ready for land.', 'Its legs get longer.'),
+    ]),
+    law(34, 'Read about the changes. Pick the best answer.', [
+      choice('What helps the frog breathe air on land?', 'Lungs', ['A tail', 'Gills']),
+      choice('Which legs grow after the back legs?', 'The front legs', ['Another pair of back legs', 'No more legs']),
+      choice('What happens to the tail as the legs grow longer?', 'It gets shorter.', ['It turns into a leg.', 'It gets longer.']),
+    ]),
+    law(34, 'Answer in complete sentences.', [
+      sentence('When the young frog has long legs and a short tail, where can it go?', 'It can go onto land.'),
+      sentence('Why does the frog go back to the pond in spring?', 'It goes back to lay eggs.'),
+    ]),
+    law(35, 'Write three important details. Use one sentence for each stage.', [
+      sentence('What comes out of an egg?', 'A tadpole hatches from the egg.'),
+      sentence('How do the legs change?', 'Back legs grow first, then front legs grow.'),
+      sentence('How does the way it breathes change?', 'It uses gills at first and later uses lungs.'),
+    ]),
+    {
+      source: 'IT quiz', title: 'Which sentences tell about the whole life cycle? Choose Yes or No for each.',
+      items: [{
+        kind: 'multi', options: ['Yes', 'No'], rows: [
+          { prompt: 'A frog changes many times as it grows.', answer: 'Yes' },
+          { prompt: 'A tadpole has a tail.', answer: 'No' },
+          { prompt: 'An egg becomes a tadpole and then a frog.', answer: 'Yes' },
+        ],
+      }],
+    },
+    {
+      source: 'myView pp. 35, 39, 46', title: 'Think about the author’s choices.',
+      items: [
+        choice('How do you know this is informational text?', 'It teaches facts about real frogs.', ['Actors speak the lines.', 'Every line rhymes.']),
+        choice('Why include a photo of a tadpole with a label by its tail?', 'To show which part helps it swim', ['To tell us the season', 'To show the size of the pond']),
+        sentence('How is a young tadpole different from a grown frog?', 'A young tadpole has a tail but a grown frog does not.'),
+      ],
+    },
+    {
+      title: 'Use clues from the book.',
+      items: [
+        order('Put the stages in order.', ['A mother lays eggs.', 'A tadpole hatches.', 'Back legs grow.', 'Front legs grow.', 'The frog moves onto land.'], { vertical: true }),
+        choice('Which change helps the frog hop?', 'Its legs grow longer.', ['Its gills go away.', 'Its tail gets shorter.']),
+        choice('Why does the book end with more eggs?', 'The life cycle starts again.', ['The tadpole needs food.', 'The pond dries up.']),
+      ],
+    },
+  ],
+})
+
+const sunflower = defineSection({
+  id: 'sunflower', group: 'Reading', title: 'The Life Cycle of a Sunflower', emoji: '🌻',
+  subtitle: 'Follow the stages and use clues to work out what happens next.',
+  readFirst: 'The Life Cycle of a Sunflower, myView pp. 60–71',
+  parts: [
+    law(38, 'Choose the best answer about the plant.', [
+      choice('Which group has four things the seeds need in the book?', 'Sunlight, soil, water and warmth', ['Ice, soil, water and wind', 'Sunlight, rocks, snow and soil']),
+      choice('What peeks out above the soil on page 64?', 'Stems', ['Flowers', 'Buds']),
+      choice('Where do new seeds form?', 'Inside the flowers', ['Under the roots', 'On the leaves']),
+    ]),
+    law(38, 'Answer in complete sentences.', [
+      sentence('What grows on the stems when they first come up?', 'Small leaves grow on the stems.'),
+      sentence('What happens after flower buds form?', 'The buds open.'),
+    ]),
+    law(39, 'Put the stages in time order.', [
+      order('Which comes first?', ['Plant the seeds.', 'The seeds sprout.', 'Stems peek out above the soil.', 'Buds form on the branches.', 'Flowers open.'], { vertical: true }),
+    ]),
+    law(42, 'Choose the best answer about the flowers.', [
+      choice('What do the buds open into?', 'Flowers', ['Roots', 'Leaves']),
+      choice('In the book, which way do the sunflowers turn?', 'Toward the sun', ['Toward the soil', 'Away from the light']),
+      choice('What happens the next year?', 'New sunflowers grow.', ['The seeds all turn into leaves.', 'The old flowers stay open.']),
+    ]),
+    law(42, 'Answer in complete sentences.', [
+      sentence('What happens to the seeds in the fall?', 'They scatter over the ground.'),
+      sentence('Why do you think the plant is called a sunflower? Give a clue from the book.', 'Its flower turns to face the sun.'),
+    ]),
+    law(43, 'Use the text and what you know to make a good guess.', [
+      sentence('Seeds fall on soil in the fall. What might happen when it gets warm and wet in spring?', 'Some seeds may sprout and grow into new sunflowers.'),
+    ]),
+    {
+      source: 'myView pp. 73, 79, 86', title: 'Think about the book.',
+      items: [
+        choice('What does the title tell you the book will explain?', 'How a sunflower grows and makes seeds', ['How to buy flowers', 'How to make a garden path']),
+        choice('Where can you look up what scatter means?', 'The glossary', ['The cover picture', 'The author’s name']),
+        choice('How does the author organize the stages?', 'In time order', ['From tallest to shortest', 'In ABC order']),
+        sentence('What might happen to seeds that get no water? Why?', 'They may not sprout because seeds need water.'),
+      ],
+    },
+    {
+      title: 'Look for a step or a clue.',
+      items: [
+        choice('A plant has buds but no open flowers. Which step comes next?', 'The buds open.', ['The seeds sprout.', 'The stems first peek out.']),
+        choice('The seeds scatter. What does that mean?', 'They spread to many places.', ['They stay in one pile.', 'They open into flowers.']),
+        choice('Which two parts show why this is a cycle?', 'It starts with seeds and makes new seeds.', ['It has roots and leaves.', 'It needs water and warmth.']),
+      ],
+    },
+  ],
+})
+
+const animals = defineSection({
+  id: 'animals', group: 'Reading', title: 'Baby Animals Grow', emoji: '🐘',
+  subtitle: 'Look for details about three animals and the author’s purpose.',
+  readFirst: 'Baby Animals Grow, myView pp. 100–107',
+  parts: [
+    law(46, 'Choose the best answer about the dolphin.', [
+      choice('Where is the baby dolphin born?', 'In water', ['On sand', 'In a nest']),
+      choice('What is a baby dolphin called?', 'A calf', ['A chick', 'A cub']),
+      choice('Why does the calf swim to the top of the water?', 'To take a breath', ['To grow teeth', 'To find a nest']),
+    ]),
+    law(46, 'Answer in complete sentences.', [
+      sentence('What is on the baby dolphin’s jaw? What happens to it?', 'It has short hairs that fall off as it grows.'),
+      sentence('What happens to the baby elephant’s teeth as it grows?', 'It loses its baby teeth and grows new ones.'),
+    ]),
+    law(47, 'Why did the author write each line? Choose the purpose.', [
+      'A baby dolphin is born in water.', 'A baby elephant is part of a herd.', 'The eagle parents take turns keeping their eggs warm.',
+    ].map(line => choice(line, 'To inform', ['To persuade', 'To entertain']))),
+    law(50, 'Choose the answer that matches the book.', [
+      choice('When is the baby elephant in the book born?', 'At night', ['At noon', 'In the morning']),
+      choice('Where is the eagles’ nest?', 'High in a tree', ['Under the water', 'In a hole in the ground']),
+      choice('What will the chicks do when they grow big enough?', 'Fly away', ['Grow gills', 'Go back into their eggs']),
+    ]),
+    law(50, 'Answer in complete sentences.', [
+      sentence('Why do the hungry chicks need their parents?', 'Their parents bring them food.'),
+      sentence('How does a grown-up take care of you?', 'My dad cooks food for me.'),
+    ]),
+    law(51, 'Ask two questions about the book. Write an answer to each one.', [
+      sentence('Write a question and answer about a dolphin or elephant.', 'What does a calf need to breathe? It needs air.'),
+      sentence('Write a question and answer about the eagles.', 'How many eggs are in the nest? There are two.'),
+    ]),
+    {
+      source: 'myView pp. 108–109, 115, 122', title: 'Use facts and pictures from the text.',
+      items: [
+        choice('What is the author’s main purpose?', 'To teach how baby animals grow', ['To make us laugh at a joke', 'To get us to buy a pet']),
+        choice('How does the picture of many elephants help you understand herd?', 'It shows the animals in a group.', ['It shows a tooth up close.', 'It shows an empty nest.']),
+        sentence('Give one example of how a baby animal changes.', 'An eagle chick grows big enough to fly.'),
+        write('What else would you like to ask the author about baby animals?', undefined, { lines: 3 }),
+      ],
+    },
+    {
+      title: 'Think about all three animals.',
+      items: [
+        choice('Which detail is about the elephant in the text?', 'It grows new teeth.', ['It loses hairs on its jaw.', 'It hatches from an egg.']),
+        choice('What do all three babies do?', 'They grow bigger.', ['They hatch.', 'They grow wings.']),
+        choice('Which fact shows that both eagle parents help?', 'They take turns warming the eggs.', ['The nest is high up.', 'The chicks hatch hungry.']),
+        order('Put the events in order.', ['The parents warm the eggs.', 'The chicks hatch.', 'The chicks grow bigger.', 'The young eagles fly away.'], { vertical: true }),
+      ],
+    },
+  ],
+})
+
+export const itSections = [...phonics, ...vocabulary, skills, frog, sunflower, animals]
