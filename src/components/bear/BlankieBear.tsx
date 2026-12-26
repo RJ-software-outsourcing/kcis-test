@@ -259,12 +259,17 @@ export default function BlankieBear({ message }: { message?: string }) {
     s.y = ny
   }
 
-  const onPointerUp = () => {
+  const replay = () => {
+    bearAppear()
+    say()
+  }
+
+  const onPointerUp = (e: PointerEvent<HTMLDivElement>) => {
     const s = sim.current
     if (!s.dragging) return
     s.dragging = false
     // A tap (not a drag): say the message again. Inside the tap, so iOS allows the speech.
-    if (s.moved < 12 && performance.now() - s.downT < 500) say()
+    if (e.type === 'pointerup' && s.moved < 12 && performance.now() - s.downT < 500) replay()
     // Fling: keep the throw's momentum, then fly on to a new spot.
     s.vx = clamp(s.dragVX, -MAX_FLING, MAX_FLING)
     s.vy = clamp(s.dragVY, -MAX_FLING, MAX_FLING)
@@ -292,8 +297,15 @@ export default function BlankieBear({ message }: { message?: string }) {
       )}
       <div
         ref={wrapRef}
-        role="img"
-        aria-label="Blankie Bear"
+        role="button"
+        tabIndex={0}
+        aria-label="Blankie Bear. Play the cheer again"
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            if (!e.repeat) replay()
+          }
+        }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}

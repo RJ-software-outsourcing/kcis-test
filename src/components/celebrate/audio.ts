@@ -2,52 +2,84 @@
 
 let ctx: AudioContext | null = null
 
-// iOS/iPadOS put Web Audio in the "ambient" session by default: it is muted by Silent mode
-// (Control Center bell / ringer switch) while speech (🔊) still plays. "playback" makes the
-// effects audible like the speech. Safari 16.4+; ignored elsewhere.
-const session =
-  typeof navigator === 'undefined'
-    ? undefined
-    : (navigator as Navigator & { audioSession?: { type: string } }).audioSession
-if (session) {
+// A context can be interrupted by speech, a tab switch or the iPad lock screen.
+// Only replace it on a real gesture, after a previous resume had time to work.
+let resumeStarted: number | undefined
+let primed: AudioContext | null = null
+
+function playbackSession() {
   try {
-    session.type = 'playback'
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession
+    if (session && session.type !== 'playback') session.type = 'playback'
   } catch {
-    // ignore
+    // The browser may not allow choosing a session type.
   }
 }
 
+function resume(c: AudioContext) {
+  if (c.state === 'running') {
+    resumeStarted = undefined
+    return
+  }
+  if (c.state === 'closed') return
+  resumeStarted ??= performance.now()
+  void c.resume().catch(() => {
+    // A later user gesture can unlock audio.
+  })
+}
+
 export function audio(): AudioContext | null {
-  if (typeof window === 'undefined' || !('AudioContext' in window)) return null
+  if (typeof window === 'undefined') return null
   try {
-    ctx ??= new AudioContext()
-    // iOS starts the context "suspended" and moves it to "interrupted" when other audio
-    // (e.g. 🔊 speech) takes over; resuming inside a tap handler brings it back.
-    if (ctx.state !== 'running') void ctx.resume().catch(() => {})
+    if (!ctx || ctx.state === 'closed') {
+      const Context = window.AudioContext ??
+        (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+      if (!Context) return null
+      playbackSession()
+      ctx = new Context()
+      resumeStarted = undefined
+      ctx.onstatechange = () => {
+        if (ctx?.state === 'running') resumeStarted = undefined
+        else primed = null
+      }
+    }
+    resume(ctx)
     return ctx
   } catch {
     return null
   }
 }
 
-/**
- * iOS only unlocks audio from a tap: on every tap, make sure the context is running
- * (playing a silent buffer the first time), so sounds started later (timers, after
- * speech) are heard too.
- */
-function unlock() {
-  const c = audio()
-  if (!c || unlocked) return
-  const src = c.createBufferSource()
-  src.buffer = c.createBuffer(1, 1, 22050)
-  src.connect(c.destination)
-  src.start(0)
-  unlocked = true
+/** Reconnect an existing session after speech or returning from the background. */
+export function restoreAudio() {
+  if (!ctx || ctx.state === 'closed' || document.hidden) return
+  playbackSession()
+  resume(ctx)
 }
-let unlocked = false
+
+function unlock() {
+  if (ctx && ctx.state !== 'running' && resumeStarted !== undefined &&
+      performance.now() - resumeStarted > 1000) {
+    const stalled = ctx
+    stalled.onstatechange = null
+    ctx = null
+    if (stalled.state !== 'closed') void stalled.close().catch(() => {})
+  }
+  playbackSession()
+  const c = audio()
+  if (!c || primed === c) return
+  const src = c.createBufferSource()
+  src.buffer = c.createBuffer(1, 1, c.sampleRate)
+  src.connect(c.destination)
+  src.start()
+  primed = c
+}
+
 if (typeof window !== 'undefined') {
-  for (const type of ['touchend', 'click', 'keydown'])
+  for (const type of ['pointerup', 'touchend', 'click', 'keydown'])
     window.addEventListener(type, unlock, { capture: true, passive: true })
+  window.addEventListener('pageshow', restoreAudio)
+  document.addEventListener('visibilitychange', restoreAudio)
 }
 
 export interface ToneOpts {

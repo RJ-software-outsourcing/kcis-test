@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict'
+import { after, test } from 'node:test'
+import { createServer } from 'vite'
+
+const vite = await createServer({
+  configFile: false,
+  server: { middlewareMode: true, hmr: false, watch: null, ws: false },
+})
+after(() => vite.close())
+const { itSections } = await vite.ssrLoadModule('/src/exams/grade-1-final/data/it.ts')
+const { ltSections } = await vite.ssrLoadModule('/src/exams/grade-1-final/data/lt.ts')
+const { pickMix } = await vite.ssrLoadModule('/src/components/quiz/MixedQuiz.tsx')
+
+const parts = sections => sections.flatMap(s => s.parts)
+const items = sections => parts(sections).flatMap(p => p.items)
+const distinct = (values, id) => assert.equal(new Set(values).size, values.length, id)
+const norm = word => word.toLowerCase().replace(/[^a-z0-9']/g, '')
+
+for (const [track, sections] of [['IT', itSections], ['LT', ltSections]]) {
+  test(track + ' questions have usable, unambiguous controls and stable IDs', () => {
+    distinct(sections.map(s => s.id), track)
+    distinct(items(sections).map(i => i.id), track)
+    for (const p of parts(sections)) {
+      assert.ok(p.title && p.items.length, p.id)
+      for (const i of p.items) {
+        assert.ok(!i.draw, i.id)
+        if (i.kind === 'multi' || i.kind === 'choice') {
+          for (const row of i.rows ?? [i]) {
+            const options = row.options ?? i.options
+            assert.ok(options.length >= 2 && options.includes(row.answer), i.id)
+            distinct(options.map(o => o.toLowerCase().trim()), i.id)
+            assert.ok(row.prompt || row.speak || i.picture || i.images || i.prompt, i.id)
+          }
+        } else if (i.kind === 'match') {
+          assert.ok(i.pairs.length >= 2 && i.pairs.length <= 4, i.id)
+          for (const key of ['left', 'right']) distinct(i.pairs.map(pair => pair[key]), i.id)
+        } else if (i.kind === 'select') {
+          const words = i.text.split(/\s+/).map(norm)
+          assert.ok(i.answers.length && i.answers.every(a => words.includes(norm(a))), i.id)
+        } else if (i.kind === 'order') {
+          assert.ok(i.pieces.length > 1 && i.pieces.every(Boolean), i.id)
+        } else {
+          assert.equal(i.kind, 'write')
+          assert.ok(i.prompt || i.speak, i.id)
+        }
+      }
+    }
+  })
+
+  test(track + ' mixed reviews stand alone, with handwriting only by request', () => {
+    const full = pickMix(sections, 2000, 42, true)
+    assert.ok(full.some(({ item }) => item.kind === 'write'))
+    for (const { section, origId } of full) {
+      assert.ok(!section.readFirst)
+      assert.ok(!section.parts.find(p => p.items.some(i => i.id === origId)).aside)
+    }
+    for (let seed = 1; seed <= 12; seed++) {
+      const mix = pickMix(sections, 50, seed)
+      assert.equal(mix.length, 50)
+      distinct(mix.map(q => q.origId), seed)
+      assert.ok(mix.every(({ item }) => item.kind !== 'write'))
+    }
+  })
+}
+
+test('Both tracks cover the assigned vocabulary in context and by meaning', () => {
+  for (const [sections, count] of [[itSections, 48], [ltSections, 32]]) {
+    const lists = sections.filter(s => /^(words|week)-\d+$/.test(s.id))
+    const words = []
+    for (const section of lists) {
+      const [sentences, meanings] = section.parts
+      const list = meanings.items.flatMap(i => i.pairs.map(pair => pair.left))
+      assert.equal(list.length, 8)
+      assert.deepEqual(sentences.items.map(i => i.answer).sort(), list.sort(), section.id)
+      words.push(...list)
+    }
+    assert.equal(words.length, count)
+    distinct(words)
+  }
+})
+
+test('IT reviews every Phonics and LAW page and all six Words to Know lists', () => {
+  const sources = new Set(parts(itSections).map(p => p.source))
+  for (let n = 26; n <= 49; n++) assert.ok(sources.has('Phonics p. ' + n), n)
+  for (let n = 28; n <= 51; n++) assert.ok(sources.has('IT LAW p. ' + n), n)
+  const sight = itSections.find(s => s.id === 'sight')
+  const expected = [
+    'my saw help come little', 'all her too goes make', 'she jump take walk what',
+    'four five ride part your', 'use blue from this think', 'into don’t know many after',
+  ]
+  expected.forEach((list, index) => {
+    const source = 'Phonics p. ' + (28 + 4 * index)
+    const answers = sight.parts.filter(p => p.source === source)
+      .flatMap(p => p.items.filter(i => i.kind === 'choice').map(i => i.answer.toLowerCase()))
+    assert.deepEqual(answers.sort(), list.split(' ').sort(), source)
+  })
+})
+
+test('IT sound blanks spell exactly the spoken word when answered', () => {
+  const blanks = items(itSections).filter(i => i.speak && i.prompt?.includes('___'))
+  assert.ok(blanks.length > 20)
+  for (const i of blanks) assert.equal(i.prompt.replace('___', i.answer), i.speak, i.id)
+})

@@ -333,7 +333,11 @@ function SectionView({
   const [resetKey, setResetKey] = useState(0)
   const { answered, good, total } = useStats(section.id, itemIds(section))
   // Blankie Bear cheers when the last question of the section is answered on this visit.
-  const [wasComplete] = useState(answered === total)
+  const [wasComplete, setWasComplete] = useState(answered === total)
+  useEffect(() => {
+    // Resetting a part or retrying a wrong answer starts a new attempt.
+    if (answered < total) setWasComplete(false)
+  }, [answered, total])
   const p = section.parts[part]
   const isLast = part === section.parts.length - 1
   const Aside = p.aside

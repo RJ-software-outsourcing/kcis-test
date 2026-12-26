@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { restoreAudio } from '../celebrate/audio'
 import type { ItemHelp, Result } from './types'
 
 /** Seeded PRNG (mulberry32), so a shared seed reproduces the same order. */
@@ -68,8 +69,12 @@ export function speak(text: string, { pitch = 1, rate = 0.9 }: { pitch?: number;
   if (voice) u.voice = voice
   u.rate = rate
   u.pitch = pitch
-  window.speechSynthesis.cancel()
-  window.speechSynthesis.speak(u)
+  const synth = window.speechSynthesis
+  u.onend = restoreAudio
+  u.onerror = restoreAudio
+  if (synth.speaking || synth.pending) synth.cancel()
+  if (synth.paused) synth.resume()
+  synth.speak(u)
 }
 
 /**
@@ -78,8 +83,16 @@ export function speak(text: string, { pitch = 1, rate = 0.9 }: { pitch?: number;
  */
 if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   const prime = () => {
-    const u = new SpeechSynthesisUtterance(' ')
+    // A touch also generates a click. Do this once, and never queue a
+    // second silent utterance behind a real word.
+    window.removeEventListener('touchend', prime, { capture: true })
+    window.removeEventListener('click', prime, { capture: true })
+    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) return
+    const u = new SpeechSynthesisUtterance('Hi')
+    u.lang = 'en-US'
     u.volume = 0
+    u.onend = restoreAudio
+    u.onerror = restoreAudio
     window.speechSynthesis.speak(u)
   }
   window.addEventListener('touchend', prime, { capture: true, once: true })
