@@ -263,7 +263,7 @@ export const asking = defineSection({
           interrogative('“Grow bigger” tells what happens to baby elephants. A period ends the statement.'),
         ),
         yesNo(
-          'How big do they grow?', true,
+          'How big do baby elephants grow?', true,
           interrogative('“How big” asks about size. You need someone to tell you how big the animals get.'),
         ),
       ],

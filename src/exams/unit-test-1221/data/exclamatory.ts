@@ -23,10 +23,10 @@ export const exclamatory = defineSection({
       title: 'Choose the exclamatory sentence.',
       columns: 2,
       items: [
-        pick('Look at the snow!', 'Look at the snow.', 'The words are the same. The exclamation mark shows excitement.'),
+        pick('Wow, it is snowing!', 'It is snowing.', '“Wow” and the exclamation mark show excitement about the snow.'),
         pick('Wow, that fox is white!', 'The fox is white.', '“Wow” shows surprise at the color of the fox.'),
         pick('What a big bear!', 'The bear is big.', '“What a big bear!” shows surprise at its size.'),
-        pick('Watch out for the ice!', 'There is ice outside.', '“Watch out” and the exclamation mark show a strong warning.'),
+        pick('Oh no, the path is icy!', 'There is ice outside.', '“Oh no” shows that the speaker is worried about the ice.'),
       ],
     },
     {
@@ -38,10 +38,10 @@ export const exclamatory = defineSection({
         rows: [
           { prompt: 'The fox has white fur.', answer: 'D' },
           { prompt: 'Wow, the fox is hard to find!', answer: 'E' },
-          { prompt: 'Look at the snow falling!', answer: 'E' },
+          { prompt: 'What big snowflakes!', answer: 'E' },
           { prompt: 'The bear sleeps in winter.', answer: 'D' },
         ],
-        ...feeling('The fur and the winter sleep are facts. “Wow” and “Look” show excitement here.'),
+        ...feeling('The fur and the winter sleep are facts. “Wow” and “What big snowflakes!” show surprise.'),
       }],
     },
     {
@@ -51,8 +51,8 @@ export const exclamatory = defineSection({
         write('Wow, the snow is deep', 'Wow, the snow is deep!', {
           lines: 2, ...feeling('“Wow” tells us the speaker is surprised by all the snow.'),
         }),
-        write('Watch out for the bear', 'Watch out for the bear!', {
-          lines: 2, ...feeling('Someone is shouting a warning about the bear.'),
+        write('Oh no, here comes a bear', 'Oh no, here comes a bear!', {
+          lines: 2, ...feeling('“Oh no” shows how scared the speaker is.'),
         }),
       ],
     },
@@ -60,9 +60,9 @@ export const exclamatory = defineSection({
       source: 'myGrammar p. 27',
       title: 'Choose the exclamatory sentence.',
       items: [
-        pick('Look at the sleeping bear!', 'The bear sleeps in winter.', 'The speaker is excited to see the bear asleep.'),
+        pick('How cute the sleeping bear is!', 'The bear sleeps in winter.', '“How cute” tells how the speaker feels about the sleeping bear.'),
         pick('What a snowy day!', 'The snow is falling.', '“What a” shows a feeling about the snowy day. No one is asking a question.'),
-        pick('Watch the leaves fall!', 'The leaves fall from the tree.', 'The speaker wants you to see the falling leaves and sounds excited.'),
+        pick('What pretty red leaves!', 'The leaves fall from the tree.', 'The speaker is excited about the color of the leaves.'),
       ],
     },
     {
@@ -107,10 +107,10 @@ export const exclamatory = defineSection({
         kind: 'multi',
         options: ['E', 'D'],
         rows: [
-          { prompt: 'During the Christmas night, Santa comes tonight.', answer: 'D' },
+          { prompt: 'Santa comes on Christmas Eve.', answer: 'D' },
           { prompt: 'What a beautiful sight!', answer: 'E' },
-          { prompt: 'The room is bright and light!', answer: 'E' },
-          { prompt: 'He leaves some surprises, and goes back before the sun rises.', answer: 'D' },
+          { prompt: 'Wow, the room is so bright!', answer: 'E' },
+          { prompt: 'He leaves gifts and goes home before sunrise.', answer: 'D' },
           { prompt: 'The kids get many new toys.', answer: 'D' },
           { prompt: 'How happy the girls and boys are!', answer: 'E' },
         ],

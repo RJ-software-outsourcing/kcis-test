@@ -79,6 +79,22 @@ test('Both tracks cover the assigned vocabulary in context and by meaning', () =
   }
 })
 
+test('LT reviews the assigned LAW and grammar pages and keeps reading support with the quiz', () => {
+  const sources = new Set(parts(ltSections).map(p => p.source))
+  for (let n = 18; n <= 33; n++) assert.ok(sources.has('myGrammar p. ' + n), n)
+  for (let n = 20; n <= 35; n++) assert.ok(sources.has('LAW p. ' + n), n)
+  for (const id of ['play-check', 'poem-check']) {
+    const section = ltSections.find(s => s.id === id)
+    assert.ok(section.readFirst && section.parts.every(p => p.aside), id)
+  }
+  const pairs = ltSections.find(s => s.id === 'word-check').parts[3].items
+  for (const item of pairs) {
+    for (const word of item.prompt.split(', ')) assert.ok(item.answer.toLowerCase().includes(word), item.id)
+  }
+  const writing = items(ltSections).filter(i => i.kind === 'write')
+  for (const item of writing) assert.ok(item.answer?.trim(), item.id)
+})
+
 test('IT reviews every Phonics and LAW page and all six Words to Know lists', () => {
   const sources = new Set(parts(itSections).map(p => p.source))
   for (let n = 26; n <= 49; n++) assert.ok(sources.has('Phonics p. ' + n), n)
