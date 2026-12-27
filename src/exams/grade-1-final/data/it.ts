@@ -20,15 +20,22 @@ const skills = defineSection({
       source: 'myView pp. 16–17', title: 'Read the short text. Pick the best answer.',
       items: [
         choice('A butterfly begins as an egg. It becomes a caterpillar. It forms a chrysalis. At last, a butterfly comes out. What is the main idea?',
-          'A butterfly grows in stages.', ['A butterfly has two wings.', 'A caterpillar likes leaves.']),
-        choice('The title is “How Frogs Grow.” What will you learn about?', 'How a frog changes', ['Where fish sleep', 'What birds eat']),
+          'A butterfly grows in stages.', ['A butterfly begins as an egg.', 'A caterpillar forms a chrysalis.'], {
+            help: {
+              term: 'Main idea',
+              definition: 'What the whole text is mostly about.',
+              example: 'A text about feeding, washing and walking a puppy is about caring for a puppy.',
+              reason: 'The egg and the chrysalis are each just one step. Growing in stages covers all the steps.',
+            },
+          }),
+        choice('The title is “How Frogs Grow.” What will you learn about?', 'How a frog changes', ['Where frogs sleep', 'What frogs eat']),
         choice('The main idea is “Birds use many things to build nests.” Which detail fits?', 'Some birds use grass and twigs.', ['Some birds sing.', 'Many birds can fly.']),
       ],
     },
     {
       source: 'myView pp. 54–55', title: 'How does the author put facts together?',
       items: [
-        choice('First, dig a hole. Next, put in a seed. Last, cover it with soil. How are these steps told?', 'In time order', ['By color', 'By size']),
+        choice('First, put soap on your hands. Next, scrub them. Last, rinse them. How are these steps told?', 'In time order', ['By color', 'By size']),
         choice('A leaf is flat and green. It has thin lines. What is the author doing?', 'Telling what a leaf is like', ['Telling the steps to plant a seed', 'Asking us to buy a plant']),
         order('Put the steps in order.', ['Dig a hole.', 'Put a seed in the hole.', 'Cover the seed with soil.'], { vertical: true }),
       ],
@@ -82,7 +89,7 @@ const skills = defineSection({
         choice('Baby dolphins swim up for air. Baby eagles hatch from eggs. Both grow bigger.\nWhy did the author write this?',
           'To teach facts about baby animals', ['To ask us to visit a zoo', 'To tell a funny story about pets']),
         choice('Look at the title “From Egg to Frog.” Which detail belongs in this book?',
-          'A tadpole grows back legs.', ['A chick grows feathers.', 'A sunflower makes seeds.']),
+          'A tadpole grows back legs.', ['A duckling grows feathers.', 'A turtle breaks out of its egg.']),
         choice('Little Duck wore two red boots on his feet and a third one on his head. “My hat keeps my beak dry!” he said.\nWhy did the author write this?',
           'To make you laugh', ['To teach how ducks grow', 'To ask you to buy boots']),
       ],
@@ -121,7 +128,7 @@ const frog = reading({
     ]),
     law(35, 'Write three important details. Use one sentence for each stage.', [
       sentence('What comes out of an egg?', 'A tadpole hatches from the egg.'),
-      sentence('How do the legs change?', 'Back legs grow first. Then front legs grow.'),
+      sentence('How do the legs change?', 'The back legs grow before the front legs.'),
       sentence('How does the way it breathes change?', 'It uses gills at first and later uses lungs.'),
     ]),
     {
@@ -138,7 +145,8 @@ const frog = reading({
       source: 'myView pp. 35, 39, 46', title: 'Think about the author’s choices.',
       items: [
         choice('How do you know this is informational text?', 'It teaches facts about real frogs.', ['Actors speak the lines.', 'Every line rhymes.']),
-        choice('Why include a photo of a tadpole with a label by its tail?', 'To show which part helps it swim', ['To tell us the season', 'To show the size of the pond']),
+        choice('On page 27, a line goes from the word “tail” to the tadpole in the photo. How does the label help you?',
+          'It shows where the tail is.', ['It tells how old the tadpole is.', 'It tells how long the tail is.']),
         sentence('How is a young tadpole different from a grown frog?', 'A young tadpole has a tail but a grown frog does not.'),
       ],
     },
@@ -226,7 +234,7 @@ const animals = reading({
     law(46, 'Choose the best answer about the dolphin.', [
       choice('Where is the baby dolphin born?', 'In water', ['On sand', 'In a nest']),
       choice('What is a baby dolphin called?', 'A calf', ['A chick', 'A cub']),
-      choice('Why does the calf swim to the top of the water?', 'To take a breath', ['To grow teeth', 'To find a nest']),
+      choice('Why does the baby dolphin swim to the top of the water?', 'To take a breath', ['To grow teeth', 'To find a nest']),
     ]),
     law(46, 'Answer in complete sentences.', [
       sentence('What is on the baby dolphin’s jaw? What happens to it?', 'It has short hairs that fall off as it grows.'),
@@ -247,7 +255,7 @@ const animals = reading({
       choice('What will the chicks do when they grow big enough?', 'Fly away', ['Grow gills', 'Go back into their eggs']),
     ]),
     law(50, 'Answer in complete sentences.', [
-      sentence('Why do the hungry chicks need their parents?', 'Their parents bring them food.'),
+      sentence('Why do you think the hungry chicks need their parents?', 'Their parents bring them food.'),
       sentence('How does a grown-up take care of you?', 'My dad cooks food for me.'),
     ]),
     law(51, 'Ask two questions about the book. Write an answer to each one.', [
@@ -258,7 +266,9 @@ const animals = reading({
       source: 'myView pp. 108–109, 115, 122', title: 'Use facts and pictures from the text.',
       items: [
         choice('What is the author’s main purpose?', 'To teach how baby animals grow', ['To make us laugh at a joke', 'To get us to buy a pet']),
-        choice('How does the picture of many elephants help you understand herd?', 'It shows the animals in a group.', ['It shows a tooth up close.', 'It shows an empty nest.']),
+        choice('Look at the elephants. What does the picture tell you about a herd?',
+          'A herd is a group of animals.', ['A herd is one baby animal.', 'A herd is a place to sleep.'],
+          { picture: '🐘🐘🐘' }),
         sentence('Give one example of how a baby animal changes.', 'An eagle chick grows big enough to fly.'),
         sentence('What else would you like to ask the author about baby animals?', 'How long does a chick stay in the nest?'),
       ],

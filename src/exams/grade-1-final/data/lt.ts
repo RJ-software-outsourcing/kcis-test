@@ -83,8 +83,8 @@ const words = defineSection({
         choice('The water froze. Now the path is ___.', 'icy', ['warm', 'dry']),
         choice('The mouse ran ___ a hole in the wall.', 'through', ['both', 'maybe']),
         choice('I tied the laces on my ___.', 'shoes', ['race', 'coat']),
-        choice('My feet have grown. I ___ a bigger pair.', 'need', ['both', 'race']),
-        choice('Dad ___ me tie my shoes.', 'helps', ['points', 'needs']),
+        choice('My feet have grown. I ___ a bigger pair of boots.', 'need', ['both', 'race']),
+        choice('Dad ___ me tie a knot.', 'helps', ['points', 'needs']),
         choice('The runners line up to start the ___.', 'race', ['shoes', 'coat']),
       ],
     },
@@ -131,8 +131,8 @@ const quiz = defineSection({
         {
           kind: 'multi', options: ['Declarative', 'Interrogative'],
           rows: [
-            { prompt: 'What do you like to eat?', answer: 'Interrogative' },
             { prompt: 'It is a large house.', answer: 'Declarative' },
+            { prompt: 'What do you like to eat?', answer: 'Interrogative' },
             { prompt: 'Jim plays on the playground.', answer: 'Declarative' },
             { prompt: 'Can dolphins sing?', answer: 'Interrogative' },
           ],
@@ -142,8 +142,8 @@ const quiz = defineSection({
           rows: [
             { prompt: 'Do leaves change color in fall?', answer: 'Interrogative' },
             { prompt: 'We go to a big toy store.', answer: 'Declarative' },
-            { prompt: 'Mom cooks a yummy dinner.', answer: 'Declarative' },
             { prompt: 'How are you today?', answer: 'Interrogative' },
+            { prompt: 'Mom cooks a yummy dinner.', answer: 'Declarative' },
           ],
         },
       ],
@@ -181,9 +181,9 @@ const quiz = defineSection({
       source: 'LT quizzes', title: 'Read what Sam says. Pick the reply that fits.',
       items: [
         choice('Sam: Our dog is covered in mud. How can we get him clean?', 'Let’s wash him.', ['He likes to run.', 'He is brown.']),
-        choice('Sam: Please hold him while I wash him.', 'OK, I’ll hold him.', ['I’ll let him run away.', 'I like cats.']),
+        choice('Sam: Please hold my dog while I wash him.', 'OK, I’ll hold him.', ['I’ll let him run away.', 'I like cats.']),
         choice('Sam: The dog is clean now. Where can he play and stay clean?', 'On the dry rug.', ['In the mud.', 'In that dirty puddle.']),
-        choice('Sam: Oh no! He just rolled in the mud. What happened?', 'He got dirty again!', ['He stayed clean.', 'His fur is dry and clean.']),
+        choice('Sam: Oh no! My clean dog just rolled in the mud. What happened?', 'He got dirty again!', ['He stayed clean.', 'His fur is dry and clean.']),
       ],
     },
     {
@@ -319,8 +319,8 @@ const play = defineSection({
         choice('What do we call the time and place of a play?', 'The setting', ['The plot', 'The dialogue']),
         write('Where are the boys in the play? Write a sentence.', 'They are in the living room.', { lines: 2 }),
         choice('Which clues show this story is a drama?', 'Characters, dialogue and a setting', ['A map and real photos', 'Rhymes and a steady beat']),
-        write('Who does not need new shoes for the race? Answer in a full sentence.',
-          'Calvin does not need new shoes for the race.', { lines: 2 }),
+        write('Which boy never says he needs new shoes for the race? Write a full sentence.',
+          'Calvin never says he needs new shoes for the race.', { lines: 2 }),
       ],
     },
     {

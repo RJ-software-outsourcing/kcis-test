@@ -122,9 +122,9 @@ export const imperative = defineSection({
       title: 'Look at each picture and write the whole classroom rule.',
       columns: 2,
       items: rules.map(({ image, right }) =>
-        write('What is the rule?', right, {
+        write('Write a rule that fits the picture.', 'Example — ' + right, {
           images: [image], lines: 2,
-          ...command(`The picture shows this rule — “${right}” Start with a capital letter and check the end mark.`),
+          ...command(`One rule that fits is “${right}” Start with a capital letter and check the end mark.`),
         }),
       ),
     },
@@ -155,7 +155,7 @@ export const imperative = defineSection({
           { prompt: 'Close your book.', answer: 'C' },
           { prompt: 'What a beautiful day!', answer: 'E' },
           { prompt: 'Don’t run in the classroom.', answer: 'C' },
-          { prompt: 'Wow! That is a big dog!', answer: 'E' },
+          { prompt: 'Wow, that is a big dog!', answer: 'E' },
         ],
         ...marks('Sitting, closing a book and keeping from running are classroom directions. The day and the dog surprise the speakers.'),
       }],
@@ -185,7 +185,7 @@ export const imperative = defineSection({
     {
       title: 'Choose the command or request that fits.',
       items: [
-        choice('A friend cannot reach the shelf. What could your friend ask you to do?',
+        choice('A friend cannot reach the box on a high shelf. What could your friend ask you to do?',
           'Please get the box.', ['The box is high.', 'What a big box!'],
           command('“Please get” asks someone to bring the box down.')),
         choice('You want your team to wait. Which words tell them to wait?',

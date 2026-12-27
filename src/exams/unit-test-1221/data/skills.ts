@@ -108,8 +108,8 @@ export const elements = defineSection({
       items: [
         choice('Characters — Which list has all the characters?', 'Timmy, Calvin, Darius',
           ['Timmy, Darius, Dad', 'Timmy, Kim, Calvin'], drama('Check each name against the list at the start of the play.')),
-        choice('Setting — Which detail belongs in this box?', 'Living room',
-          ['The boys share shoes.', 'The big race is coming.'], drama('A setting can be the room where the actors speak.')),
+        choice('Setting — Where does this scene take place?', 'Living room',
+          ['Classroom', 'Running track'], drama('A setting can be the room where the actors speak.')),
         choice('Dialogue — Which line does a character say?', 'Maybe Calvin can help.',
           ['Calvin enters, smiling.', 'Timmy points to Darius’s shoes.'],
           dialogue('Timmy says this on page 182. Entering and pointing are actions.')),

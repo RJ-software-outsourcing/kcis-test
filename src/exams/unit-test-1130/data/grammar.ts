@@ -28,8 +28,8 @@ export const telling = defineSection({
           declarative('The words “grow on stems” tell you where small leaves grow. The reader learns a fact.'),
         ),
         yesNo(
-          'Buds form on stems!', false,
-          declarative('The words tell a fact about buds, but the ! makes it sound excited. This exercise asks for a telling sentence that ends with a period.'),
+          'What beautiful buds!', false,
+          declarative('“What beautiful buds!” shows a strong feeling. The speaker is excited about the buds.'),
         ),
         yesNo(
           'Do the seeds need water?', false,
@@ -60,12 +60,12 @@ export const telling = defineSection({
       title: 'Put the words in order to tell something.',
       items: [
         order(
-          undefined, ['Stems', 'grow', 'tall.'],
-          declarative('“Stems” names what the sentence is about. “Grow tall” tells what the stems do.'),
+          undefined, ['The', 'stems', 'grow', 'tall.'],
+          declarative('Start with “The stems.” Then use “grow tall” to tell what they do.'),
         ),
         order(
-          undefined, ['Plants', 'need', 'sunlight.'],
-          declarative('“Plants” names the living things. “Need sunlight” tells what they need.'),
+          undefined, ['These', 'plants', 'need', 'sunlight.'],
+          declarative('Start with “These plants.” Then tell what they need.'),
         ),
       ],
     },
@@ -303,14 +303,14 @@ export const asking = defineSection({
     },
     {
       source: 'myGrammar p. 23',
-      title: 'Find the clue word and end mark for each question.',
+      title: 'Look for clues in the first word and the end mark.',
       items: [
         choice(
           'Can the baby dolphin swim?', 'Can … ?', ['dolphin … ?', 'Can … .'],
           interrogative('“Can” asks whether the baby dolphin is able to swim. The question mark at the end is another clue.'),
         ),
         yesNo(
-          '“The elephant is very big.” Is this a question?', false,
+          'Does the sentence in quotes ask a question? “The elephant is very big.”', false,
           interrogative('Look at the words inside the quotation marks. “Very big” tells the elephant’s size, and a period ends that thought.'),
         ),
         choice(
@@ -330,14 +330,14 @@ export const asking = defineSection({
         kind: 'multi',
         options: ['.', '?'],
         ...sentenceKinds(
-          '“Can a calf swim” and “Do dolphins need air” ask for yes or no. “Where is the eagle’s nest” asks for a place. Use a question mark for each.\n\nThe last three rows tell what the duck, elephants, and chicks do. Each thought ends with a period.',
+          '“Can a calf swim” and “Do dolphins need air” ask for yes or no. “Where is the eagle’s nest” asks for a place. Use a question mark for each.\n\nThe sentences about the duck, baby elephants and chicks tell us something. Each thought ends with a period.',
         ),
         rows: [
           { prompt: 'Can a calf swim___', answer: '?' },
-          { prompt: 'Do dolphins need air___', answer: '?' },
-          { prompt: 'Where is the eagle’s nest___', answer: '?' },
           { prompt: 'The duck swims fast___', answer: '.' },
           { prompt: 'Baby elephants grow bigger___', answer: '.' },
+          { prompt: 'Do dolphins need air___', answer: '?' },
+          { prompt: 'Where is the eagle’s nest___', answer: '?' },
           { prompt: 'The chicks hatch___', answer: '.' },
         ],
       }],
@@ -347,8 +347,8 @@ export const asking = defineSection({
       title: 'Put the words in order to ask a question.',
       items: [
         order(
-          undefined, ['Can', 'dolphins', 'swim?'],
-          interrogative('“Can” goes before “dolphins” when you ask about their ability. “Swim” names the action you are asking about.'),
+          undefined, ['Can', 'baby', 'dolphins', 'swim?'],
+          interrogative('Put “Can” before “baby dolphins” to ask what they can do. “Swim” names the action you are asking about.'),
         ),
         order(
           undefined, ['Where', 'is', 'the', 'nest?'],
@@ -453,8 +453,8 @@ export const asking = defineSection({
       title: 'Put the words in order to ask a question.',
       items: [
         order(
-          undefined, ['Can', 'lions', 'roar?'],
-          interrogative('Start with “Can” to ask about an ability. “Lions” tells who, and “roar” tells what action you mean.'),
+          undefined, ['Can', 'the', 'lions', 'roar?'],
+          interrogative('Start with “Can” to ask a question. Put “the lions” before the action word “roar.”'),
         ),
         order(
           undefined, ['Is', 'it', 'cold', 'in', 'winter?'],

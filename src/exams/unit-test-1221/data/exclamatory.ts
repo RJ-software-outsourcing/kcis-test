@@ -92,8 +92,8 @@ export const exclamatory = defineSection({
         rows: [
           { prompt: 'Christmas is coming___', answer: '!' },
           { prompt: 'What should I prepare for Santa___', answer: '?' },
-          { prompt: 'I feel very excited___', answer: '!' },
           { prompt: 'When is the Christmas party___', answer: '?' },
+          { prompt: 'I feel very excited___', answer: '!' },
           { prompt: 'All my friends will join the party___', answer: '!' },
           { prompt: 'Where can I hide the gifts___', answer: '?' },
         ],
@@ -102,7 +102,7 @@ export const exclamatory = defineSection({
     },
     {
       source: 'myGrammar p. 28',
-      title: 'Read the Christmas poem. Mark the three exclamatory sentences with E. Choose D for the others.',
+      title: 'Read the Christmas poem. Mark each exclamatory sentence with E. Choose D for the others.',
       items: [{
         kind: 'multi',
         options: ['E', 'D'],
@@ -139,13 +139,14 @@ export const exclamatory = defineSection({
           feeling('Start with the excited word. Then tell what happened.')),
         {
           kind: 'multi',
+          prompt: 'Choose the end marks. Read the last line as a calm request.',
           options: ['!', '?', '.'],
           rows: [
             { prompt: 'Where is my hat___', answer: '?' },
             { prompt: 'What a funny hat___', answer: '!' },
             { prompt: 'Please put on your hat___', answer: '.' },
           ],
-          ...marks('The first speaker wants an answer. The next is surprised. The last makes a polite request.'),
+          ...marks('The first speaker wants an answer. The next is surprised. The last makes a calm request, so use a period.'),
         },
         write('You see a rainbow. Write what you might shout.', 'Example — What a bright rainbow!', {
           lines: 2, ...feeling('Start with a capital letter and show how you feel about the colors.'),

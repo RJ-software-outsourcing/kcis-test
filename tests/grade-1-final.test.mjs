@@ -191,3 +191,49 @@ test('IT restores the workbook letter patterns, including missing vowels and fin
   assert.deepEqual(sounds.rows.map(r => [r.speak, r.answer]),
     [['cats', '/s/'], ['bugs', '/z/'], ['beds', '/z/'], ['cans', '/z/']])
 })
+
+test('LAW sentence pages keep other target words out of the prompts', () => {
+  for (const section of [...itSections, ...ltSections].filter(s => /^(words|week)-\d+$/.test(s.id))) {
+    const pages = section.parts.filter((p, index) => index === 0 || !p.source)
+    for (const page of pages) {
+      for (const card of page.items) {
+        const words = ' ' + card.prompt.toLowerCase().replace(/[^a-z]+/g, ' ') + ' '
+        for (const other of page.items) {
+          if (card === other) continue
+          assert.ok(!words.includes(' ' + other.answer.toLowerCase() + ' '),
+            card.id + ' prints the answer to ' + other.id)
+        }
+      }
+    }
+  }
+})
+
+test('Spelling and punctuation clues disambiguate words and tone before grading', () => {
+  const sounds = items(itSections).filter(i => i.speak === 'ball' && i.prompt === 'b___l')
+  assert.equal(sounds.length, 1)
+  assert.equal(sounds[0].picture, '⚽')
+  const select = items(itSections).find(i => i.kind === 'select' && i.prompt.includes('duck'))
+  assert.ok(select.answers.includes('book') && select.answers.includes('sock'))
+  const lt = items(ltSections)
+  const bean = lt.find(i => i.answer === 'dirt' && i.options?.includes('summer'))
+  assert.match(bean.prompt, /dig a hole/i)
+  const hats = lt.find(i => i.rows?.some(row => row.prompt === 'Please put on your hat___'))
+  assert.match(hats.prompt, /calm request/i)
+  assert.equal(hats.rows.at(-1).answer, '.')
+})
+
+test('Reading practice keeps clues separate and models answers in the requested form', () => {
+  const all = [...itSections, ...ltSections]
+  const page = id => parts(all).find(p => p.id === id)
+  const planting = page('reading-skills/1').items
+  assert.ok(!planting[0].prompt.includes('seed') && planting[2].pieces.some(p => p.includes('seed')))
+  assert.ok(!page('animals/0').items.some(i => /\bcalf\b/i.test(i.prompt)))
+  assert.doesNotMatch(page('poetry/1').title, /\bbeat\b/i)
+  for (const card of page('frog/5').items) {
+    assert.equal(card.answer.match(/[.?!]/g)?.length, 1, card.id)
+  }
+  const calvin = page('play-check/1').items.at(-1)
+  assert.match(calvin.prompt, /never says/)
+  assert.match(calvin.answer, /^Calvin never says/)
+  for (const card of page('imperative/8').items) assert.match(card.answer, /^Example/)
+})

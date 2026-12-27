@@ -26,7 +26,7 @@ export const poetry = defineSection({
     },
     {
       source: 'myView p. 131 · Poetry Anchor Chart',
-      title: 'Read the words and clap the beat.',
+      title: 'Read the words aloud. Listen for a pattern.',
       items: [
         choice(
           'Which word rhymes with “cat”?', 'rat', ['cut', 'cot'],
@@ -80,7 +80,7 @@ export const longSleep = defineSection({
       aside: BearPoem,
       items: [
         choice('What does the bear do after eating all day?', 'It digs a den.', ['It plays with friends.', 'It sleeps near the trees.']),
-        choice('Why does the bear sleep and sleep?', 'It is sleeping through the winter.', ['It is sick.', 'It wants to hide from friends.']),
+        choice('How does the bear feel just before it goes to sleep?', 'Full and happy.', ['Cold and hungry.', 'Sad and lonely.']),
         choice('What season is the poem mostly about?', 'winter', ['spring', 'summer']),
       ],
     },
@@ -199,10 +199,10 @@ export const changes = defineSection({
           },
         ),
         write(
-          'Is this poem fiction or nonfiction? How do you know?', 'It is nonfiction. It describes how a real arctic fox’s coat changes color.',
+          'Do you think this poem is fiction or nonfiction? Give a clue from the poem.', 'Example — I think it is nonfiction. It tells how a fox’s coat turns white in winter.',
           {
             lines: 2,
-            ...genres('The poem gives facts about an arctic fox. Its fur turns white in winter and helps it blend into snow. Those real details make this a nonfiction poem.'),
+            ...genres('The fox tells us how its coat changes color. That is a real fact. You could also notice that the poet imagines a fox speaking. Explain your idea with a line from the poem.'),
           },
         ),
       ],
@@ -271,7 +271,7 @@ export const collection = defineSection({
       items: [
         write('Foxes ___ into the dirt.', 'burrow'),
         write('Bears ___ their own dens.', 'dig'),
-        write('They ___ through the winter.', 'sleep'),
+        write('Bears ___ through the winter.', 'sleep'),
         write('Bears ___ lots of food before winter.', 'eat'),
       ],
     },
