@@ -91,7 +91,8 @@ test('IT reviews every Phonics and LAW page and all six Words to Know lists', ()
   expected.forEach((list, index) => {
     const source = 'Phonics p. ' + (28 + 4 * index)
     const answers = sight.parts.filter(p => p.source === source)
-      .flatMap(p => p.items.filter(i => i.kind === 'choice').map(i => i.answer.toLowerCase()))
+      .flatMap(p => p.items.filter(i => i.kind === 'choice' && /(^| )___( |[.!?])/.test(i.prompt))
+        .map(i => i.answer.toLowerCase()))
     assert.deepEqual(answers.sort(), list.split(' ').sort(), source)
   })
 })
@@ -100,4 +101,32 @@ test('IT sound blanks spell exactly the spoken word when answered', () => {
   const blanks = items(itSections).filter(i => i.speak && i.prompt?.includes('___'))
   assert.ok(blanks.length > 20)
   for (const i of blanks) assert.equal(i.prompt.replace('___', i.answer), i.speak, i.id)
+})
+
+test('IT distinguishes soft letters even when a word contains both c and g', () => {
+  const sounds = page => Object.fromEntries(parts(itSections)
+    .filter(p => p.source === 'Phonics p. ' + page)
+    .flatMap(p => p.items.filter(i => i.kind === 'choice' && i.speak).map(i => [i.speak, i.answer])))
+  assert.deepEqual(sounds(47), {
+    rice: '/s/', cat: '/k/', mice: '/s/', face: '/s/', bug: '/g/', cage: '/j/', stage: '/j/',
+  })
+  assert.deepEqual(sounds(49), {
+    cage: 'g sounds like j', face: 'c sounds like s', mice: 'c sounds like s', stage: 'g sounds like j',
+  })
+})
+
+test('IT restores the workbook letter patterns, including missing vowels and final s', () => {
+  const page = n => parts(itSections).filter(p => p.source === 'Phonics p. ' + n).flatMap(p => p.items)
+  assert.deepEqual(page(33).filter(i => i.kind === 'choice').map(i => i.speak).sort(),
+    ['bath', 'fish', 'shell', 'throw'])
+  assert.deepEqual(page(41).filter(i => i.prompt.includes('___')).map(i => i.prompt),
+    ['b___l', 's___', 'sm___l', 't___k'])
+  const vowels = page(44).filter(i => i.kind === 'choice' && /[a-z]___|___[a-z]/i.test(i.prompt))
+  assert.deepEqual(vowels.map(i => i.prompt.replace('___', i.answer)), [
+    'The sky is blue.', 'I got a letter from my friend.', 'May I use your pencil?',
+    'This is my desk.', 'I think it will rain.',
+  ])
+  const sounds = page(37).find(i => i.kind === 'multi')
+  assert.deepEqual(sounds.rows.map(r => [r.speak, r.answer]),
+    [['cats', '/s/'], ['bugs', '/z/'], ['beds', '/z/'], ['cans', '/z/']])
 })
