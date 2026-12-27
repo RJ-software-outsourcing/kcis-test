@@ -1,6 +1,5 @@
 import { useContext, useEffect, useState } from 'react'
 import { BearCheer } from '../bear/BearCheer'
-import { clearPads } from './HandwritingPad'
 import { ExamIdContext, useMixDone, useProgress } from './progress'
 import { Question } from './questions'
 import type { Item, Section } from './types'
@@ -94,11 +93,6 @@ export function pickMix(
     ...m,
     item: { ...m.item, id: `${MIX_PREFIX}${i}` },
   }))
-}
-
-export function clearMix(clear: (prefix: string) => void) {
-  clear(MIX_PREFIX)
-  clearPads(MIX_PREFIX)
 }
 
 // The questions of the mix in progress, so a reload shows the same ones even though the

@@ -105,3 +105,43 @@ test('Speech, a background interruption and a closed context are recoverable', a
   assert.notEqual(audio(), first)
   assert.equal(audio().state, 'running')
 })
+
+test('A speech error can restore sound, but waits while the page is hidden', () => {
+  const context = audio()
+  bear.bearSay('Try again!')
+  context.state = 'interrupted'
+  context.onstatechange()
+  document.hidden = true
+  spoken.at(-1).onerror()
+  assert.equal(context.state, 'interrupted')
+  document.hidden = false
+  window.dispatchEvent(new Event('pageshow'))
+  assert.equal(context.state, 'running')
+  context.state = 'suspended'
+  context.onstatechange()
+  spoken.at(-1).onerror()
+  assert.equal(context.state, 'running')
+})
+
+test('A stalled audio session is replaced on a later tap, once per gesture', t => {
+  let now = 100
+  t.mock.method(performance, 'now', () => now)
+  const stalled = audio()
+  const count = contexts.length
+  stalled.state = 'interrupted'
+  stalled.onstatechange()
+  stalled.resume = () => new Promise(() => {})
+  window.dispatchEvent(new Event('pageshow'))
+  now += 100
+  window.dispatchEvent(new Event('touchend'))
+  assert.equal(contexts.length, count)
+  now += 1100
+  window.dispatchEvent(new Event('pointerup'))
+  window.dispatchEvent(new Event('click'))
+  assert.equal(contexts.length, count + 1)
+  assert.equal(stalled.state, 'closed')
+  assert.equal(audio().state, 'running')
+  events.length = 0
+  bear.bearAppear()
+  assert.ok(events.some(e => e.type === 'tone'))
+})

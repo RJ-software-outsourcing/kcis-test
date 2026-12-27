@@ -1,32 +1,10 @@
-import { useCallback, useEffect, useReducer, useRef, useState } from 'react'
+import { useCallback, useContext, useEffect, useReducer, useRef, useState } from 'react'
 import type { PointerEvent as ReactPointerEvent } from 'react'
+import { loadStrokes, quizPadId, saveStrokes, type Stroke } from './padStore'
+import { ExamIdContext } from './progress'
 import { Btn } from './util'
 
-/** [x as fraction of width, y in CSS px, line width] */
-type Pt = [number, number, number]
-type Stroke = Pt[]
-
-// Strokes survive navigating between sections (in-memory only, unless the pad `persist`s).
-const store = new Map<string, Stroke[]>()
-
-export function clearPads(prefix: string) {
-  for (const k of [...store.keys()]) if (k.startsWith(prefix)) store.delete(k)
-}
-
-/** Strokes of a persisted pad (`id` is its localStorage key). */
-function loadStrokes(id: string, persist: boolean): Stroke[] {
-  const mem = store.get(id)
-  if (mem || !persist) return mem ?? []
-  try {
-    return JSON.parse(localStorage.getItem(id) ?? '[]') as Stroke[]
-  } catch {
-    return []
-  }
-}
-
-/** Points are rounded so a saved pad stays small. */
-const compact = (strokes: Stroke[]) =>
-  strokes.map((s) => s.map(([x, y, w]) => [Math.round(x * 1000) / 1000, Math.round(y), Math.round(w * 10) / 10]))
+type Pt = Stroke[number]
 
 const ROW = 96
 
@@ -35,7 +13,7 @@ const ROW = 96
  * Palm rejection: after a pen touches this pad, finger touches on it are ignored.
  */
 export function HandwritingPad({
-  id,
+  id: itemId,
   lines = 1,
   mode = 'lines',
   persist = false,
@@ -52,6 +30,8 @@ export function HandwritingPad({
   /** Called with the number of strokes after every change */
   onChange?: (strokes: number) => void
 }) {
+  const examId = useContext(ExamIdContext)
+  const id = persist ? itemId : quizPadId(examId, itemId)
   const height = mode === 'draw' ? 300 : lines * ROW
   const wrapRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -138,13 +118,7 @@ export function HandwritingPad({
   }
 
   const commit = () => {
-    store.set(id, strokes.current)
-    if (persist)
-      try {
-        localStorage.setItem(id, JSON.stringify(compact(strokes.current)))
-      } catch {
-        // ignore (quota)
-      }
+    saveStrokes(id, strokes.current, persist)
     onChange?.(strokes.current.length)
     rerender()
   }

@@ -1,5 +1,6 @@
 import { createContext, useContext, useSyncExternalStore } from 'react'
 import { celebrate } from '../celebrate'
+import { clearQuizPads } from './padStore'
 import type { Result } from './types'
 
 type Progress = Record<string, Result>
@@ -54,6 +55,7 @@ export function useProgress() {
       save(examId, next)
     },
     clear(prefix: string) {
+      clearQuizPads(examId, prefix)
       const next = Object.fromEntries(
         Object.entries(load(examId)).filter(([k]) => !k.startsWith(prefix)),
       )

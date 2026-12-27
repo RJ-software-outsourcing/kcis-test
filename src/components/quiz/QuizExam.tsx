@@ -3,9 +3,8 @@ import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { BearCheer } from '../bear/BearCheer'
 import { CelebrationHost } from '../celebrate'
-import { clearPads } from './HandwritingPad'
 import { MixPicker } from './MixPicker'
-import { MixedQuiz, clearMix } from './MixedQuiz'
+import { MixedQuiz, MIX_PREFIX } from './MixedQuiz'
 import { ExamIdContext, useMixDone, useProgress } from './progress'
 import { Question } from './questions'
 import type { Section } from './types'
@@ -63,7 +62,7 @@ const filterMode = (sections: Section[], mode: Mode): Section[] =>
 export function QuizExam(props: QuizExamProps) {
   return (
     <ExamIdContext.Provider value={props.examId}>
-      <Inner {...props} />
+      <Inner key={props.examId} {...props} />
       <CelebrationHost />
     </ExamIdContext.Provider>
   )
@@ -94,7 +93,7 @@ function Inner({
     window.scrollTo(0, 0)
   }, [mode, sectionId, part])
   const startMix = (n: number, only?: string[], withOpen?: boolean) => {
-    clearMix(clear)
+    clear(MIX_PREFIX)
     onNavigate({
       mode: 'mixed',
       size: n,
@@ -269,7 +268,6 @@ function Landing({
           onClick={() => {
             if (confirm('Clear all answers for this exam?')) {
               clear('')
-              clearPads('')
               mixDone.clear()
             }
           }}
@@ -440,7 +438,6 @@ function SectionView({
           onClick={() => {
             if (confirm('Clear your answers in this part?')) {
               clear(`${p.id}/`)
-              clearPads(`${p.id}/`)
               setResetKey((k) => k + 1)
             }
           }}

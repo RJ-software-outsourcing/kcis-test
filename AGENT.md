@@ -33,6 +33,7 @@ src/
     MixPicker.tsx       Mixed review setup: tick sections (default all), optional handwriting, done memory, pick a size
     questions.tsx       Question renderers
     HandwritingPad.tsx  Canvas for Apple Pencil / finger writing (palm rejection)
+    padStore.ts         Quiz strokes use exam + item ids. Persisted papers keep their own storage keys.
     progress.ts         Per-exam results in localStorage (every result also triggers a celebration) + mixed-test done memory
   components/paper/     Practice papers (whole tests in the school's format): blueprint → paper, answer now /
                         marked at hand-in, grown-up checks handwriting, records in localStorage, weak spots
@@ -85,6 +86,7 @@ test-raw-material/my-view/<story>/story.md   myView story texts (transcribed; th
 - **No give-aways**: a question must not tell its answer. Directions don't name the answer ("Write e to finish…"), options don't differ only in capital letters, no "say the picture name" without a picture, no printing the word whose sound is asked. In the mixed test the section title and the directions are shown above each question, so sections that test a sound mix all the sounds (group by skill, not by unit).
 - **On-demand help**: quiz items can carry a `help` field with a term, a plain-English definition, a fresh example, and a reason specific to the item. Mixed review waits for the child to tap Next on these cards so they have time to read the explanation.
 - **Handwriting is one group**: every `write` item (spelling, sentences, drawings) is only in the mixed test when "✍️ Writing & drawing" is ticked; everything else is answered by tapping.
+- **Resetting practice**: use `useProgress().clear(prefix)` to clear results and handwriting together for just that exam. Different tracks can share item ids.
 - **Vocabulary vs. story**: questions that need the story (its characters, places, pictures) go in the story's `readFirst` section, not in a vocabulary section.
 - **Answers come from the content, not the photos**: the child's handwritten answers in the photos may be wrong. Work out the correct answer yourself.
 - **Language**: UI, questions, and docs are all in English.

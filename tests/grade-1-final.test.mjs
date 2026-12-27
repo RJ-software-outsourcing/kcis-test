@@ -10,11 +10,34 @@ after(() => vite.close())
 const { itSections } = await vite.ssrLoadModule('/src/exams/grade-1-final/data/it.ts')
 const { ltSections } = await vite.ssrLoadModule('/src/exams/grade-1-final/data/lt.ts')
 const { pickMix } = await vite.ssrLoadModule('/src/components/quiz/MixedQuiz.tsx')
+const { quizPadId, clearQuizPads, saveStrokes, loadStrokes } = await vite.ssrLoadModule('/src/components/quiz/padStore.ts')
 
 const parts = sections => sections.flatMap(s => s.parts)
 const items = sections => parts(sections).flatMap(p => p.items)
 const distinct = (values, id) => assert.equal(new Set(values).size, values.length, id)
 const norm = word => word.toLowerCase().replace(/[^a-z0-9']/g, '')
+
+test('Starting a new mix or resetting a track never clears another track’s handwriting', () => {
+  const it = quizPadId('it', 'mix/0')
+  const lt = quizPadId('lt', 'mix/0')
+  const part = quizPadId('it', 'words-28/2/0')
+  const otherPart = quizPadId('it', 'words-28/20/0')
+  const paper = 'kcis:pad:paper/0'
+  const ink = [[[0.2, 30, 2]]]
+  saveStrokes(lt, ink, false)
+  assert.deepEqual(loadStrokes(it, false), [])
+  for (const id of [it, part, otherPart, paper]) saveStrokes(id, ink, false)
+  clearQuizPads('it', 'mix/')
+  assert.deepEqual(loadStrokes(it, false), [])
+  assert.deepEqual(loadStrokes(part, false), ink)
+  clearQuizPads('it', 'words-28/2/')
+  assert.deepEqual(loadStrokes(part, false), [])
+  assert.deepEqual(loadStrokes(otherPart, false), ink)
+  clearQuizPads('it', '')
+  assert.deepEqual(loadStrokes(otherPart, false), [])
+  assert.deepEqual(loadStrokes(lt, false), ink)
+  assert.deepEqual(loadStrokes(paper, false), ink)
+})
 
 for (const [track, sections] of [['IT', itSections], ['LT', ltSections]]) {
   test(track + ' questions have usable, unambiguous controls and stable IDs', () => {
