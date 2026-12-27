@@ -43,6 +43,7 @@ for (const [track, sections] of [['IT', itSections], ['LT', ltSections]]) {
   test(track + ' questions have usable, unambiguous controls and stable IDs', () => {
     distinct(sections.map(s => s.id), track)
     distinct(items(sections).map(i => i.id), track)
+    distinct(items(sections).map(({ id, help, ...question }) => JSON.stringify(question)), track + ' repeat cards')
     for (const p of parts(sections)) {
       assert.ok(p.title && p.items.length, p.id)
       for (const i of p.items) {
@@ -171,8 +172,14 @@ test('IT distinguishes soft letters even when a word contains both c and g', () 
 
 test('IT restores the workbook letter patterns, including missing vowels and final s', () => {
   const page = n => parts(itSections).filter(p => p.source === 'Phonics p. ' + n).flatMap(p => p.items)
+  assert.deepEqual(page(29).filter(i => i.prompt.startsWith('___')).map(i => i.answer),
+    ['fl', 'cr', 'dr', 'st'])
   assert.deepEqual(page(33).filter(i => i.kind === 'choice').map(i => i.speak).sort(),
     ['bath', 'fish', 'shell', 'throw'])
+  for (const card of page(33).filter(i => i.kind === 'choice')) {
+    assert.ok(card.speak.includes(card.answer), card.id)
+    assert.ok(page(33).some(i => i.kind === 'write' && i.answer === card.speak), card.id)
+  }
   assert.deepEqual(page(41).filter(i => i.prompt.includes('___')).map(i => i.prompt),
     ['b___l', 's___', 'sm___l', 't___k'])
   const vowels = page(44).filter(i => i.kind === 'choice' && /[a-z]___|___[a-z]/i.test(i.prompt))

@@ -40,7 +40,9 @@ const blends = defineSection({
       listen('crab', 'cr', 'cl', 'gr'), listen('flag', 'fl', 'fr', 'sl'),
       listen('drum', 'dr', 'gr', 'tr'), listen('sled', 'sl', 'st', 'gl'),
     ]),
-    part(29, 'Listen and write the whole word.', spell('flag crab drum stop')),
+    part(29, 'Listen. Write just the two missing letters at the start.', [
+      ['flag', '🇹🇼'], ['crab', '🦀'], ['drum', '🥁'], ['stop', '🛑'],
+    ].map(([speak, picture]) => write('___' + speak.slice(2), speak.slice(0, 2), { speak, picture }))),
     part(27, 'Listen and choose the word you hear.', [
       ['fox', 'fog', 'box'], ['ax', 'at', 'ox'], ['box', 'boss', 'fox'],
       ['six', 'sit', 'mix'], ['wax', 'wag', 'tax'], ['ox', 'on', 'ax'],
@@ -85,12 +87,15 @@ const blends = defineSection({
         select('Find words that end with the same two sounds as pond.', 'hand hunt sand nest bend', ['hand', 'sand', 'bend']),
       ],
     },
-    { title: 'Listen and spell each word.', items: spell('trip snap clap lamp gift box') },
+    { title: 'Listen and spell each word.', items: spell('trip snap clap lamp gift mix') },
     part(26, 'Listen. Write the word you hear.', spell('crab flag drum sled')),
     {
-      title: 'Listen for the last two sounds. Choose the letter that spells both sounds.',
-      items: ['mix', 'fox', 'wax', 'six'].map(word =>
-        listen(word, 'x', 's', 'k')),
+      title: 'Listen to the end. Choose the missing letter.',
+      items: [
+        listen('mix', 'x', 's', 'k'), listen('fox', 'x', 's', 'k'),
+        listen('wax', 'x', 's', 'k'), listen('six', 'x', 's', 'k'),
+        listen('bus', 's', 'k', 'x'), listen('milk', 'k', 'x', 's'),
+      ],
     },
     {
       title: 'Listen to the first two sounds. Which word starts the same way?',
@@ -113,10 +118,13 @@ const teams = defineSection({
       listen('bath', 'th', 'sh'), listen('dish', 'sh', 'th'), listen('thin', 'th', 'sh'),
       listen('then', 'th', 'sh'), listen('shell', 'sh', 'th'),
     ]),
-    part(33, 'Listen. Finish each word.', [
-      listen('fish', 'sh', 'th'), listen('throw', 'th', 'sh'),
-      listen('shell', 'sh', 'th'), listen('bath', 'th', 'sh'),
-    ]),
+    part(33, 'Look at the picture and listen. Choose the letters you hear together.', [
+      ['fish', '🐟'], ['throw', '🤾'], ['shell', '🐚'], ['bath', '🛁'],
+    ].map(([word, picture]) => {
+      const sh = word.includes('sh')
+      return choice('Which letter team do you hear?', sh ? 'sh' : 'th', [sh ? 'th' : 'sh'],
+        { speak: word, picture, reveal: word })
+    })),
     part(34, 'Listen to each word. Which spelling is right?', [
       ['sock', 'sack', 'sat'], ['rock', 'rip', 'rag'], ['clock', 'clap', 'clip'], ['lock', 'lick', 'lit'],
       ['block', 'black', 'back'], ['black', 'back', 'block'], ['duck', 'dust', 'dock'],
@@ -130,7 +138,8 @@ const teams = defineSection({
         select('Find the sound at the start of thin.', 'thick shed path moth wish', ['thick', 'path', 'moth']),
       ],
     },
-    { title: 'Tap to listen. Write each word.', items: spell('shop bath dish thin rock black') },
+    { title: 'Tap to listen. Write each word.', items: spell('shop path dish thin rock neck') },
+    part(33, 'Listen and write the whole word.', spell('shell fish bath throw')),
   ],
 })
 
@@ -353,6 +362,11 @@ const sight = defineSection({
         choice('I ___ our team will win.', 'think', ['from', 'many']),
       ],
     },
+    part(32, 'Read the sentences. Tap all five Words to Know.', [
+      select('Find all, her, too, goes and make.',
+        'Kate goes to the beach. She brings her pail and a shovel too. She will make a sandcastle. All of the children will help.',
+        ['goes', 'her', 'too', 'make', 'All']),
+    ]),
   ],
 })
 

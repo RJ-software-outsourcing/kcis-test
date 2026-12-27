@@ -252,7 +252,7 @@ export function MixedQuiz({
           good={good}
           total={items.length}
           answered={answered}
-          onNew={onNew}
+          onNew={mixPoolSize(sections, open, mixDone.done) > 0 ? onNew : undefined}
           onExit={onExit}
         />
       ) : (
@@ -338,7 +338,7 @@ function Results({
   good: number
   total: number
   answered: number
-  onNew: () => void
+  onNew?: () => void
   onExit: () => void
 }) {
   const pct = total ? good / total : 0
@@ -348,9 +348,7 @@ function Results({
     <div className="mt-8 rounded-2xl bg-white p-6 text-center shadow-sm">
       {total > 0 && answered === total && <BearCheer correct={good} total={total} />}
       <div className="text-8xl">{face}</div>
-      <p className="mt-3 text-4xl font-bold">
-        {good} / {total} correct
-      </p>
+      {total > 0 && <p className="mt-3 text-4xl font-bold">{good} / {total} correct</p>}
       {answered < total && (
         <p className="mt-2 text-xl text-slate-600">
           {total - answered} not answered yet — pick a question in the list above to go back.
@@ -361,10 +359,13 @@ function Results({
           Questions marked ❌ in the list above are not right yet. Try them again!
         </p>
       )}
+      {!onNew && (
+        <p className="mt-4 text-xl text-slate-700">
+          You finished these questions! Go back to pick more sections or tap Start over to practice again.
+        </p>
+      )}
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <Btn tone="primary" onClick={onNew}>
-          🔀 New mix
-        </Btn>
+        {onNew && <Btn tone="primary" onClick={onNew}>🔀 New mix</Btn>}
         <Btn onClick={onExit}>← Back</Btn>
       </div>
     </div>
