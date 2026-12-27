@@ -3,7 +3,7 @@ import { choice, lawVocabParts, write } from '../../grade-1-midterm-1/helpers'
 
 type List = Parameters<typeof lawVocabParts>[0]
 
-function list(page: number, title: string, emoji: string, meanings: List['meanings'],
+function list(page: number, title: string, emoji: string, example: string, meanings: List['meanings'],
   sentences: List['sentences'], extra: [string, string, string, string][]) {
   return defineSection({
     id: 'words-' + page, title, emoji, group: 'Vocabulary',
@@ -11,7 +11,7 @@ function list(page: number, title: string, emoji: string, meanings: List['meanin
     parts: [
       ...lawVocabParts({
         pages: ['IT LAW p. ' + page, 'IT LAW p. ' + (page + 1)],
-        draw: false, meanings, sentences,
+        draw: false, meanings, sentences, example,
       }),
       {
         title: 'Read the clue. Choose the word that fits.',
@@ -22,7 +22,7 @@ function list(page: number, title: string, emoji: string, meanings: List['meanin
 }
 
 export const vocabulary = [
-  list(28, 'At the pond', '🐸', {
+  list(28, 'At the pond', '🐸', 'A frog jumps into the pond.', {
     life: 'Being alive', frog: 'An animal that hops and can live near water',
     changes: 'Becomes different', grows: 'Gets bigger',
     starts: 'Begins', eggs: 'What baby frogs hatch from',
@@ -41,8 +41,12 @@ export const vocabulary = [
     ['The light ___ from red to green.', 'changes', 'grows', 'hatches'],
     ['The bell rings when class ___.', 'starts', 'grows', 'hatches'],
     ['We saw ducks swim across the ___.', 'pond', 'nest', 'jaw'],
+    ['A butterfly begins its ___ as an egg.', 'life', 'pond', 'nest'],
+    ['It hops and says “ribbit.” It is a ___.', 'frog', 'fish', 'chick'],
+    ['The hen sat on three white ___ until the chicks came out.', 'eggs', 'leaves', 'teeth'],
+    ['My mom is my ___.', 'mother', 'father', 'sister'],
   ]),
-  list(32, 'From egg to frog', '🥚', {
+  list(32, 'From egg to frog', '🥚', 'A tadpole swims with its tail.', {
     hatches: 'Comes out of an egg', born: 'Brought into the world as a baby',
     tadpole: 'A young frog with a tail', wiggly: 'Moving from side to side like a worm',
     gills: 'Parts that help a fish breathe in water', breathe: 'Take air in and let it out',
@@ -61,8 +65,12 @@ export const vocabulary = [
     ['This tooth moves back and forth. It is ___.', 'wiggly', 'born', 'underwater'],
     ['My ___ fill with air when I take a deep breath.', 'lungs', 'gills', 'eggs'],
     ['I use my nose to ___ in and out.', 'breathe', 'hatch', 'grow'],
+    ['My birthday is the day I was ___.', 'born', 'underwater', 'hatched'],
+    ['It just came out of a frog egg. It has a tail but no legs. It is a ___.', 'tadpole', 'calf', 'chick'],
+    ['A fish takes in what it needs to breathe through its ___.', 'gills', 'fins', 'teeth'],
+    ['I put my face below the water. Now my nose is ___.', 'underwater', 'in the air', 'on land'],
   ]),
-  list(36, 'Starting a garden', '🌱', {
+  list(36, 'Starting a garden', '🌱', 'I plant seeds in the soil.', {
     'life cycle': 'The stages a living thing goes through as it grows',
     sunflower: 'A tall plant with a large yellow flower',
     seeds: 'Small parts that can grow into new plants', sunlight: 'Light from the sun',
@@ -82,8 +90,12 @@ export const vocabulary = [
     ['I feel the ___ of the fire on my hands.', 'warmth', 'soil', 'seeds'],
     ['A tiny green tip came out. The seed began to ___.', 'sprout', 'face', 'scatter'],
     ['The ___ hold the flowers up above the ground.', 'stems', 'seeds', 'buds'],
+    ['An egg, a tadpole and a frog are stages in a frog’s ___.', 'life cycle', 'soil', 'sunlight'],
+    ['A tall ___ has a big yellow head full of seeds.', 'sunflower', 'branch', 'leaf'],
+    ['We planted five little ___. Each one grew into a bean plant.', 'seeds', 'buds', 'flowers'],
+    ['The clouds moved away. Bright ___ came through the window.', 'sunlight', 'soil', 'seeds'],
   ]),
-  list(40, 'Flowers and seeds', '🌻', {
+  list(40, 'Flowers and seeds', '🌻', 'The buds open into flowers.', {
     leaves: 'Flat, often green parts of a plant', branches: 'Parts that grow out from a tree trunk',
     flower: 'The part of a plant that has petals', buds: 'Small, closed parts that can open into flowers',
     bloom: 'Open up as a flower', face: 'Turn toward something',
@@ -102,8 +114,12 @@ export const vocabulary = [
     ['I put the seeds ___ a bag and shut it.', 'inside', 'face', 'scatter'],
     ['Please turn around and ___ the class.', 'face', 'sprout', 'bloom'],
     ['We saw pink ___ that had not opened yet.', 'buds', 'branches', 'stems'],
+    ['In fall we rake the red and yellow ___ into a pile.', 'leaves', 'roots', 'buds'],
+    ['Two thick ___ grow out of the tree trunk. A bird sits on one.', 'branches', 'flowers', 'seeds'],
+    ['The bee lands on a ___ with six white petals.', 'flower', 'seed', 'leaf'],
+    ['The roses start to ___. Their petals open wide.', 'bloom', 'scatter', 'sprout'],
   ]),
-  list(44, 'Growing bigger', '🐬', {
+  list(44, 'Growing bigger', '🐬', 'The dolphin swims up for air.', {
     baby: 'A very young child or animal', dolphin: 'A sea animal with a fin on its back that breathes air',
     calf: 'A young cow, dolphin or elephant', hairs: 'Thin strands that grow on skin',
     jaw: 'The part of your face that moves when you chew', air: 'What we breathe',
@@ -122,8 +138,12 @@ export const vocabulary = [
     ['A balloon gets bigger when you fill it with ___.', 'air', 'jaw', 'hairs'],
     ['Take one deep ___ before you sing.', 'breath', 'breathe', 'teeth'],
     ['I feel my ___ move when I chew an apple.', 'jaw', 'hair', 'air'],
+    ['My new sister is only one day old. She is a ___.', 'baby', 'mother', 'teacher'],
+    ['A ___ has flippers and comes up for air through a hole on its head.', 'dolphin', 'frog', 'fish'],
+    ['After I brush my dog, I see little brown ___ on the brush.', 'hairs', 'teeth', 'gills'],
+    ['The ___ picks up a log with its long trunk.', 'elephant', 'eagle', 'dolphin'],
   ]),
-  list(48, 'Families in the wild', '🦅', {
+  list(48, 'Families in the wild', '🦅', 'The chicks are in the nest.', {
     night: 'The dark time after day', herd: 'A group of cows or elephants',
     teeth: 'What you bite and chew with', nest: 'A place where birds lay eggs',
     eagle: 'A large bird with strong claws and a curved beak', father: 'Another word for dad',
@@ -142,19 +162,34 @@ export const vocabulary = [
     ['The ___ open their beaks when the mother bird brings food.', 'chicks', 'eggs', 'teeth'],
     ['Two of my baby ___ fell out. Now I have a gap in my smile.', 'teeth', 'hairs', 'chicks'],
     ['The birds made a ___ of twigs to hold their eggs.', 'nest', 'herd', 'pond'],
+    ['The sun has set. It is dark outside. Day has turned to ___.', 'night', 'noon', 'morning'],
+    ['A big ___ swooped down and caught a fish in its claws.', 'eagle', 'frog', 'dolphin'],
+    ['I call my ___ “Dad.”', 'father', 'brother', 'mother'],
+    ['When the chicks ___, they break out of their eggs.', 'hatch', 'fly', 'sleep'],
   ]),
   defineSection({
-    id: 'it-sentences', group: 'Vocabulary', emoji: '✍️', title: 'Make a sentence',
-    subtitle: 'Choose a word and use it in your own sentence.',
+    id: 'it-sentences', group: 'Vocabulary', emoji: '✍️', title: 'Words in sentences',
+    subtitle: 'Choose the right word and write your own sentences.',
     parts: [
       {
         source: 'IT quiz', title: 'Pick one word. Write a complete sentence with it.',
-        items: [write('breath • mother • frog', undefined, { lines: 2 })],
+        items: [write('breath • mother • frog', 'Example: I take a deep breath.', { lines: 2 })],
       },
       {
-        title: 'Use one word from each card in a sentence.',
-        items: ['seeds • soil • bloom', 'calf • air • hairs', 'herd • chicks • hatch'].map(words =>
-          write(words, undefined, { lines: 2 })),
+        title: 'Pick one word. Write a complete sentence with it.',
+        items: [
+          ['seeds • soil • bloom', 'The flowers bloom in spring.'],
+          ['calf • air • hairs', 'The calf stays near its mom.'],
+          ['herd • chicks • hatch', 'A herd of cows walks past me.'],
+        ].map(([words, example]) => write(words, 'Example: ' + example, { lines: 2 })),
+      },
+      {
+        source: 'IT quiz', title: 'Read the clue. Choose the word that fits the blank.',
+        items: [
+          choice('A tiny bird breaks out of its egg. It ___.', 'hatches', ['grows', 'changes']),
+          choice('Every week the little tree gets taller. It ___.', 'grows', ['hatches', 'scatters']),
+          choice('The caterpillar ___ into a butterfly.', 'changes', ['hatches', 'breathes']),
+        ],
       },
     ],
   }),

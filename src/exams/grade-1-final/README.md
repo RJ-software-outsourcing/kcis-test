@@ -20,3 +20,5 @@ Use the two sides of the study guide in test-raw-material/grade-1-final/test-sco
 ## Source handling
 
 Keep the original material local and ignored. Store only text notes in test-raw-material/my-view. Reuse the existing poetry, drama and sunflower notes. Questions should work without a worksheet picture. Use a listening button only for sound tasks. For open answers, show a possible response after writing and allow other reasonable answers.
+
+The IT reading cards offer short, closed-by-default summaries for looking back. Keep those cards and the LT poem and play cards out of mixed practice. Give each LAW word and each IT Words to Know word a second context in Extra. Append new parts and items to preserve saved progress.

@@ -1,5 +1,6 @@
 import { defineSection, type ItemInput, type PartInput } from '../../../components/quiz/types'
 import { choice, matches, order, write } from '../../grade-1-midterm-1/helpers'
+import { reading } from '../ReadingCards'
 import { phonics } from './phonics'
 import { vocabulary } from './vocabulary'
 
@@ -42,6 +43,9 @@ const skills = defineSection({
         choice('An egg has a shell. The shell helps keep the chick safe.', 'To inform', ['To persuade', 'To entertain']),
         choice('Come to our class play! Bring a friend and see the show!', 'To persuade', ['To inform', 'To entertain']),
         choice('A frog put on a crown. “I am the king of socks!” he sang.', 'To entertain', ['To inform', 'To persuade']),
+        choice('A dolphin rode a bike to school. “Oh no!” she said. “I forgot my swimsuit!”', 'To entertain', ['To inform', 'To persuade']),
+        choice('Please help keep the sea clean for dolphins. Pick up your trash at the beach!', 'To persuade', ['To inform', 'To entertain']),
+        choice('Dolphins live in water. They swim to the top to breathe air.', 'To inform', ['To persuade', 'To entertain']),
       ],
     },
     {
@@ -86,7 +90,7 @@ const skills = defineSection({
   ],
 })
 
-const frog = defineSection({
+const frog = reading({
   id: 'frog', group: 'Reading', title: 'The Life of a Frog', emoji: '🐸',
   subtitle: 'Find the main idea and facts that support it.',
   readFirst: 'The Life of a Frog, myView pp. 22–33',
@@ -94,7 +98,7 @@ const frog = defineSection({
     law(30, 'Read about the start of a frog’s life. Choose the best answer.', [
       choice('How does a frog start its life?', 'As an egg', ['As a fish', 'As a chick']),
       choice('In the book, how long does it take the egg to hatch?', 'A few days', ['A few minutes', 'A year']),
-      choice('What helps the young tadpole swim?', 'Its wiggly tail', ['Its front legs', 'Its wings']),
+      choice('Why does a young tadpole need its tail?', 'To help it swim', ['To help it eat', 'To help it sleep']),
     ]),
     law(30, 'Write a complete sentence for each answer.', [
       sentence('Why does a tadpole need gills?', 'Gills help it breathe underwater.'),
@@ -113,11 +117,11 @@ const frog = defineSection({
     ]),
     law(34, 'Answer in complete sentences.', [
       sentence('When the young frog has long legs and a short tail, where can it go?', 'It can go onto land.'),
-      sentence('Why does the frog go back to the pond in spring?', 'It goes back to lay eggs.'),
+      sentence('When does the frog go back to the pond? Why?', 'It goes back in spring to lay eggs.'),
     ]),
     law(35, 'Write three important details. Use one sentence for each stage.', [
       sentence('What comes out of an egg?', 'A tadpole hatches from the egg.'),
-      sentence('How do the legs change?', 'Back legs grow first, then front legs grow.'),
+      sentence('How do the legs change?', 'Back legs grow first. Then front legs grow.'),
       sentence('How does the way it breathes change?', 'It uses gills at first and later uses lungs.'),
     ]),
     {
@@ -147,15 +151,18 @@ const frog = defineSection({
       ],
     },
   ],
-})
+}, [
+  ['22–27', 'A mother frog lays eggs in a pond. In a few days a tadpole comes out of an egg. It wiggles its tail to swim.'],
+  ['28–33', 'At first, the tadpole breathes in water with gills. It grows back legs and then front legs. It loses its gills and uses lungs to breathe air. Its legs get longer and its tail gets shorter. Now it can go on land. In spring the frog goes back to the pond to lay eggs.'],
+])
 
-const sunflower = defineSection({
+const sunflower = reading({
   id: 'sunflower', group: 'Reading', title: 'The Life Cycle of a Sunflower', emoji: '🌻',
   subtitle: 'Follow the stages and use clues to work out what happens next.',
   readFirst: 'The Life Cycle of a Sunflower, myView pp. 60–71',
   parts: [
     law(38, 'Choose the best answer about the plant.', [
-      choice('Which list names four things sunflower seeds need to sprout?', 'Sunlight, soil, water and warmth', ['Ice, soil, water and wind', 'Sunlight, rocks, snow and soil']),
+      choice('What four things do the seeds need in this book?', 'Sunlight, soil, water and warmth', ['Ice, soil, water and wind', 'Sunlight, rocks, snow and soil']),
       choice('What peeks out above the soil on page 64?', 'Stems', ['Flowers', 'Buds'], {
         help: {
           term: 'Look back', definition: 'Find the words in the book that answer the question.',
@@ -170,7 +177,7 @@ const sunflower = defineSection({
       sentence('What happens to the buds after they form?', 'The buds open.'),
     ]),
     law(39, 'Put the stages in time order.', [
-      order('Which comes first?', ['Plant the seeds.', 'The seeds sprout.', 'Stems peek out above the soil.', 'Buds form on the branches.', 'Flowers open.'], { vertical: true }),
+      order('How does a sunflower grow?', ['Plant the seeds.', 'The seeds sprout.', 'Stems peek out above the soil.', 'Buds start to open.', 'Sunflowers are in full bloom.'], { vertical: true }),
     ]),
     law(42, 'Choose the best answer about the flowers.', [
       choice('What do the buds open into?', 'Flowers', ['Roots', 'Leaves']),
@@ -178,11 +185,14 @@ const sunflower = defineSection({
       choice('What happens the next year in the book?', 'New sunflowers grow.', ['The seeds all turn into leaves.', 'The old flowers stay open.']),
     ]),
     law(42, 'Answer in complete sentences.', [
-      sentence('What happens to the seeds in the fall?', 'They scatter over the ground.'),
+      sentence('When do the seeds scatter? Where do they land?', 'In fall the seeds scatter over the ground.'),
       sentence('Why do you think the plant is called a sunflower? Give a clue from the book.', 'Its flower turns to face the sun.'),
     ]),
     law(43, 'Use the text and what you know to make a good guess.', [
       sentence('Seeds fall on soil in the fall. What might happen when it gets warm and wet in spring?', 'Some seeds may sprout and grow into new sunflowers.'),
+      sentence('What did you read about the things seeds need?', 'Seeds need water, soil, sunlight and warmth.'),
+      sentence('What do you already know about a seed on a dry sidewalk?', 'It has no soil or water there.'),
+      sentence('A seed lands on a dry sidewalk and stays there. What do you think will happen? Why?', 'It may not sprout because it has no water.'),
     ]),
     {
       source: 'myView pp. 73, 79, 86', title: 'Think about the book.',
@@ -202,9 +212,13 @@ const sunflower = defineSection({
       ],
     },
   ],
-})
+}, [
+  ['62–63', 'A sunflower starts as a seed. The book says the seeds need soil, water, sunlight and warmth. Then they sprout.'],
+  ['64–65', 'Stems come up through the soil. Little leaves grow on them. The plants grow more leaves and branches. Buds form on the branches and begin to open.'],
+  ['66–71', 'The flowers bloom and face the sun. New seeds grow inside the flowers. In fall the plants bend and the seeds scatter over the ground. New plants grow the next year. A glossary at the end tells what the words mean.'],
+])
 
-const animals = defineSection({
+const animals = reading({
   id: 'animals', group: 'Reading', title: 'Baby Animals Grow', emoji: '🐘',
   subtitle: 'Look for details about three animals and the author’s purpose.',
   readFirst: 'Baby Animals Grow, myView pp. 100–107',
@@ -216,7 +230,7 @@ const animals = defineSection({
     ]),
     law(46, 'Answer in complete sentences.', [
       sentence('What is on the baby dolphin’s jaw? What happens to it?', 'It has short hairs that fall off as it grows.'),
-      sentence('What is special about the baby elephant’s teeth at birth and as it grows?', 'It is born with teeth. It loses them and grows new ones.'),
+      sentence('What does the book say about the baby elephant’s teeth?', 'It is born with teeth. It loses them and grows new ones.'),
     ]),
     law(47, 'Why did the author write each line? Choose the purpose.', [
       'A baby dolphin is called a calf. It has hairs on its jaw.',
@@ -246,7 +260,7 @@ const animals = defineSection({
         choice('What is the author’s main purpose?', 'To teach how baby animals grow', ['To make us laugh at a joke', 'To get us to buy a pet']),
         choice('How does the picture of many elephants help you understand herd?', 'It shows the animals in a group.', ['It shows a tooth up close.', 'It shows an empty nest.']),
         sentence('Give one example of how a baby animal changes.', 'An eagle chick grows big enough to fly.'),
-        write('What else would you like to ask the author about baby animals?', undefined, { lines: 3 }),
+        sentence('What else would you like to ask the author about baby animals?', 'How long does a chick stay in the nest?'),
       ],
     },
     {
@@ -259,6 +273,10 @@ const animals = defineSection({
       ],
     },
   ],
-})
+}, [
+  ['102–103', 'A baby dolphin is a calf. It is born in water. It swims up to take a breath of air. The little hairs on its jaw fall off as it grows.'],
+  ['104–105', 'The baby elephant in the book is born at night in a herd. It already has teeth. Later it loses its baby teeth and grows new ones.'],
+  ['106–107', 'Two eagles have a nest high in a tree. They take turns keeping two eggs warm. The chicks are hungry when they hatch. As they grow, they get big enough to fly away.'],
+])
 
 export const itSections = [...phonics, ...vocabulary, skills, frog, sunflower, animals]

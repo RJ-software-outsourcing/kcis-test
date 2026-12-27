@@ -42,6 +42,7 @@ for (const [track, sections] of [['IT', itSections], ['LT', ltSections]]) {
         } else {
           assert.equal(i.kind, 'write')
           assert.ok(i.prompt || i.speak, i.id)
+          assert.ok(i.answer?.trim(), i.id)
         }
       }
     }
@@ -72,6 +73,10 @@ test('Both tracks cover the assigned vocabulary in context and by meaning', () =
       const list = meanings.items.flatMap(i => i.pairs.map(pair => pair.left))
       assert.equal(list.length, 8)
       assert.deepEqual(sentences.items.map(i => i.answer).sort(), list.sort(), section.id)
+      const extra = section.parts.filter(p => !p.source).flatMap(p => p.items)
+      assert.deepEqual(extra.map(i => i.answer.toLowerCase()).sort(), list, section.id)
+      const sample = section.parts[2].items[0].answer.toLowerCase()
+      assert.ok(list.some(word => (' ' + sample.replace(/[.!?]/g, '') + ' ').includes(' ' + word + ' ')), section.id)
       words.push(...list)
     }
     assert.equal(words.length, count)
@@ -91,8 +96,6 @@ test('LT reviews the assigned LAW and grammar pages and keeps reading support wi
   for (const item of pairs) {
     for (const word of item.prompt.split(', ')) assert.ok(item.answer.toLowerCase().includes(word), item.id)
   }
-  const writing = items(ltSections).filter(i => i.kind === 'write')
-  for (const item of writing) assert.ok(item.answer?.trim(), item.id)
 })
 
 test('IT reviews every Phonics and LAW page and all six Words to Know lists', () => {
@@ -111,6 +114,18 @@ test('IT reviews every Phonics and LAW page and all six Words to Know lists', ()
         .map(i => i.answer.toLowerCase()))
     assert.deepEqual(answers.sort(), list.split(' ').sort(), source)
   })
+  const extra = sight.parts.filter(p => !p.source).flatMap(p => p.items.map(i => i.answer.toLowerCase()))
+  assert.deepEqual(extra.sort(), expected.join(' ').split(' ').sort())
+})
+
+test('IT book questions have notes to look back at and follow the reading sequence', () => {
+  const books = itSections.filter(s => s.readFirst)
+  assert.deepEqual(books.map(s => s.id), ['frog', 'sunflower', 'animals'])
+  for (const p of parts(books)) assert.equal(typeof p.aside, 'function', p.id)
+  const plant = books.find(s => s.id === 'sunflower')
+  assert.equal(items([plant]).find(i => i.prompt?.includes('page 64')).answer, 'Stems')
+  const stages = items([plant]).find(i => i.kind === 'order').pieces
+  assert.deepEqual(stages.map(s => s.split(' ')[0]), ['Plant', 'The', 'Stems', 'Buds', 'Sunflowers'])
 })
 
 test('IT sound blanks spell exactly the spoken word when answered', () => {

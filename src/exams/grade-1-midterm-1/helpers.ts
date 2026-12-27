@@ -65,6 +65,8 @@ export const matches = (pairs: Record<string, string>, size = 4): MatchItem[] =>
  */
 export function lawVocabParts(o: {
   draw?: boolean
+  /** Optional model sentence shown when the child checks their writing. */
+  example?: string
   /** e.g. ['IT LAW p.4', 'IT LAW p.5'] */
   pages: [string, string]
   /** [sentence with ___, answer, wrong option] in workbook order */
@@ -90,7 +92,7 @@ export function lawVocabParts(o: {
       title: o.draw === false
         ? 'Use one of the vocabulary words to make a sentence.'
         : 'Use one of the vocabulary words to make a sentence and draw a picture for your sentence.',
-      items: [write(`Words: ${words.join(', ')}`, undefined, { lines: 2, draw: o.draw ?? true })],
+      items: [write(`Words: ${words.join(', ')}`, o.example && 'Example: ' + o.example, { lines: 2, draw: o.draw ?? true })],
     },
   ]
 }
