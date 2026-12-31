@@ -46,6 +46,7 @@ src/
     PaperHome.tsx       Track page (new paper, in progress, finished) and ⭐ Weak spots page
     For printed forms, save explicit choice and matching orders with the paper. Choice and write items
     can specify points. Matching still earns one per pair. Load PDF code only when exporting.
+    For listening tasks, derive the adult PDF script from the online speak fields. Keep it off student pages.
   components/celebrate/ Correct/wrong scenes + Web Audio sounds (ported from kcis-grade1-vocaburary, + 20 new)
   components/bear/      被被熊 Blankie Bear (ported): flies in when a test is finished, cheers by score, draggable
   exams/

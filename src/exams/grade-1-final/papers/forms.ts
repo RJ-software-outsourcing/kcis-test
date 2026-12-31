@@ -1,58 +1,21 @@
-import { generatePaper } from '../../../components/paper/generate'
-import type { Blueprint, PaperItemInput, PartOut, Passage } from '../../../components/paper/types'
-import { seededRandom, shuffle } from '../../../components/quiz/util'
+import type { Passage } from '../../../components/paper/types'
+import { shuffle } from '../../../components/quiz/util'
+import { buildPaper, forms, formTools } from './shared'
 import { language } from './language'
 import { poems, type Reading } from './poems'
 import { finales, plays } from './plays'
 
-export const forms = ['A', 'B', 'C', 'D', 'E']
-const images = import.meta.glob<string>('../images/*.jpg', { eager: true, query: '?url', import: 'default' })
+export { forms } from './shared'
+const images = import.meta.glob<string>('../images/[A-E]-*.jpg', { eager: true, query: '?url', import: 'default' })
 
 // Form letters are permanent. Every choice, pair, reading and illustration stays
 // in the same place when a family reprints a form or checks it against the key.
 export function makeForm(form: string) {
   const i = forms.indexOf(form)
   const l = language[i], poem = poems[i], play = plays[i], last = finales[i]
-  const random = seededRandom(410 + i)
   const pic = (n: number, alt: string) => ({ src: images['../images/' + form + '-' + n + '.jpg'], alt })
-  const write = (prompt: string, answer: string, points = 2, n?: number): PaperItemInput => ({
-    kind: 'write', prompt, answer, points, lines: 2, images: n ? [pic(n, prompt)] : undefined,
-  })
-  const choice = (prompt: string, answer: string, options: string[], n?: number, alt = ''): PaperItemInput => ({
-    kind: 'choice', prompt, answer, options, points: 2, keepOrder: true,
-    images: n ? [pic(n, alt)] : undefined,
-  })
-  // Spread correct positions across a set without a fixed A-B-C pattern.
-  const positions = (size: number) => {
-    const order = shuffle([0, 1, 2], random)
-    return shuffle(Array.from({ length: size }, (_, k) => order[k % 3]), random)
-  }
-  const choices = (rows: Reading['choices'], scenes = false) => {
-    const slots = positions(rows.length)
-    return rows.map(([q, a, b, c], k) => {
-      const options = shuffle([b, c], random)
-      options.splice(slots[k], 0, a)
-      return choice(scenes ? '' : q, a, options, scenes ? k + 5 : undefined, q)
-    })
-  }
-  const match = (pairs: string[][], pictures: boolean): PaperItemInput => {
-    const rights = pairs.map(p => p[1])
-    let order = shuffle(rights, random)
-    while (order.some((r, j) => r === rights[j])) order = shuffle(rights, random)
-    return {
-      kind: 'match', pairs: pairs.map(([left, right]) => ({ left, right })), rightOrder: order,
-      rightImages: pictures ? Object.fromEntries(rights.map((r, k) => [r, pic(k + 1, r)])) : undefined,
-    }
-  }
-  const part = (title: string, items: PaperItemInput[], passage?: Passage, bank?: string[]): PartOut => ({
-    title, items, passage, bank,
-  })
-  const vocabulary = [
-    part('Match each word to its picture.', [match(l.pictures, true)]),
-    part('Match each word to its meaning.', [match(Object.entries(l.meanings), false)]),
-    part('Fill in the blanks. Use four words from the box.', l.gaps.map(([s, a]) => choice(s, a, l.box)), undefined, l.box),
-    part('Choose one word. Write a complete sentence.', [write('Use the word as shown.', l.example)], undefined, l.starters),
-  ]
+  const { random, write, choice, choices, part, wordTasks } = formTools(410 + i, pic)
+  const vocabulary = wordTasks(l)
   const { cast: [a, b], lines, tell, ask, reply, title } = l.comic
   const panels = [
     [a + ': ' + lines[0], b + ': ' + lines[1]],
@@ -122,16 +85,5 @@ export function makeForm(form: string) {
   })]
   const sectionTitles = ['Vocabulary (18%)', 'Language and Conventions (36%)', 'Reading Comprehension - Poetry (20%)',
     'Reading Comprehension - Drama (16%)', 'Reading Skills - Elements of Drama and Poetry (10%)']
-  const name = 'LT Final · Form ' + form
-  const blueprint: Blueprint = {
-    track: 'lt', name,
-    sections: [vocabulary, grammar, poetry, drama, skills].map((parts, section) => ({
-      title: 'Section ' + (section + 1) + ': ' + sectionTitles[section],
-      parts: parts.map((out, index) => ({
-        key: 'lt-final-' + section + '-' + index, skill: out.title, make: () => out,
-      })),
-    })),
-  }
-  const paper = generatePaper(blueprint, { seed: i, writing: true, number: i + 1 })
-  return { ...paper, id: 'lt-final-' + form + '-' + paper.createdAt.toString(36), title: name }
+  return buildPaper('lt', form, sectionTitles, [vocabulary, grammar, poetry, drama, skills])
 }

@@ -44,8 +44,8 @@ export default function ExamPage() {
   const navigate = useNavigate({ from: '/grade-1-final' })
   const t = TRACKS.find((x) => x.id === track)
   if (!t) return <TrackPicker />
-  if (mode === 'papers' && track === 'lt') return (
-    <Suspense fallback={<p className="p-6 text-xl">Loading papers…</p>}><FinalPapers /></Suspense>
+  if (mode === 'papers') return (
+    <Suspense fallback={<p className="p-6 text-xl">Loading papers…</p>}><FinalPapers key={t.id} track={t.id} /></Suspense>
   )
   return (
     <QuizExam
@@ -54,12 +54,10 @@ export default function ExamPage() {
       title={`${t.emoji} ${t.title}`}
       intro={
         <>
-          {t.id === 'lt' && (
-            <Link to="/grade-1-final" search={{ track: 'lt', mode: 'papers' }}
-              className="mb-4 flex min-h-14 flex-wrap items-center justify-between gap-2 rounded-2xl bg-indigo-700 px-5 py-3 text-xl text-white">
-              <b>LT mock papers · A–E</b><span>Practice online or print a PDF →</span>
-            </Link>
-          )}
+          <Link to="/grade-1-final" search={{ track: t.id, mode: 'papers' }}
+            className="mb-4 flex min-h-14 flex-wrap items-center justify-between gap-2 rounded-2xl bg-indigo-700 px-5 py-3 text-xl text-white">
+            <b>{t.id.toUpperCase()} mock papers · A–E</b><span>Practice online or print a PDF →</span>
+          </Link>
           <p>
             {t.teacher} · Test day: <b>{t.date}</b>
           </p>
@@ -70,7 +68,7 @@ export default function ExamPage() {
         </>
       }
       sections={t.sections}
-      mode={mode === 'papers' ? 'workbook' : mode ?? 'workbook'}
+      mode={mode ?? 'workbook'}
       sectionId={section}
       part={part}
       size={size}
