@@ -37,3 +37,14 @@ Offer forms A–E from LT Final. Each has 50 responses across 16 parts worth 100
 | 6 | 16 | 10 | A shorter play and related poem. Check setting, cast, play elements, rhyme and speaker. |
 
 Use five distinct sets of scenes, sentence tasks, reading passages and answers. Vary directions, clues and answer positions. Use one clearly supported answer per closed question. Give examples for writing and accept other sensible responses. Check the page count, writing space, images, answer order and totals of all five forms.
+
+## IT mock papers
+
+The family supplied an LT review and an IT formative quiz. Use the LT page format and the IT guide and quiz for content. This is an estimated practice format. Each of forms A–E has 50 responses, 16 parts and 100 points. Keep all records, downloads, IDs and writing separate from LT.
+
+- Page 1, Parts 1–4, 18 points. Match pictures and meanings, fill four gaps from six LAW words and write one original sentence. Cover the 48 words on pp. 28–51 across the set.
+- Page 2, Parts 5–6, 16 points. Listen for four missing letter groups, then make four sound comparisons. Vary initial and final blends, sh/th, x/ck, long vowels, all, soft c/g and s sounds.
+- Page 3, Parts 7–9, 20 points. Two ending tasks, two illustrated spelling items and six Words to Know questions, one per workbook list. Test all 30 target words across the five forms.
+- Pages 4–5, Parts 10–15, 16 points each. Original fact texts based on the frog and sunflower readings. Each page has three choices, two true/false items and two short written responses. Check main idea, supporting details and sequence.
+- Page 6, Part 16, 14 points. Baby Animals Grow. Three choices and two written responses on evidence, comparisons and purpose.
+- Use the same items and option order online and in the PDF. Keep the adult listening script with the separate answer key. Do not read non-listening questions aloud. Use sample sentences for adult marking. Check both tracks, totals, spelling and all printed forms.
