@@ -98,7 +98,7 @@ for (const [i, form] of forms.entries()) {
     assert.equal(w.gaps.filter(([q, a]) => q.includes('___') && w.box.includes(a)).length, 4)
   })
 
-  test('IT ' + form + ' · six landscape sheets and a separate script with no student pictures', async () => {
+  test('IT ' + form + ' · six portrait A4 sheets and a separate script with no student pictures', async () => {
     const pdf = await PDFDocument.load(await renderPDF(form, false, async url => {
       assert.match(url, /^\/src\/exams\/grade-1-final\/images\/IT-\d+\.jpg$/)
       return readFile('.' + url)
@@ -106,13 +106,14 @@ for (const [i, form] of forms.entries()) {
     assert.match(pdf.getTitle(), /IT Final Practice/)
     const pages = pdf.getPages()
     assert.equal(pages.length, 6)
-    for (const page of pages) {
-      assert.equal(Math.round(page.getWidth()), 842)
-      assert.equal(Math.round(page.getHeight()), 595)
-    }
     assert.deepEqual(pages.map(p => p.node.Resources().lookup(PDFName.of('XObject')).keys().length), [4,0,4,4,4,3])
     const adult = await PDFDocument.load(await renderPDF(form, true, () => assert.fail('Unexpected picture')))
     assert.equal(adult.getPageCount(), 1)
+    for (const page of [...pages, ...adult.getPages()]) {
+      assert.equal(Math.round(page.getWidth()), 595)
+      assert.equal(Math.round(page.getHeight()), 842)
+      assert.equal(page.getRotation().angle, 0)
+    }
     assert.match(adult.getTitle(), /Answer Key/)
   })
 }

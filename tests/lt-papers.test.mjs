@@ -93,7 +93,7 @@ for (const [i, form] of forms.entries()) {
     assert.deepEqual(f.rhyme, [['wait','bait'], ['you','too'], ['light','night'], ['down','town'], ['shell','bell']][i])
     for (const w of f.rhyme) assert.equal(f.verse.join(' ').toLowerCase().match(/[a-z]+/g).filter(s => s === w).length, 1)
   })
-  test(form + ' · six landscape A4 pages with all 26 illustrations and a separate one-page key', async () => {
+  test(form + ' · six portrait A4 pages with all 26 illustrations and a separate one-page key', async () => {
     const urls = new Set()
     const pdf = await PDFDocument.load(await renderPDF(form, false, async url => {
       assert.ok(url.startsWith('/src/exams/grade-1-final/images/' + form + '-'))
@@ -103,13 +103,14 @@ for (const [i, form] of forms.entries()) {
     assert.equal(urls.size, 26)
     const pages = pdf.getPages()
     assert.equal(pages.length, 6)
-    for (const page of pages) {
-      assert.equal(Math.round(page.getWidth()), 842)
-      assert.equal(Math.round(page.getHeight()), 595)
-    }
     assert.deepEqual(pages.map(p => p.node.Resources().lookup(PDFName.of('XObject')).keys().length), [4,5,8,4,4,1])
     const key = await PDFDocument.load(await renderPDF(form, true))
     assert.equal(key.getPageCount(), 1)
+    for (const page of [...pages, ...key.getPages()]) {
+      assert.equal(Math.round(page.getWidth()), 595)
+      assert.equal(Math.round(page.getHeight()), 842)
+      assert.equal(page.getRotation().angle, 0)
+    }
     assert.match(key.getTitle(), /Answer Key/)
     assert.doesNotMatch(pdf.getTitle(), /Answer Key/)
   })

@@ -23,11 +23,15 @@ Keep the original material local and ignored. Store only text notes in test-raw-
 
 The IT reading cards offer short, closed-by-default summaries for looking back. Keep those cards and the LT poem and play cards out of mixed practice. Give each LAW word and each IT Words to Know word a second context in Extra. Append new parts and items to preserve saved progress.
 
+## Printing LT and IT papers
+
+Export every paper and answer key on upright A4 pages. Rotate the two-column content 90 degrees clockwise at full size. Keep PDF page rotation at zero so families can print in portrait mode.
+
 ## LT mock papers
 
 Offer forms A–E from LT Final. Each has 50 responses across 16 parts worth 100 points. Follow the six landscape spreads supplied by the family. Use original illustrations and texts. Keep photos, names, handwritten answers and school branding out of the app. Keep a form's online questions, printed order and separate answer key together. Allow independent work, resume and adult checking of open sentences.
 
-| A4 landscape page | Parts | Points | Tasks |
+| A4 page | Parts | Points | Tasks |
 | --- | --- | --- | --- |
 | 1 | 1–4 | 4, 4, 8, 2 | Match four pictures and four meanings, fill four gaps from six words, write with one of three words. Stay within weeks 11, 12, 15 and 16. |
 | 2 | 5–6 | 8, 8 | Four illustrated sentence choices and four question words in a short plan. |

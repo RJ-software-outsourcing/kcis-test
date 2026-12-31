@@ -1,4 +1,4 @@
-import { PDFDocument, PageSizes, StandardFonts, grayscale, type PDFImage, type PDFPage } from 'pdf-lib'
+import { PDFDocument, PageSizes, StandardFonts, concatTransformationMatrix, grayscale, type PDFImage, type PDFPage } from 'pdf-lib'
 import type { Paper, PaperItem, PaperPart } from '../../../components/paper/types'
 import { itemTotal } from '../../../components/paper/grade'
 const [height, width] = PageSizes.A4
@@ -11,7 +11,7 @@ const getImage = async (url: string) => {
   return response.arrayBuffer()
 }
 
-// Coordinates are in points, measured down from the top of a landscape sheet.
+// Layout coordinates are in points, measured down from the top of the two-column spread.
 // Use PDF primitives so lines, type and answer circles stay sharp at any scale.
 export async function makeLayout(paper: Paper, form: string, key: boolean, load = getImage) {
   const track = paper.track.toUpperCase()
@@ -63,7 +63,10 @@ export async function makeLayout(paper: Paper, form: string, key: boolean, load 
   }
   const dot = (x: number, y: number) => page.drawCircle({ x, y: height - y, size: 4.5, borderWidth: 0.9, borderColor: grayscale(0) })
   function sheet(n: number) {
-    page = doc.addPage([width, height])
+    page = doc.addPage(PageSizes.A4)
+    // Rotate the artwork clockwise at full size. Keep the page itself portrait
+    // with no /Rotate flag so the printer can use its default A4 orientation.
+    page.pushOperators(concatTransformationMatrix(0, -1, 1, 0, 0, width))
     text(String(n), left, 574, 9, 1)
     text(track + '  /  Form ' + form, right + col - 55, 574, 9)
   }

@@ -78,7 +78,7 @@ export default function FinalPapers({ track }: { track: 'lt' | 'it' }) {
           This practice format follows the IT study guide and class quiz. For Parts 5, 6 and 8, tap Listen online or ask a grown-up to read the words from the answer key.
         </p>
       )}
-      <p className="mt-2">Print all six pages in A4 landscape. The answer key is a separate PDF.</p>
+      <p className="mt-2">Print on A4 in portrait mode. Turn the printed sheets to read them. The answer key is a separate PDF.</p>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-indigo-100 p-4">
         {fresh ? <><b>Next unused paper · Form {fresh}</b>
           <button className={primary} onClick={() => start(fresh)}>Start online →</button></>
