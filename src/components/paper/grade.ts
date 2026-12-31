@@ -13,6 +13,9 @@ export const selectTokens = (text: string) => text.split(/\s+/)
 /** Points an item is worth (one per blank / pair / row / word to find). */
 export function itemTotal(item: PaperItem): number {
   switch (item.kind) {
+    case 'choice':
+    case 'write':
+      return item.points ?? 1
     case 'multi':
       return item.rows.length
     case 'match':
@@ -66,11 +69,11 @@ export function isAnswered(item: PaperItem, a: Answer | undefined): boolean {
  */
 export function gradeItem(item: PaperItem, a: Answer | undefined, mark?: boolean): Points | undefined {
   const total = itemTotal(item)
-  if (item.kind === 'write') return mark === undefined ? (a ? undefined : { earned: 0, total }) : { earned: mark ? 1 : 0, total }
+  if (item.kind === 'write') return mark === undefined ? (a ? undefined : { earned: 0, total }) : { earned: mark ? total : 0, total }
   if (!a) return { earned: 0, total }
   switch (item.kind) {
     case 'choice':
-      return { earned: a.kind === 'choice' && a.value === item.answer ? 1 : 0, total }
+      return { earned: a.kind === 'choice' && a.value === item.answer ? total : 0, total }
     case 'multi': {
       if (a.kind !== 'multi') return { earned: 0, total }
       return { earned: item.rows.filter((r, i) => a.value[i] === r.answer).length, total }
@@ -119,8 +122,21 @@ export function score(r: PaperRecord, sectionIndex?: number): Points {
   return { earned, total }
 }
 
-export const answeredCount = (r: PaperRecord) =>
-  allItems(r).filter(({ item }) => isAnswered(item, r.answers[item.id])).length
+export function responseCount(items: PaperItem[], answers: PaperRecord['answers']) {
+  let answered = 0
+  let total = 0
+  for (const item of items) {
+    const answer = answers[item.id]
+    if (item.kind === 'match') {
+      total += item.pairs.length
+      if (answer?.kind === 'match') answered += item.pairs.filter((_, i) => answer.value[i]).length
+    } else {
+      total++
+      if (isAnswered(item, answer)) answered++
+    }
+  }
+  return { answered, total }
+}
 
 export const writingItems = (r: PaperRecord) => allItems(r).filter(({ item }) => item.kind === 'write')
 

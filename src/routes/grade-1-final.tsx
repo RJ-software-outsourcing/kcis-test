@@ -3,7 +3,8 @@ import ExamPage from '../exams/grade-1-final/ExamPage'
 
 interface Search {
   track?: 'it' | 'lt'
-  mode?: 'mixed' | 'extra'
+  mode?: 'mixed' | 'extra' | 'papers'
+  paper?: string
   section?: string
   part?: number
   size?: number
@@ -18,7 +19,8 @@ interface Search {
 export const Route = createFileRoute('/grade-1-final')({
   validateSearch: (s: Record<string, unknown>): Search => ({
     track: s.track === 'it' || s.track === 'lt' ? s.track : undefined,
-    mode: s.mode === 'mixed' || s.mode === 'extra' ? s.mode : undefined,
+    mode: s.mode === 'mixed' || s.mode === 'extra' || s.mode === 'papers' ? s.mode : undefined,
+    paper: typeof s.paper === 'string' ? s.paper : undefined,
     section: typeof s.section === 'string' ? s.section : undefined,
     part: typeof s.part === 'number' ? s.part : undefined,
     size: typeof s.size === 'number' ? s.size : undefined,

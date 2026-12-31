@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Btn } from '../quiz/util'
-import { answeredCount, face, score } from './grade'
+import { allItems, face, responseCount, score } from './grade'
 import { errorRate, weakStats } from './generate'
 import { minutes } from './PaperView'
 import { loadWriting, saveWriting, usePapers } from './store'
@@ -51,14 +51,14 @@ function PaperRow({
   onDelete: () => void
 }) {
   const [confirm, setConfirm] = useState(false)
-  const items = record.paper.sections.reduce((n, s) => n + s.parts.reduce((m, p) => m + p.items.length, 0), 0)
+  const { answered, total } = responseCount(allItems(record).map(x => x.item), record.answers)
   const s = score(record)
   const pct = s.total ? s.earned / s.total : 0
   const status = record.finishedAt
     ? `${face(pct)} ${s.earned}/${s.total} points (${Math.round(pct * 100)}%)`
     : record.handedInAt
       ? '✍️ Handed in — check the writing'
-      : `✏️ ${answeredCount(record)} of ${items} answered`
+      : `✏️ ${answered} of ${total} answered`
   return (
     <li className="flex items-center gap-3 rounded-2xl border-2 border-slate-200 bg-white p-4">
       <button type="button" onClick={onOpen} className="min-h-12 flex-1 text-left">

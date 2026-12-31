@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { HandwritingPad } from '../quiz/HandwritingPad'
-import type { ChoiceItem, MatchItem, MultiItem, OrderItem, SelectItem, WriteItem } from '../quiz/types'
+import type { ChoiceItem, MultiItem, OrderItem, QuizImage, SelectItem, WriteItem } from '../quiz/types'
 import { Btn, SpeakButton, WithBlanks, seededRandom, shuffle } from '../quiz/util'
 import { gradeItem, selectTargets } from './grade'
 import type { Answer, Look, PaperItem, PiecesItem } from './types'
@@ -81,6 +81,15 @@ function optionTone(picked: boolean, right: boolean, graded: boolean) {
   return picked ? 'border-rose-500 bg-rose-100 text-rose-900 line-through' : 'border-slate-200 text-slate-400'
 }
 
+function Pictures({ images }: { images?: QuizImage[] }) {
+  if (!images?.length) return null
+  return (
+    <div className="flex justify-center gap-2">
+      {images.map(im => <img key={im.src} className="h-44 max-w-full object-contain" src={im.src} alt={im.alt} />)}
+    </div>
+  )
+}
+
 function Choice({ item, ...p }: ItemProps & { item: WithId<ChoiceItem> }) {
   const options = useMemo(() => (item.keepOrder ? item.options : stableShuffle(item.options, item.id)), [item])
   const value = p.answer?.kind === 'choice' ? p.answer.value : undefined
@@ -88,6 +97,7 @@ function Choice({ item, ...p }: ItemProps & { item: WithId<ChoiceItem> }) {
   const col = options.some((o) => o.length > 24)
   return (
     <Frame p={{ ...p, item }}>
+      <Pictures images={item.images} />
       {item.picture && (
         <div className="flex justify-center text-7xl leading-none select-none" aria-hidden>
           {item.picture}
@@ -171,8 +181,8 @@ function Multi({ item, ...p }: ItemProps & { item: WithId<MultiItem> }) {
 
 const PAIR_COLORS = ['bg-amber-200', 'bg-sky-200', 'bg-lime-200', 'bg-pink-200', 'bg-violet-200', 'bg-orange-200']
 
-function Match({ item, ...p }: ItemProps & { item: WithId<MatchItem> }) {
-  const rights = useMemo(() => stableShuffle(item.pairs.map((x) => x.right), item.id), [item])
+function Match({ item, ...p }: ItemProps & { item: Extract<PaperItem, { kind: 'match' }> }) {
+  const rights = useMemo(() => item.rightOrder ?? stableShuffle(item.pairs.map((x) => x.right), item.id), [item])
   const assign = p.answer?.kind === 'match' ? p.answer.value : {}
   const [selected, setSelected] = useState<number | null>(null)
   const tapRight = (r: string) => {
@@ -192,7 +202,7 @@ function Match({ item, ...p }: ItemProps & { item: WithId<MatchItem> }) {
               key={x.left}
               type="button"
               onClick={() => !p.graded && setSelected(selected === i ? null : i)}
-              className={`flex min-h-16 w-full items-center gap-2 rounded-xl border-2 px-3 text-left text-2xl font-semibold ${
+              className={`flex ${item.rightImages ? 'min-h-28' : 'min-h-16'} w-full items-center gap-2 rounded-xl border-2 px-3 text-left text-2xl font-semibold ${
                 selected === i ? 'border-indigo-600 ring-4 ring-indigo-200' : 'border-slate-300'
               } ${assign[i] ? PAIR_COLORS[i % PAIR_COLORS.length] : 'bg-white'}`}
             >
@@ -203,6 +213,7 @@ function Match({ item, ...p }: ItemProps & { item: WithId<MatchItem> }) {
         </div>
         <div className="space-y-3">
           {rights.map((r) => {
+            const im = item.rightImages?.[r]
             const owner = Object.entries(assign).find(([, v]) => v === r)?.[0]
             const oi = owner === undefined ? undefined : Number(owner)
             return (
@@ -210,13 +221,13 @@ function Match({ item, ...p }: ItemProps & { item: WithId<MatchItem> }) {
                 key={r}
                 type="button"
                 onClick={() => tapRight(r)}
-                className={`flex min-h-16 w-full items-center gap-2 rounded-xl border-2 border-slate-300 px-3 py-2 text-left ${
+                className={`flex ${im ? 'min-h-28' : 'min-h-16'} w-full items-center gap-2 rounded-xl border-2 border-slate-300 px-3 py-2 text-left ${
                   /[a-z]/i.test(r) ? 'text-xl' : 'text-4xl'
                 } ${
                   oi !== undefined ? PAIR_COLORS[oi % PAIR_COLORS.length] : 'bg-white'
                 }`}
               >
-                <span className="flex-1">{r}</span>
+                {im ? <img className="h-24 min-w-0 flex-1 object-contain" src={im.src} alt={im.alt} /> : <span className="flex-1">{r}</span>}
                 {oi !== undefined && (
                   <span className="rounded-lg bg-white/70 px-2 text-base font-semibold">{item.pairs[oi].left}</span>
                 )}
@@ -369,6 +380,7 @@ function Write({ item, ...p }: ItemProps & { item: WithId<WriteItem> }) {
   const pad = `${p.padPrefix}${item.id}`
   return (
     <Frame p={{ ...p, item }}>
+      <Pictures images={item.images} />
       {item.picture && (
         <div className="flex justify-center text-7xl leading-none select-none" aria-hidden>
           {item.picture}
@@ -410,7 +422,7 @@ function Write({ item, ...p }: ItemProps & { item: WithId<WriteItem> }) {
               <span className="text-lg text-slate-600">
                 {item.speak && !item.prompt
                   ? 'Grown-up: is every letter right?'
-                  : 'Grown-up: right answer, complete sentence, capital letter, period, spelling?'}
+                  : 'Grown-up: check the meaning, spelling and punctuation. Other sensible answers can be right.'}
               </span>
               <Btn tone={p.mark === true ? 'good' : 'plain'} onClick={() => p.onMark?.(true)}>
                 ✓ Right

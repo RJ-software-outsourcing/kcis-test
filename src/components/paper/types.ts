@@ -3,6 +3,7 @@ import type {
   MatchItem,
   MultiItem,
   OrderItem,
+  QuizImage,
   SelectItem,
   WriteItem,
 } from '../quiz/types'
@@ -19,9 +20,9 @@ export interface PiecesItem {
 }
 
 export type PaperItemInput =
-  | ChoiceItem
-  | MatchItem
-  | WriteItem
+  | (ChoiceItem & { points?: number })
+  | (MatchItem & { rightOrder?: string[]; rightImages?: Record<string, QuizImage> })
+  | (WriteItem & { points?: number })
   | SelectItem
   | OrderItem
   | MultiItem
@@ -33,7 +34,8 @@ export interface Passage {
   title: string
   /** e.g. "myView 1.1 p.186–203" */
   source?: string
-  blocks: { text: string; look: Look }[]
+  blocks: { text: string; look: Look; image?: QuizImage }[]
+  panels?: boolean
 }
 
 /** What a part generator makes. */

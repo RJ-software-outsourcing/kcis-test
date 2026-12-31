@@ -1,9 +1,12 @@
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
+import { lazy, Suspense } from 'react'
 import { QuizExam } from '../../components/quiz/QuizExam'
 import type { Section } from '../../components/quiz/types'
 import { itSections } from './data/it'
 import { ltSections } from './data/lt'
 import { meta } from './meta'
+
+const FinalPapers = lazy(() => import('./papers/FinalPapers'))
 
 interface Track {
   id: 'it' | 'lt'
@@ -41,6 +44,9 @@ export default function ExamPage() {
   const navigate = useNavigate({ from: '/grade-1-final' })
   const t = TRACKS.find((x) => x.id === track)
   if (!t) return <TrackPicker />
+  if (mode === 'papers' && track === 'lt') return (
+    <Suspense fallback={<p className="p-6 text-xl">Loading papers…</p>}><FinalPapers /></Suspense>
+  )
   return (
     <QuizExam
       key={t.id}
@@ -48,6 +54,12 @@ export default function ExamPage() {
       title={`${t.emoji} ${t.title}`}
       intro={
         <>
+          {t.id === 'lt' && (
+            <Link to="/grade-1-final" search={{ track: 'lt', mode: 'papers' }}
+              className="mb-4 flex min-h-14 flex-wrap items-center justify-between gap-2 rounded-2xl bg-indigo-700 px-5 py-3 text-xl text-white">
+              <b>LT mock papers · A–E</b><span>Practice online or print a PDF →</span>
+            </Link>
+          )}
           <p>
             {t.teacher} · Test day: <b>{t.date}</b>
           </p>
@@ -58,7 +70,7 @@ export default function ExamPage() {
         </>
       }
       sections={t.sections}
-      mode={mode ?? 'workbook'}
+      mode={mode === 'papers' ? 'workbook' : mode ?? 'workbook'}
       sectionId={section}
       part={part}
       size={size}

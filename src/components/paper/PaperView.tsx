@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { BearCheer } from '../bear/BearCheer'
 import { celebrate } from '../celebrate'
 import { Btn } from '../quiz/util'
-import { answeredCount, face, gradeItem, isAnswered, score, writingItems } from './grade'
+import { face, gradeItem, isAnswered, responseCount, score, writingItems } from './grade'
 import { PaperQuestion } from './items'
 import { padPrefix, usePapers } from './store'
 import type { Look, Passage, PaperPart, PaperRecord, PaperSection } from './types'
@@ -71,8 +71,7 @@ export function PaperView({
     wasFinished.current = finished
   }, [finished])
 
-  const total = parts.reduce((n, p) => n + p.part.items.length, 0)
-  const answered = answeredCount(record)
+  const { answered, total } = responseCount(parts.flatMap(p => p.part.items), record.answers)
   const written = writingItems(record).filter(({ item }) => isAnswered(item, record.answers[item.id]))
   const allChecked = written.every(({ item }) => record.marks[item.id] !== undefined)
 
@@ -174,8 +173,8 @@ function PartNav({
       const t = g.reduce((n, x) => n + (x?.total ?? 0), 0)
       return e === t ? 'good' : e > 0 ? 'some' : 'bad'
     }
-    const a = p.items.filter((it) => isAnswered(it, record.answers[it.id])).length
-    return a === p.items.length ? 'good' : a > 0 ? 'some' : 'none'
+    const { answered, total } = responseCount(p.items, record.answers)
+    return answered === total ? 'good' : answered > 0 ? 'some' : 'none'
   }
   const mark = { good: ' ✅', some: graded ? ' 🔸' : ' ✏️', bad: ' ❌', none: '' }
   const color = { good: 'bg-emerald-500', some: 'bg-amber-400', bad: 'bg-rose-500', none: 'bg-slate-200' }
@@ -236,9 +235,10 @@ export function PassageBox({ passage }: { passage: Passage }) {
       </div>
       {passage.source && <p className="text-lg text-slate-500">{passage.source}</p>}
       {open && (
-        <div className="mt-3 space-y-2">
+        <div className={passage.panels ? 'mt-3 grid gap-3 sm:grid-cols-2' : 'mt-3 space-y-2'}>
           {passage.blocks.map((b, i) => (
-            <p key={i} className={LOOK[b.look]}>
+            <p key={i} className={`${LOOK[b.look]} whitespace-pre-line ${passage.panels ? 'rounded-xl border-2 border-slate-700 bg-white p-3' : 'flow-root'}`}>
+              {b.image && <img alt={b.image.alt} src={b.image.src} className={passage.panels ? 'mx-auto mb-2 h-36 object-contain' : 'float-right ml-3 max-h-36 w-1/4 object-contain'} />}
               {b.text}
             </p>
           ))}
@@ -311,7 +311,10 @@ function HandIn({
   onHandIn: () => void
 }) {
   const open = parts
-    .map((fp, i) => ({ fp, i, left: fp.part.items.filter((it) => !isAnswered(it, record.answers[it.id])).length }))
+    .map((fp, i) => {
+      const { answered, total } = responseCount(fp.part.items, record.answers)
+      return { fp, i, left: total - answered }
+    })
     .filter((x) => x.left > 0)
   return (
     <div className="mt-8 rounded-2xl bg-white p-6 text-center shadow-sm">
