@@ -4,6 +4,7 @@ import { CelebrationHost } from '../../../components/celebrate'
 import { PaperView } from '../../../components/paper/PaperView'
 import { score } from '../../../components/paper/grade'
 import { usePapers } from '../../../components/paper/store'
+import { FinalAnswerKey } from './FinalAnswerKey'
 import { forms, makeForm } from './forms'
 import { poems } from './poems'
 import { plays } from './plays'
@@ -19,7 +20,7 @@ export default function FinalPapers({ track }: { track: 'lt' | 'it' }) {
   const examId = 'grade-1-final-' + track + '-mock'
   const downloadKey = 'kcis:' + examId + ':downloads'
   const papers = usePapers(examId)
-  const { paper, part } = useSearch({ from: '/grade-1-final' })
+  const { paper, part, answerKey } = useSearch({ from: '/grade-1-final' })
   const navigate = useNavigate({ from: '/grade-1-final' })
   const open = (id?: string, index?: number) => navigate({ search: { track, mode: 'papers', paper: id, part: index } })
   const [busy, setBusy] = useState('')
@@ -29,8 +30,9 @@ export default function FinalPapers({ track }: { track: 'lt' | 'it' }) {
   })
   const records = (form: string) => papers.list.filter(r => r.paper.id.startsWith(track + '-final-' + form + '-')).reverse()
   const fresh = forms.find(f => !records(f).length && !downloads.includes(f))
+  const makePaper = isIT ? makeITForm : makeForm
   const start = (form: string) => {
-    const p = isIT ? makeITForm(form) : makeForm(form)
+    const p = makePaper(form)
     papers.add(p)
     open(p.id)
   }
@@ -58,6 +60,10 @@ export default function FinalPapers({ track }: { track: 'lt' | 'it' }) {
     } finally { setBusy('') }
   }
 
+  if (answerKey && forms.includes(answerKey)) {
+    return <FinalAnswerKey key={answerKey} track={track} paper={makePaper(answerKey)} />
+  }
+
   const active = paper && papers.get(paper)
   if (active) return (
     <>
@@ -78,7 +84,7 @@ export default function FinalPapers({ track }: { track: 'lt' | 'it' }) {
           This practice format follows the IT study guide and class quiz. For Parts 5, 6 and 8, tap Listen online or ask a grown-up to read the words from the answer key.
         </p>
       )}
-      <p className="mt-2">Print on A4 in portrait mode. Turn the printed sheets to read them. The answer key is a separate PDF.</p>
+      <p className="mt-2">Print on A4 in portrait mode. Turn the printed sheets to read them.</p>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-indigo-100 p-4">
         {fresh ? <><b>Next unused paper · Form {fresh}</b>
           <button className={primary} onClick={() => start(fresh)}>Start online →</button></>
@@ -99,6 +105,10 @@ export default function FinalPapers({ track }: { track: 'lt' | 'it' }) {
               <button className={plain} disabled={!!busy} onClick={() => pdf(form, false)}>
                 {busy === form + 'student' ? 'Preparing…' : 'Download PDF'}
               </button>
+              <Link to="/grade-1-final" search={{ track, mode: 'papers', answerKey: form }}
+                className={plain + ' inline-flex items-center'}>
+                View Answer Key
+              </Link>
               <button className={button + ' text-slate-600 underline'} disabled={!!busy} onClick={() => pdf(form, true)}>
                 {busy === form + 'key' ? 'Preparing…' : isIT ? 'Answer key & script PDF' : 'Answer key PDF'}
               </button>

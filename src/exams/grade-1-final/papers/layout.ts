@@ -1,10 +1,8 @@
 import { PDFDocument, PageSizes, StandardFonts, concatTransformationMatrix, grayscale, type PDFImage, type PDFPage } from 'pdf-lib'
-import type { Paper, PaperItem, PaperPart } from '../../../components/paper/types'
-import { itemTotal } from '../../../components/paper/grade'
+import type { Paper, PaperItem } from '../../../components/paper/types'
+import { letters, makeAnswerKey, partPoints } from './answerKey'
 const [height, width] = PageSizes.A4
 const left = 29, right = 435, col = 378
-const letters = 'ABCDEF'
-const points = (p: PaperPart) => p.items.reduce((sum, it) => sum + itemTotal(it), 0)
 const getImage = async (url: string) => {
   const response = await fetch(url)
   if (!response.ok) throw new Error('Could not load ' + url)
@@ -76,7 +74,7 @@ export async function makeLayout(paper: Paper, form: string, key: boolean, load 
   function heading(n: number, x: number, y: number, title = part(n).title) {
     text('Part ' + n + ': ' + title, x, y, 10.9, 1, col - 48)
     line(x + col - 42, y + 1, 20)
-    text('/ ' + points(part(n)), x + col - 19, y, 10.5, 1, 22)
+    text('/ ' + partPoints(part(n)), x + col - 19, y, 10.5, 1, 22)
   }
   function bank(n: number, y: number) {
     const words = part(n).bank!
@@ -116,42 +114,25 @@ export async function makeLayout(paper: Paper, form: string, key: boolean, load 
     text('Grade 1 ' + track + ' Final Practice   /   Form ' + form + '   /   Answer key', left, 34, 16, 1)
     text('100 points', right + col - 66, 34, 12, 1)
     line(left, 44, width - 2 * left)
-    const labels = itPaper ? [
-      'Pictures', 'Meanings', 'Word box', 'Your sentence', 'Missing letters', 'Sound check', 'Endings', 'Spelling',
-      'Words to Know', 'Frogs', 'True or false', 'Frog responses', 'Sunflowers', 'True or false', 'Plant responses', 'Baby animals',
-    ] : ['Pictures', 'Meanings', 'Word box', 'Your sentence', 'Sentence types', 'Questions', 'Exclamations', 'Commands',
-      'Comic', 'Poem', 'True or false', 'Poem responses', 'Play', 'True or false', 'Play responses', 'Drama and poetry']
+    const keyParts = makeAnswerKey(paper)
     let y = 65
-    list.forEach((p, j) => {
-      if (j === 8) y = 65
-      const x = j < 8 ? left : right
-      text('Part ' + (j + 1) + '   ' + labels[j] + '   / ' + points(p), x, y, 11, 1)
+    for (const p of keyParts) {
+      if (p.number === 9) y = 65
+      const x = p.number < 9 ? left : right
+      text('Part ' + p.number + '   ' + p.title + '   / ' + p.points, x, y, 11, 1)
       y += 13
-      const answers: string[] = []
-      for (const it of p.items) {
-        if (it.kind === 'match') {
-          it.pairs.forEach(pair => answers.push(pair.left + '  -  ' + letters[it.rightOrder!.indexOf(pair.right)] + '  (' + pair.right + ')'))
-        } else if (it.kind === 'choice' || it.kind === 'write') {
-          const prefix = it.kind === 'choice' && j === 4 ? letters[it.options.indexOf(it.answer)] + '.  ' : ''
-          const fullWord = itPaper && it.kind === 'choice' && j === 4 ? '  (' + it.speak + ')' : ''
-          answers.push(prefix + it.answer + fullWord)
-        }
-      }
-      answers.forEach((s, k) => {
-        text((k + 1) + '.   ' + s, x + 12, y, 10, 0, col - 16)
+      p.answers.forEach((answer, k) => {
+        text((k + 1) + '.   ' + answer.text, x + 12, y, 10, 0, col - 16)
         y += 11.5
       })
       y += 5
-    })
+    }
     line(left, 505, width - 2 * left)
     if (itPaper) {
       text('Listening script   /   Read each word twice. Pause for an answer.', left, 519, 11, 1, col)
-      for (const [k, n] of [5, 6, 8].entries()) {
-        const words = part(n).items.map((item, j) => {
-          if ((item.kind !== 'choice' && item.kind !== 'write') || !item.speak) throw new Error('Missing listening word')
-          return (j + 1) + '. ' + item.speak
-        })
-        text('Part ' + n + '     ' + words.join('       '), left, 533 + 13 * k, 10.5, 0, col)
+      for (const [k, p] of keyParts.filter(p => p.listening.length).entries()) {
+        const words = p.listening.map(({ number, word }) => number + '. ' + word)
+        text('Part ' + p.number + '     ' + words.join('       '), left, 533 + 13 * k, 10.5, 0, col)
       }
       text('Checking the writing', right, 519, 11, 1)
       text('Accept other correct complete sentences. Check spelling in Part 8.', right, 533, 10.5, 0, col)

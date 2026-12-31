@@ -27,6 +27,8 @@ The IT reading cards offer short, closed-by-default summaries for looking back. 
 
 Export every paper and answer key on upright A4 pages. Rotate the two-column content 90 degrees clockwise at full size. Keep PDF page rotation at zero so families can print in portrait mode.
 
+Offer an online answer key for each form with a part selector, writing examples and the IT listening script. Use the same answer order and listening words for the online and PDF keys.
+
 ## LT mock papers
 
 Offer forms A–E from LT Final. Each has 50 responses across 16 parts worth 100 points. Follow the six landscape spreads supplied by the family. Use original illustrations and texts. Keep photos, names, handwritten answers and school branding out of the app. Keep a form's online questions, printed order and separate answer key together. Allow independent work, resume and adult checking of open sentences.
