@@ -22,3 +22,18 @@ Use the two sides of the study guide in test-raw-material/grade-1-final/test-sco
 Keep the original material local and ignored. Store only text notes in test-raw-material/my-view. Reuse the existing poetry, drama and sunflower notes. Questions should work without a worksheet picture. Use a listening button only for sound tasks. For open answers, show a possible response after writing and allow other reasonable answers.
 
 The IT reading cards offer short, closed-by-default summaries for looking back. Keep those cards and the LT poem and play cards out of mixed practice. Give each LAW word and each IT Words to Know word a second context in Extra. Append new parts and items to preserve saved progress.
+
+## LT mock papers
+
+Offer forms A–E from LT Final. Each has 50 responses across 16 parts worth 100 points. Follow the six landscape spreads supplied by the family. Use original illustrations and texts. Keep photos, names, handwritten answers and school branding out of the app. Keep a form's online questions, printed order and separate answer key together. Allow independent work, resume and adult checking of open sentences.
+
+| A4 landscape page | Parts | Points | Tasks |
+| --- | --- | --- | --- |
+| 1 | 1–4 | 4, 4, 8, 2 | Match four pictures and four meanings, fill four gaps from six words, write with one of three words. Stay within weeks 11, 12, 15 and 16. |
+| 2 | 5–6 | 8, 8 | Four illustrated sentence choices and four question words in a short plan. |
+| 3 | 7–9 | 8, 6, 6 | Two exclamations, two commands and two lines of a four-panel conversation. |
+| 4 | 10–12 | 10, 6, 4 | Four stanzas, five choices, three true/false and two full sentences. |
+| 5 | 13–15 | 6, 6, 4 | An illustrated play, three choices, three true/false and two full sentences. |
+| 6 | 16 | 10 | A shorter play and related poem. Check setting, cast, play elements, rhyme and speaker. |
+
+Use five distinct sets of scenes, sentence tasks, reading passages and answers. Vary directions, clues and answer positions. Use one clearly supported answer per closed question. Give examples for writing and accept other sensible responses. Check the page count, writing space, images, answer order and totals of all five forms.
