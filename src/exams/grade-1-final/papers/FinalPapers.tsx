@@ -78,6 +78,10 @@ export default function FinalPapers({ track }: { track: 'lt' | 'it' }) {
     <main className="mx-auto max-w-4xl px-5 py-7 text-xl text-slate-800">
       <Link to="/grade-1-final" search={{ track }} className="inline-flex min-h-12 items-center text-indigo-700">← {label} Final</Link>
       <h1 className="text-4xl font-bold">{label} mock papers</h1>
+      <Link to="/grade-1-final" search={{ track, mode: 'writing' }}
+        className="mt-3 inline-flex min-h-12 items-center rounded-xl bg-teal-800 px-4 font-semibold text-white">
+        {label} handwriting · {isIT ? 12 : 10} pages →
+      </Link>
       <p className="mt-3">Each paper has 16 parts worth 100 points. Read each direction carefully. A grown-up checks your writing after you hand it in.</p>
       {isIT && (
         <p className="mt-3 rounded-xl bg-amber-50 p-4 text-amber-950">

@@ -8,6 +8,8 @@ import { meta } from './meta'
 
 const FinalPapers = lazy(() => import('./papers/FinalPapers'))
 
+const Workbook = lazy(() => import('./writing/Workbook'))
+
 interface Track {
   id: 'it' | 'lt'
   title: string
@@ -44,6 +46,9 @@ export default function ExamPage() {
   const navigate = useNavigate({ from: '/grade-1-final' })
   const t = TRACKS.find((x) => x.id === track)
   if (!t) return <TrackPicker />
+  if (mode === 'writing') return (
+    <Suspense fallback={<p className="p-6 text-xl">Loading handwriting…</p>}><Workbook key={t.id} track={t.id} /></Suspense>
+  )
   if (mode === 'papers') return (
     <Suspense fallback={<p className="p-6 text-xl">Loading papers…</p>}><FinalPapers key={t.id} track={t.id} /></Suspense>
   )
@@ -57,6 +62,10 @@ export default function ExamPage() {
           <Link to="/grade-1-final" search={{ track: t.id, mode: 'papers' }}
             className="mb-4 flex min-h-14 flex-wrap items-center justify-between gap-2 rounded-2xl bg-indigo-700 px-5 py-3 text-xl text-white">
             <b>{t.id.toUpperCase()} mock papers · A–E</b><span>Practice online or print a PDF →</span>
+          </Link>
+          <Link to="/grade-1-final" search={{ track: t.id, mode: 'writing' }}
+            className="mb-4 flex min-h-14 flex-wrap items-center justify-between gap-2 rounded-2xl bg-teal-800 px-5 py-3 text-xl text-white">
+            <b>{t.id.toUpperCase()} handwriting · {t.id === 'it' ? 12 : 10} pages</b><span>Write online, print or check answers →</span>
           </Link>
           <p>
             {t.teacher} · Test day: <b>{t.date}</b>

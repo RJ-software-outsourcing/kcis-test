@@ -15,6 +15,7 @@ const ROW = 96
 export function HandwritingPad({
   id: itemId,
   lines = 1,
+  fourLines = false,
   mode = 'lines',
   persist = false,
   readOnly = false,
@@ -22,6 +23,7 @@ export function HandwritingPad({
 }: {
   id: string
   lines?: number
+  fourLines?: boolean
   mode?: 'lines' | 'draw'
   /** Also keep the strokes in localStorage under `id` (papers that can be continued later) */
   persist?: boolean
@@ -73,28 +75,37 @@ export function HandwritingPad({
     c.fillStyle = '#fff'
     c.fillRect(0, 0, width, height)
     if (mode === 'lines') {
+      const step = fourLines ? 26 : 32
       for (let i = 0; i < lines; i++) {
-        const top = i * ROW
+        const top = i * ROW + (fourLines ? 9 : 16)
         c.setLineDash([])
         c.lineWidth = 1.5
         c.strokeStyle = '#94a3b8'
         c.beginPath()
-        c.moveTo(0, top + 16)
-        c.lineTo(width, top + 16)
+        c.moveTo(0, top)
+        c.lineTo(width, top)
         c.stroke()
         c.setLineDash([8, 8])
         c.strokeStyle = '#cbd5e1'
         c.beginPath()
-        c.moveTo(0, top + 48)
-        c.lineTo(width, top + 48)
+        c.moveTo(0, top + step)
+        c.lineTo(width, top + step)
         c.stroke()
         c.setLineDash([])
         c.lineWidth = 2
         c.strokeStyle = '#64748b'
         c.beginPath()
-        c.moveTo(0, top + 80)
-        c.lineTo(width, top + 80)
+        c.moveTo(0, top + 2 * step)
+        c.lineTo(width, top + 2 * step)
         c.stroke()
+        if (fourLines) {
+          c.lineWidth = 1
+          c.strokeStyle = '#94a3b8'
+          c.beginPath()
+          c.moveTo(0, top + 3 * step)
+          c.lineTo(width, top + 3 * step)
+          c.stroke()
+        }
       }
     }
     c.setLineDash([])
@@ -105,7 +116,7 @@ export function HandwritingPad({
       if (s.length === 1) segment(c, s[0], [s[0][0] + 0.0001, s[0][1], s[0][2]])
       for (let i = 1; i < s.length; i++) segment(c, s[i - 1], s[i])
     }
-  }, [width, height, lines, mode, segment])
+  }, [width, height, lines, fourLines, mode, segment])
 
   useEffect(() => {
     redraw()

@@ -54,3 +54,9 @@ The family supplied an LT review and an IT formative quiz. Use the LT page forma
 - Pages 4–5, Parts 10–15, 16 points each. Original fact texts based on the frog and sunflower readings. Each page has three choices, two true/false items and two short written responses. Check main idea, supporting details and sequence.
 - Page 6, Part 16, 14 points. Baby Animals Grow. Three choices and two written responses on evidence, comparisons and purpose.
 - Use the same items and option order online and in the PDF. Keep the adult listening script with the separate answer key. Do not read non-listening questions aloud. Use sample sentences for adult marking. Check both tracks, totals, spelling and all printed forms.
+
+## Handwriting practice
+
+Use `mode=writing` for each track. The online workbook, student PDF and both answer keys share the pages in `writing/`. Page and question numbers identify saved strokes. Bump the pad ID version if those numbers are reassigned. Keep the listening words in the IT answer key and speak only the dictation prompts online.
+
+IT has 12 pages and 128 responses, including every LAW and Words to Know target. LT has 10 pages and 90 responses. Give full sentences at least two ruled rows. Include practice with question words, missing words, capitals, punctuation, dialogue and evidence from the readings.
